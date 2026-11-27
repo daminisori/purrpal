@@ -1,0 +1,4 @@
+firmware/
+*.ino
+*.h
+test_*.js

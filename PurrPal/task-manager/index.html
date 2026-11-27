@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PurrPal — Task Manager</title>
+  <link rel="stylesheet" href="taskManager.css">
+</head>
+<body>
+  <main class="task-app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="pixel-brand">
+        <span class="cat-logo">(=^･ω･^=)</span>
+        <h1>PURRPAL TASK MANAGER</h1>
+      </div>
+      <p class="subtitle">RETRO MONOCHROME DESK COMPANION · HABIT & TASK TRACKER</p>
+    </header>
+
+    <!-- Progress Dashboard: Total, Completed, Remaining -->
+    <section class="progress-section" aria-label="Task Statistics">
+      <div class="stat-card">
+        <span class="stat-label">TOTAL</span>
+        <span class="stat-number" id="totalTasks">0</span>
+      </div>
+      <div class="stat-separator">/</div>
+      <div class="stat-card">
+        <span class="stat-label">COMPLETED</span>
+        <span class="stat-number" id="completedTasks">0</span>
+      </div>
+      <div class="stat-separator">/</div>
+      <div class="stat-card">
+        <span class="stat-label">REMAINING</span>
+        <span class="stat-number" id="remainingTasks">0</span>
+      </div>
+    </section>
+
+    <!-- Add Task Form -->
+    <section class="add-section">
+      <form class="add-task-form" id="addTaskForm" novalidate>
+        <div class="input-row">
+          <input 
+            type="text" 
+            id="taskInput" 
+            class="task-input" 
+            placeholder="ENTER NEW TASK DESCRIPTION..." 
+            maxlength="100" 
+            autocomplete="off"
+            aria-label="New task description"
+          >
+          <button type="submit" id="addTaskBtn" class="btn-pixel btn-add">
+            + ADD TASK
+          </button>
+        </div>
+        <p id="inputError" class="input-error-msg" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- Task List Section -->
+    <section class="tasks-section" aria-label="Task List">
+      <div class="section-banner">
+        <span class="banner-title">CURRENT TASKS</span>
+        <span class="badge" id="listBadge">0 TASKS</span>
+      </div>
+
+      <!-- Task items rendered dynamically by tasks.js -->
+      <ul class="task-list" id="taskList" role="list"></ul>
+
+      <!-- Empty state shown when zero tasks exist -->
+      <div class="empty-state" id="emptyState" style="display: none;">
+        <pre class="empty-art">
+   /\_/\  
+  ( -.- ) zZz
+   &gt; ^ &lt;  
+        </pre>
+        <p class="empty-title">NO TASKS IN QUEUE</p>
+        <p class="empty-hint">Type a task above and press "ADD TASK" or hit Enter.</p>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <a href="../simulator/index.html" class="nav-back">← RETURN TO OLED SIMULATOR</a>
+      <span class="tech-spec">LOCALSTORAGE SYNCED · 100% OFFLINE</span>
+    </footer>
+  </main>
+
+  <script src="storage.js"></script>
+  <script src="tasks.js"></script>
+</body>
+</html>

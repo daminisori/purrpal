@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PurrPal Studio — Touchless Ambient Desk Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <!-- SECTION A: Navigation -->
+    <header class="site-header" id="siteHeader">
+      <div class="header-inner">
+        <a class="site-logo" href="#hero" aria-label="PurrPal Studio Home">
+          <svg class="brand-mark" width="38" height="24" viewBox="0 0 38 24" fill="none" aria-hidden="true">
+            <circle cx="11" cy="12" r="9.5" fill="#171717"/>
+            <circle cx="27" cy="12" r="9.5" fill="#171717"/>
+            <ellipse cx="12.5" cy="11.5" rx="2.2" ry="3.2" fill="#FFFFFF"/>
+            <ellipse cx="25.5" cy="11.5" rx="2.2" ry="3.2" fill="#FFFFFF"/>
+          </svg>
+          <span class="brand-text">
+            <strong>パルパル工房</strong>
+            <small>PURRPAL STUDIO</small>
+          </span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary">
+          <button
+            class="menu-button"
+            type="button"
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+            aria-label="Toggle navigation menu"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+            <span class="sr-only">Menu</span>
+          </button>
+
+          <ul id="site-menu" class="site-menu" popover="auto">
+            <li><a href="#hero" aria-current="page">SIMULATOR</a></li>
+            <li><a href="#showcase">HARDWARE</a></li>
+            <li><a href="#design-system">SYSTEM</a></li>
+            <li><a href="#updates">UPDATES</a></li>
+            <li><a href="#components">CONTROLS</a></li>
+            <li><a href="../task-manager/index.html" class="nav-pill-link">TASK APP ↗</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="bento-canvas">
+      <!-- SECTION B: Hero Section (2-Column Asymmetric Bento) -->
+      <section class="hero-bento" id="hero" aria-labelledby="hero-title">
+        <!-- Left Hero Card -->
+        <article class="card card-hero-copy reveal">
+          <div class="hero-eyebrow">
+            <span class="jp-tag">ふれずに、よりそう。</span>
+            <span class="en-tag">COMET IDEATHON 1.0 · HARDWARE</span>
+          </div>
+
+          <h1 id="hero-title" class="hero-headline">
+            Calm habits,<br>
+            designed<br>
+            touchlessly.
+          </h1>
+
+          <p class="hero-lead">
+            PurrPal is a zero-camera, air-gapped ambient desk companion powered by ESP8266,
+            optical shadow-pulse gestures, and a crisp 128×64 SSD1306 OLED face.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#showcase" class="btn-cta-primary">
+              <span>Explore Live Rig</span>
+              <span class="cta-circle" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </span>
+            </a>
+            <a href="../task-manager/index.html" class="btn-cta-secondary">
+              <span>Task Workbench</span>
+            </a>
+          </div>
+
+          <!-- Playful Organic Mascot Blob -->
+          <svg class="hero-mascot float-slow" viewBox="0 0 220 200" fill="none" aria-hidden="true">
+            <path d="M126 112C162 108 192 128 196 156C200 184 166 198 132 194C98 190 76 168 82 142C88 116 98 115 126 112Z" fill="#FFE58A"/>
+            <path d="M54 44C82 22 132 24 152 54C172 84 164 134 128 148C92 162 42 146 30 112C18 78 26 66 54 44Z" fill="#F7F5F0" stroke="#E7E3DA" stroke-width="1.5"/>
+            <ellipse cx="82" cy="86" rx="4.5" ry="7" fill="#171717"/>
+            <ellipse cx="102" cy="84" rx="4.5" ry="7" fill="#171717"/>
+          </svg>
+        </article>
+
+        <!-- Right Hero Card: Live Interactive OLED Hardware Stage -->
+        <article class="card card-hero-stage reveal">
+          <div class="stage-sky-banner">
+            <div class="stage-meta">
+              <span class="chip-mono">SSD1306 · I2C 0x3C</span>
+              <div class="status-pills">
+                <span class="status-pill" id="currentViewBadge">CAT VIEW</span>
+                <span class="status-pill status-pill-accent" id="activeMoodBadge">HAPPY</span>
+              </div>
+            </div>
+
+            <!-- Live 128x64 OLED Canvas -->
+            <div class="oled-hardware-frame" id="oledFrame">
+              <div class="pins-header" aria-hidden="true">
+                <span>GND</span><span>VCC</span><span>SCL</span><span>SDA</span>
+              </div>
+              <div class="oled-bezel">
+                <canvas id="oledCanvas" width="128" height="64" aria-label="128 by 64 pixel monochrome OLED display"></canvas>
+              </div>
+            </div>
+
+            <div class="stage-floating-note">
+              <span>らしさを、カタチに。</span>
+              <small>Live 30 FPS Framebuffer</small>
+            </div>
+          </div>
+
+          <!-- View Mode Controls -->
+          <div class="stage-controls" aria-label="Display View Controls">
+            <div class="stage-btn-group">
+              <button type="button" class="btn-pill btn-view active" id="btnViewCat">Cat View</button>
+              <button type="button" class="btn-pill btn-view" id="btnViewDashboard">Dashboard</button>
+              <button type="button" class="btn-pill" id="btnTriggerBlink">Blink</button>
+            </div>
+            <button type="button" class="btn-pill btn-reset" id="btnReset">↺ Reset</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- SECTION C: Visual Showcase (Asymmetric Bento Hardware Modules) -->
+      <section class="showcase-section" id="showcase" aria-labelledby="showcase-heading">
+        <div class="section-header-bar">
+          <div>
+            <span class="section-kicker">PICK UP MODULES</span>
+            <h2 id="showcase-heading" class="section-title">Interactive Sensor Bench</h2>
+          </div>
+          <a href="#components" class="link-all">
+            <span>All Controls</span>
+            <span class="mini-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="showcase-grid">
+          <!-- Card 1: Mint Green — APDS-9960 Optical Gesture Rig -->
+          <article class="card card-pastel card-mint reveal">
+            <header class="card-head">
+              <div>
+                <span class="card-kicker">I2C 0x39 · SHADOW PULSE</span>
+                <h3>APDS-9960 Gestures</h3>
+              </div>
+              <svg class="blob-badge" width="54" height="54" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+                <path d="M16 14C28 6 48 12 52 28C56 44 40 54 24 52C8 50 6 34 10 22C12 17 13 16 16 14Z" fill="#FFFFFF" fill-opacity="0.72"/>
+                <circle cx="25" cy="30" r="2.2" fill="#171717"/>
+                <circle cx="35" cy="30" r="2.2" fill="#171717"/>
+              </svg>
+            </header>
+            <p class="card-desc">Simulate mid-air swipes and touchless palm petting without touching your desk.</p>
+            <div class="dpad-grid">
+              <button type="button" class="btn-dpad" id="gUp">▲ <small>Water +1</small></button>
+              <button type="button" class="btn-dpad" id="gLeft">◀ <small>Prev</small></button>
+              <button type="button" class="btn-dpad btn-dpad-pet" id="gHover">🐾 <small>Pet Cat</small></button>
+              <button type="button" class="btn-dpad" id="gRight">▶ <small>Next</small></button>
+              <button type="button" class="btn-dpad" id="gDown">▼ <small>Toggle</small></button>
+            </div>
+          </article>
+
+          <!-- Card 2: Pastel Pink — PIR Presence Sentinel -->
+          <article class="card card-pastel card-pink reveal">
+            <header class="card-head">
+              <div>
+                <span class="card-kicker">GPIO 16 (D0) · THERMAL</span>
+                <h3>PIR Desk Sentinel</h3>
+              </div>
+              <svg class="blob-badge" width="54" height="54" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+                <path d="M14 20C20 8 44 8 50 22C56 36 46 52 28 50C10 48 8 32 14 20Z" fill="#FFFFFF" fill-opacity="0.72"/>
+                <circle cx="26" cy="29" r="2.2" fill="#171717"/>
+                <circle cx="34" cy="29" r="2.2" fill="#171717"/>
+              </svg>
+            </header>
+
+            <div class="pir-telemetry">
+              <div class="pir-row">
+                <span>Desk Presence</span>
+                <strong id="pirStatus" class="badge-green">DETECTED</strong>
+              </div>
+              <div class="pir-timers">
+                <span>Active: <strong id="sittingTime">00:00</strong></span>
+                <span>Idle: <strong id="idleTime">00:00</strong></span>
+              </div>
+            </div>
+
+            <div class="pir-btn-grid">
+              <button type="button" class="btn-soft" id="btnArrive">User Arrived</button>
+              <button type="button" class="btn-soft" id="btnLeave">User Left</button>
+              <button type="button" class="btn-soft btn-soft-warn" id="btnFast50m">⚡ 50m Break</button>
+              <button type="button" class="btn-soft btn-soft-info" id="btnFast10m">⚡ 10m Sleep</button>
+            </div>
+          </article>
+
+          <!-- Card 3: Sky Blue — 7 Affective Mood States -->
+          <article class="card card-pastel card-sky reveal">
+            <header class="card-head">
+              <div>
+                <span class="card-kicker">FINITE STATE MACHINE</span>
+                <h3>7 Cat Expressions</h3>
+              </div>
+              <svg class="blob-badge" width="54" height="54" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+                <circle cx="30" cy="30" r="22" fill="#FFFFFF" fill-opacity="0.72"/>
+                <circle cx="25" cy="31" r="2.2" fill="#171717"/>
+                <circle cx="35" cy="31" r="2.2" fill="#171717"/>
+              </svg>
+            </header>
+            <p class="card-desc">Trigger any emotional state directly on the monochrome OLED framebuffer.</p>
+            <div class="mood-grid">
+              <button type="button" class="btn-mood active" data-mood="happy">1. Happy</button>
+              <button type="button" class="btn-mood" data-mood="curious">2. Curious</button>
+              <button type="button" class="btn-mood" data-mood="excited">3. Excited</button>
+              <button type="button" class="btn-mood" data-mood="cranky">4. Cranky</button>
+              <button type="button" class="btn-mood" data-mood="sleepy">5. Sleepy</button>
+              <button type="button" class="btn-mood" data-mood="thirsty">6. Thirsty</button>
+              <button type="button" class="btn-mood btn-mood-wide" data-mood="celebrate">7. Celebrate Goal</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION D & E: Design System + Featured Content Bento -->
+      <section class="system-bento" id="design-system" aria-label="Design System and Project Updates">
+        <!-- Left Column: Palette + Typography + Icons + Chips -->
+        <div class="system-col-left">
+          <!-- Color Palette Card -->
+          <article class="card reveal">
+            <span class="card-kicker">COLOR PALETTE</span>
+            <div class="swatch-row" role="list" aria-label="PurrPal Studio Color Swatches">
+              <div class="swatch-item" role="listitem">
+                <span class="swatch-pill" style="background:#171717"></span>
+                <small>#171717</small>
+              </div>
+              <div class="swatch-item" role="listitem">
+                <span class="swatch-pill swatch-border" style="background:#F7F5F0"></span>
+                <small>#F7F5F0</small>
+              </div>
+              <div class="swatch-item" role="listitem">
+                <span class="swatch-pill" style="background:#FFE58A"></span>
+                <small>#FFE58A</small>
+              </div>
+              <div class="swatch-item" role="listitem">
+                <span class="swatch-pill" style="background:#F5B6C5"></span>
+                <small>#F5B6C5</small>
+              </div>
+              <div class="swatch-item" role="listitem">
+                <span class="swatch-pill" style="background:#B8DFD1"></span>
+                <small>#B8DFD1</small>
+              </div>
+              <div class="swatch-item" role="listitem">
+                <span class="swatch-pill" style="background:#A9D5F5"></span>
+                <small>#A9D5F5</small>
+              </div>
+              <div class="swatch-item" role="listitem">
+                <span class="swatch-pill" style="background:#D9C8F2"></span>
+                <small>#D9C8F2</small>
+              </div>
+            </div>
+          </article>
+
+          <!-- Typography Specimen Card -->
+          <article class="card reveal">
+            <span class="card-kicker">TYPOGRAPHY</span>
+            <div class="type-specimen-top">
+              <div class="jp-glyphs" aria-hidden="true">あア永</div>
+              <dl class="type-scale">
+                <div><dt>Bold</dt><dd>32 / 44</dd></div>
+                <div><dt>Medium</dt><dd>20 / 32</dd></div>
+                <div><dt>Regular</dt><dd>16 / 28</dd></div>
+                <div><dt>Mono</dt><dd>14 / 22</dd></div>
+              </dl>
+            </div>
+            <p class="type-quote">想いを、静かなテクノロジーで。 — Calm technology for deep focus.</p>
+            <p class="type-alpha">ABCDEFGHIJKLMNOPQRSTUVWXYZ · abcdefghijklmnopqrstuvwxyz0123456789</p>
+          </article>
+
+          <!-- Icon Set & Tech Chips -->
+          <article class="card reveal">
+            <span class="card-kicker">ICON SET &amp; HARDWARE STACK</span>
+            <div class="icon-strip" aria-label="Minimal system icons">
+              <span class="icon-cell" title="Home">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+              </span>
+              <span class="icon-cell" title="Presence">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-3.5 5-5 8-5s6.2 1.5 8 5"/></svg>
+              </span>
+              <span class="icon-cell" title="Tasks">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 10h8M8 14h5"/></svg>
+              </span>
+              <span class="icon-cell" title="Bento Grid">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+              </span>
+              <span class="icon-cell" title="Focus Timer">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 3h6"/></svg>
+              </span>
+              <span class="icon-cell" title="Wi-Fi Portal">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg>
+              </span>
+            </div>
+
+            <div class="chip-cloud" aria-label="Technology Tags">
+              <span class="tag-chip tag-yellow">ESP8266</span>
+              <span class="tag-chip tag-pink">APDS-9960</span>
+              <span class="tag-chip tag-mint">SSD1306 OLED</span>
+              <span class="tag-chip tag-sky">Captive Portal</span>
+              <span class="tag-chip tag-lavender">EEPROM</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Right Column: Featured Updates + Interactive Components Bench -->
+        <div class="system-col-right">
+          <!-- SECTION E: Featured Content (Recruit/Mission + Updates) -->
+          <div class="editorial-pair" id="updates">
+            <article class="card card-yellow-feature reveal">
+              <span class="card-kicker">IDEATHON</span>
+              <h3>Zero-Camera<br>Privacy First.</h3>
+              <p>Air-gapped Wi-Fi SoftAP at <code>192.168.4.1</code> with 0 cloud tracking.</p>
+              <a href="../task-manager/index.html" class="circle-arrow-btn" aria-label="Open Task Manager">→</a>
+            </article>
+
+            <article class="card card-news reveal">
+              <header class="news-head">
+                <span class="card-kicker">UPDATES</span>
+                <a href="#hero" class="link-mini">Live Demo ↗</a>
+              </header>
+              <ul class="news-list">
+                <li>
+                  <time datetime="2026-11-28">2026.11.28</time>
+                  <span class="news-cat">FIRMWARE</span>
+                  <a href="#showcase">Added Pomodoro Focus Sprint, EEPROM &amp; Bond XP</a>
+                </li>
+                <li>
+                  <time datetime="2026-11-28">2026.11.28</time>
+                  <span class="news-cat">WI-FI</span>
+                  <a href="#hero">Launched Air-Gapped Captive Portal Companion</a>
+                </li>
+                <li>
+                  <time datetime="2026-11-19">2026.11.19</time>
+                  <span class="news-cat">OPTICAL</span>
+                  <a href="#showcase">Solved APDS-9960 0x9E Stepping with Auto-Gain</a>
+                </li>
+              </ul>
+            </article>
+          </div>
+
+          <!-- SECTION F: Interactive Components Bench -->
+          <article class="card card-components reveal" id="components">
+            <span class="card-kicker">UI COMPONENTS &amp; SIMULATOR PREFERENCES</span>
+            <div class="components-grid">
+              <!-- Left column: Buttons + Slider + Icon Actions -->
+              <div class="comp-col">
+                <div class="comp-btn-stack">
+                  <button type="button" class="btn-cta-primary btn-compact" id="benchCheerBtn">
+                    <span>Trigger Celebrate</span>
+                    <span class="cta-circle" aria-hidden="true">→</span>
+                  </button>
+                  <button type="button" class="btn-cta-secondary btn-compact" id="benchDashBtn">
+                    <span>Toggle OLED View</span>
+                  </button>
+                </div>
+
+                <label class="slider-control">
+                  <span>OLED Zoom: <strong id="zoomValue">3.0×</strong></span>
+                  <input type="range" id="oledZoomSlider" min="2" max="4" step="0.5" value="3">
+                </label>
+
+                <div class="icon-action-row" aria-label="Quick Companion Reactions">
+                  <button type="button" class="icon-square-btn" id="btnLove" aria-pressed="false" aria-label="Send love reaction">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                  </button>
+                  <button type="button" class="icon-square-btn" id="btnShare" aria-label="Copy simulator status">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+                  </button>
+                  <button type="button" class="icon-square-btn" id="btnBookmark" aria-pressed="false" aria-label="Pin current mood">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                  </button>
+                  <span class="bench-toast" id="benchToast" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <!-- Right column: Input + Branded Select + Checkboxes + Switch + Progress -->
+              <div class="comp-col">
+                <label class="field-group">
+                  <span class="field-label">Companion Name</span>
+                  <input type="text" class="studio-input" id="petNameInput" value="Mochi (PurrPal)" maxlength="24" placeholder="Enter pet name...">
+                </label>
+
+                <label class="field-group" for="presetSelect">
+                  <span class="field-label">Desk Mode Preset</span>
+                  <select class="brand-select" id="presetSelect" name="preset">
+                    <button type="button">
+                      <selectedcontent></selectedcontent>
+                    </button>
+                    <option value="happy" selected>Cozy Study Mode</option>
+                    <option value="curious">Active Arrival (!?)</option>
+                    <option value="cranky">50m Stretch Alert</option>
+                    <option value="sleepy">Away Sleep (zZ)</option>
+                  </select>
+                </label>
+
+                <div class="check-switch-row">
+                  <div class="check-stack">
+                    <label class="check-label">
+                      <input type="checkbox" class="checkbox-custom bench-check" checked>
+                      <span>Hydration Reminder</span>
+                    </label>
+                    <label class="check-label">
+                      <input type="checkbox" class="checkbox-custom bench-check" checked>
+                      <span>20-20-20 Eye Rest</span>
+                    </label>
+                  </div>
+
+                  <label class="switch-label">
+                    <span>Silent</span>
+                    <input type="checkbox" id="calmSwitch" switch checked>
+                  </label>
+                </div>
+
+                <div class="progress-wrap">
+                  <div class="progress-meta">
+                    <span>Daily Readiness</span>
+                    <strong id="benchProgressPct">100%</strong>
+                  </div>
+                  <progress class="studio-progress" id="benchProgress" value="2" max="2"></progress>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- SECTION G: Footer -->
+    <footer class="site-footer reveal">
+      <div class="footer-surface">
+        <div class="footer-brand">
+          <div class="site-logo">
+            <svg width="34" height="22" viewBox="0 0 38 24" fill="none" aria-hidden="true">
+              <circle cx="11" cy="12" r="9.5" fill="#171717"/>
+              <circle cx="27" cy="12" r="9.5" fill="#171717"/>
+              <ellipse cx="12.5" cy="11.5" rx="2.2" ry="3.2" fill="#FFFFFF"/>
+              <ellipse cx="25.5" cy="11.5" rx="2.2" ry="3.2" fill="#FFFFFF"/>
+            </svg>
+            <span class="brand-text">
+              <strong>パルパル工房</strong>
+              <small>PURRPAL STUDIO</small>
+            </span>
+          </div>
+          <p class="footer-desc">
+            Touchless, privacy-first ambient desk companion built with ESP8266, SSD1306 OLED, and APDS-9960 optical sensing at IIIT Naya Raipur.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <div>
+            <h4>SIMULATOR</h4>
+            <ul>
+              <li><a href="#hero">OLED Stage</a></li>
+              <li><a href="#showcase">APDS Gestures</a></li>
+              <li><a href="#showcase">PIR Sentinel</a></li>
+              <li><a href="#components">UI Controls</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>PROJECT</h4>
+            <ul>
+              <li><a href="../task-manager/index.html">Task Manager</a></li>
+              <li><a href="#design-system">Design System</a></li>
+              <li><a href="#updates">Milestones</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Decorative Pastel Blob -->
+        <svg class="footer-blob" width="120" height="72" viewBox="0 0 120 72" fill="none" aria-hidden="true">
+          <path d="M16 58C4 42 18 14 48 12C78 10 108 26 112 48C116 70 84 72 56 70C36 68 24 68 16 58Z" fill="#F5B6C5"/>
+          <circle cx="52" cy="40" r="2.5" fill="#171717"/>
+          <circle cx="64" cy="39" r="2.5" fill="#171717"/>
+        </svg>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 PURRPAL STUDIO · DAMINI SORI</span>
+        <span>COMET IDEATHON 1.0 · HARDWARE CATEGORY</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Existing Simulator Scripts (100% Preserved Functionality) -->
+  <script src="display.js"></script>
+  <script src="catExpressions.js"></script>
+  <script src="dashboard.js"></script>
+  <script src="motionSimulator.js"></script>
+  <script src="gestures.js"></script>
+  <script src="simulator.js"></script>
+  <script src="studio.js"></script>
+</body>
+</html>

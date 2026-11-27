@@ -1,0 +1,396 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 5 0 R 6 0 R] /Count 3 >>
+endobj
+3 0 obj
+<<
+  /F1 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+  /F2 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+  /F3 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique >>
+  /F4 << /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+  /F5 << /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+>>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 7 0 R /Resources << /Font 3 0 R >> >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 8 0 R /Resources << /Font 3 0 R >> >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 9 0 R /Resources << /Font 3 0 R >> >>
+endobj
+7 0 obj
+<< /Length 6582 >>
+stream
+BT /F2 19 Tf 0.10 0.22 0.52 rg 50 790 Td (Desk Cat Companion \(PurrPal\)) Tj ET
+BT /F3 10.5 Tf 0.35 0.35 0.35 rg 50 771 Td (Touchless, Context-Aware Ergonomic OLED Habit Pet | COMET Ideathon 1.0) Tj ET
+0.10 0.22 0.52 RG 2 w 50 754 m 545 754 l S
+BT /F2 10 Tf 0.2 0.2 0.2 rg 50 737 Td (Project Identity & Team Details) Tj ET
+0.12 0.22 0.48 rg 50 709 495 15 re f
+BT /F2 8 Tf 1 1 1 rg 53 713.5 Td (Parameter) Tj ET
+BT /F2 8 Tf 1 1 1 rg 193 713.5 Td (Specification Details) Tj ET
+0.96 0.97 1.0 rg 50 694 495 15 re f
+0.85 0.85 0.85 RG 0.5 w 50 694 495 15 re S
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 53 698.5 Td (Project Title) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 193 698.5 Td (Desk Cat Companion \(PurrPal\) - Animated OLED Edition) Tj ET
+1 1 1 rg 50 679 495 15 re f
+0.85 0.85 0.85 RG 0.5 w 50 679 495 15 re S
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 53 683.5 Td (Owner / Builder) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 193 683.5 Td (Damini Sori, final-year B.Tech \(CS/IT\), IIIT Naya Raipur \(Solo\)) Tj ET
+0.96 0.97 1.0 rg 50 664 495 15 re f
+0.85 0.85 0.85 RG 0.5 w 50 664 495 15 re S
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 53 668.5 Td (Event / Venue) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 193 668.5 Td (COMET Ideathon 1.0 \(Hardware Category\), ACAD Building, Nov 2026) Tj ET
+1 1 1 rg 50 649 495 15 re f
+0.85 0.85 0.85 RG 0.5 w 50 649 495 15 re S
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 53 653.5 Td (Hardware Scope) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 193 653.5 Td (ESP8266 NodeMCU, 0.96 inch I2C SSD1306 OLED, APDS-9960, PIR Sensor, Buzzer) Tj ET
+0.96 0.97 1.0 rg 50 634 495 15 re f
+0.85 0.85 0.85 RG 0.5 w 50 634 495 15 re S
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 53 638.5 Td (Total Cost / Budget) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 193 638.5 Td (0 INR \(100% issued from institute IoT Lab inventory\)) Tj ET
+1 1 1 rg 50 619 495 15 re f
+0.85 0.85 0.85 RG 0.5 w 50 619 495 15 re S
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 53 623.5 Td (Build Window) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 193 623.5 Td (5 working days from issuance of components) Tj ET
+BT /F2 12.5 Tf 0.12 0.23 0.50 rg 50 605 Td (1. Executive Summary & Problem Statement) Tj ET
+0.82 0.86 0.95 RG 1 w 50 601 m 545 601 l S
+BT /F1 9 Tf 0.2 0.2 0.2 rg 50 590 Td (Phone-based habit trackers fail because the smartphone is the primary engine of modern distraction.) Tj ET
+BT /F1 9 Tf 0.2 0.2 0.2 rg 50 578 Td (Notifications are dismissed impulsively, and apps force the user into digital context switching. Desk Cat) Tj ET
+BT /F1 9 Tf 0.2 0.2 0.2 rg 50 566 Td (Companion is an ambient, offline physical desk pet that tracks habits \(hydration, 20-20-20 eye rests, posture) Tj ET
+BT /F1 9 Tf 0.2 0.2 0.2 rg 50 554 Td (breaks\) using touchless optical gestures and passive desk presence detection.) Tj ET
+BT /F1 9 Tf 0.2 0.2 0.2 rg 50 539 Td (Featuring a 0.96-inch OLED screen driven by the FluxGarage RoboEyes library, the cat animates with fluid,) Tj ET
+BT /F1 9 Tf 0.2 0.2 0.2 rg 50 527 Td (lifelike expressions \(blinking, glancing at tasks, sleeping, purring\). The device operates completely offline) Tj ET
+BT /F1 9 Tf 0.2 0.2 0.2 rg 50 515 Td (with an air-gapped, zero-cloud architecture.) Tj ET
+BT /F2 12.5 Tf 0.12 0.23 0.50 rg 50 493 Td (2. Final Hardware Bill of Materials \(100% Lab Inventory\)) Tj ET
+0.82 0.86 0.95 RG 1 w 50 489 m 545 489 l S
+BT /F1 9 Tf 0.2 0.2 0.2 rg 50 478 Td (Every component below is available to issue from the IIIT Naya Raipur IoT Lab:) Tj ET
+0.12 0.22 0.48 rg 50 448 495 15 re f
+BT /F2 8 Tf 1 1 1 rg 53 452.5 Td (Component) Tj ET
+BT /F2 8 Tf 1 1 1 rg 148 452.5 Td (Model / Spec) Tj ET
+BT /F2 8 Tf 1 1 1 rg 273 452.5 Td (Role in Project) Tj ET
+BT /F2 8 Tf 1 1 1 rg 458 452.5 Td (Lab Stock / Status) Tj ET
+0.96 0.97 1.0 rg 50 433 495 15 re f
+0.85 0.85 0.85 RG 0.5 w 50 433 495 15 re S
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 53 437.5 Td (Microcontroller) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 148 437.5 Td (ESP8266 NodeMCU \(12-E\)) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 273 437.5 Td (Master controller, Wi-Fi SoftAP, FSM) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 458 437.5 Td (Available \(63 in stock\)) Tj ET
+1 1 1 rg 50 418 495 15 re f
+0.85 0.85 0.85 RG 0.5 w 50 418 495 15 re S
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 53 422.5 Td (Display) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 148 422.5 Td (0.96 in SSD1306 OLED \(I2C\)) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 273 422.5 Td (Animated RoboEyes, task & progress UI) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 458 422.5 Td (Available to issue) Tj ET
+0.96 0.97 1.0 rg 50 403 495 15 re f
+0.85 0.85 0.85 RG 0.5 w 50 403 495 15 re S
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 53 407.5 Td (Gesture Sensor) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 148 407.5 Td (APDS-9960 \(I2C module\)) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 273 407.5 Td (4-way optical swipe \(U/D/L/R\) & hover) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 458 407.5 Td (Available to issue) Tj ET
+1 1 1 rg 50 388 495 15 re f
+0.85 0.85 0.85 RG 0.5 w 50 388 495 15 re S
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 53 392.5 Td (Presence Sensor) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 148 392.5 Td (PIR Sensor \(HC-SR501/AM312\)) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 273 392.5 Td (Desk presence, ergonomics, sleep/wake) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 458 392.5 Td (Available to issue) Tj ET
+0.96 0.97 1.0 rg 50 373 495 15 re f
+0.85 0.85 0.85 RG 0.5 w 50 373 495 15 re S
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 53 377.5 Td (Audio Feedback) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 148 377.5 Td (Active Buzzer \(3.3V-5V\)) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 273 377.5 Td (Purrs, meows, task completion chimes) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 458 377.5 Td (Available \(130 in stock\)) Tj ET
+1 1 1 rg 50 358 495 15 re f
+0.85 0.85 0.85 RG 0.5 w 50 358 495 15 re S
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 53 362.5 Td (Manual Input) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 148 362.5 Td (Tactile Push Button \(6mm\)) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 273 362.5 Td (Hardware emergency reset / manual log) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 458 362.5 Td (Available \(270 in stock\)) Tj ET
+0.96 0.97 1.0 rg 50 343 495 15 re f
+0.85 0.85 0.85 RG 0.5 w 50 343 495 15 re S
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 53 347.5 Td (Wiring / Power) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 148 347.5 Td (Breadboard + Jumpers + USB) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 273 347.5 Td (Circuit prototyping and 5V USB power) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 458 347.5 Td (Available in IoT Lab) Tj ET
+0.75 0.75 0.75 RG 0.5 w
+50 805 m 545 805 l S
+BT /F3 8 Tf 0.35 0.35 0.35 rg 50 810 Td (Desk Cat Companion - Refined Project Brief | COMET Ideathon 1.0) Tj ET
+50 45 m 545 45 l S
+BT /F1 8 Tf 0.35 0.35 0.35 rg 500 35 Td (Page 1 of 3) Tj ET
+BT /F3 8 Tf 0.35 0.35 0.35 rg 50 35 Td (CONFIDENTIAL - Damini Sori | IIIT Naya Raipur) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Length 10193 >>
+stream
+BT /F2 12.5 Tf 0.12 0.23 0.50 rg 50 783 Td (3. Complete Electrical Pinout & Schematic Mapping) Tj ET
+0.82 0.86 0.95 RG 1 w 50 779 m 545 779 l S
+BT /F1 9 Tf 0.2 0.2 0.2 rg 50 768 Td (The architecture maximizes the ESP8266 by chaining both the SSD1306 OLED \(address 0x3C\) and APDS-9960 \(address) Tj ET
+BT /F1 9 Tf 0.2 0.2 0.2 rg 50 756 Td (0x39\) on the hardware I2C bus \(D1/D2\). Both devices run natively on 3.3V with zero address conflict.) Tj ET
+0.12 0.22 0.48 rg 50 726 495 15 re f
+BT /F2 8 Tf 1 1 1 rg 53 730.5 Td (ESP8266 Pin) Tj ET
+BT /F2 8 Tf 1 1 1 rg 118 730.5 Td (GPIO) Tj ET
+BT /F2 8 Tf 1 1 1 rg 163 730.5 Td (Connected Device) Tj ET
+BT /F2 8 Tf 1 1 1 rg 288 730.5 Td (Pin on Device) Tj ET
+BT /F2 8 Tf 1 1 1 rg 368 730.5 Td (Electrical & Logic Notes) Tj ET
+0.96 0.97 1.0 rg 50 711 495 15 re f
+0.85 0.85 0.85 RG 0.5 w 50 711 495 15 re S
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 53 715.5 Td (D1) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 118 715.5 Td (GPIO 5) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 163 715.5 Td (OLED \(SSD1306\) & APDS-9960) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 288 715.5 Td (SCL / SCL) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 368 715.5 Td (Shared I2C Clock \(Native Hardware bus\)) Tj ET
+1 1 1 rg 50 696 495 15 re f
+0.85 0.85 0.85 RG 0.5 w 50 696 495 15 re S
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 53 700.5 Td (D2) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 118 700.5 Td (GPIO 4) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 163 700.5 Td (OLED \(SSD1306\) & APDS-9960) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 288 700.5 Td (SDA / SDA) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 368 700.5 Td (Shared I2C Data \(Native Hardware bus\)) Tj ET
+0.96 0.97 1.0 rg 50 681 495 15 re f
+0.85 0.85 0.85 RG 0.5 w 50 681 495 15 re S
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 53 685.5 Td (D5) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 118 685.5 Td (GPIO 14) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 163 685.5 Td (PIR Motion Sensor) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 288 685.5 Td (OUT) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 368 685.5 Td (Digital Input \(High = Motion / Desk Active\)) Tj ET
+1 1 1 rg 50 666 495 15 re f
+0.85 0.85 0.85 RG 0.5 w 50 666 495 15 re S
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 53 670.5 Td (D6) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 118 670.5 Td (GPIO 12) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 163 670.5 Td (APDS-9960 Sensor) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 288 670.5 Td (INT) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 368 670.5 Td (Hardware Interrupt for zero-latency gesture trigger) Tj ET
+0.96 0.97 1.0 rg 50 651 495 15 re f
+0.85 0.85 0.85 RG 0.5 w 50 651 495 15 re S
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 53 655.5 Td (D0) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 118 655.5 Td (GPIO 16) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 163 655.5 Td (Active Buzzer) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 288 655.5 Td (Signal \(+\)) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 368 655.5 Td (High = sound trigger \(Purr / Meow / Chimes\)) Tj ET
+1 1 1 rg 50 636 495 15 re f
+0.85 0.85 0.85 RG 0.5 w 50 636 495 15 re S
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 53 640.5 Td (D7) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 118 640.5 Td (GPIO 13) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 163 640.5 Td (Tactile Push Button) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 288 640.5 Td (Leg 1 \(to GND\)) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 368 640.5 Td (Configured with INPUT_PULLUP for manual reset) Tj ET
+0.96 0.97 1.0 rg 50 621 495 15 re f
+0.85 0.85 0.85 RG 0.5 w 50 621 495 15 re S
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 53 625.5 Td (3V3) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 118 625.5 Td (3.3V Rail) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 163 625.5 Td (OLED VCC & APDS-9960 VCC) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 288 625.5 Td (VCC / VCC) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 368 625.5 Td (Regulated 3.3V rail powers both I2C devices) Tj ET
+1 1 1 rg 50 606 495 15 re f
+0.85 0.85 0.85 RG 0.5 w 50 606 495 15 re S
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 53 610.5 Td (VIN / VU) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 118 610.5 Td (5.0V Rail) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 163 610.5 Td (PIR Sensor VCC) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 288 610.5 Td (VCC) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 368 610.5 Td (Powered directly from 5V USB input rail) Tj ET
+0.96 0.97 1.0 rg 50 591 495 15 re f
+0.85 0.85 0.85 RG 0.5 w 50 591 495 15 re S
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 53 595.5 Td (GND) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 118 595.5 Td (Common GND) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 163 595.5 Td (All Modules GND) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 288 595.5 Td (GND) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 368 595.5 Td (Common ground reference for all components) Tj ET
+BT /F2 12.5 Tf 0.12 0.23 0.50 rg 50 577 Td (4. 128x64 OLED Layout & RoboEyes Animation Engine) Tj ET
+0.82 0.86 0.95 RG 1 w 50 573 m 545 573 l S
+BT /F1 9 Tf 0.2 0.2 0.2 rg 50 562 Td (The SSD1306 OLED runs the FluxGarage RoboEyes library for smooth procedural eye animations. The top portion) Tj ET
+BT /F1 9 Tf 0.2 0.2 0.2 rg 50 550 Td (\(y: 0 to 44\) renders animated eyes and mood expressions, while the lower portion \(y: 45 to 64\) displays active) Tj ET
+BT /F1 9 Tf 0.2 0.2 0.2 rg 50 538 Td (habit tracking:) Tj ET
+0.70 0.80 0.95 RG 0.96 0.97 1.0 rg 0.75 w
+50 413.5 495 109.5 re B
+BT /F2 9 Tf 0.1 0.2 0.5 rg 60 510 Td (128x64 OLED Screen Composition) Tj ET
+BT /F4 8.5 Tf 0.15 0.15 0.15 rg 60 497 Td (+---------------------------------------------------+) Tj ET
+BT /F4 8.5 Tf 0.15 0.15 0.15 rg 60 484.5 Td (|                 ^             ^                   |  <-- Cat ears \(drawn via Adafruit GFX\)) Tj ET
+BT /F4 8.5 Tf 0.15 0.15 0.15 rg 60 472 Td (|               \(  O           O  \)                 |  <-- RoboEyes \(Blinking, Looking L/R\)) Tj ET
+BT /F4 8.5 Tf 0.15 0.15 0.15 rg 60 459.5 Td (|                                                   |) Tj ET
+BT /F4 8.5 Tf 0.15 0.15 0.15 rg 60 447 Td (| ------------------------------------------------- |  <-- Divider line) Tj ET
+BT /F4 8.5 Tf 0.15 0.15 0.15 rg 60 434.5 Td (|  WATER  [=======>     ]  3/8   14:20              |  <-- Active Habit, Progress Bar, Clock) Tj ET
+BT /F4 8.5 Tf 0.15 0.15 0.15 rg 60 422 Td (+---------------------------------------------------+) Tj ET
+BT /F2 10 Tf 0.2 0.2 0.2 rg 50 403.5 Td (RoboEyes Mood & Animation Matrix) Tj ET
+0.12 0.22 0.48 rg 50 375.5 495 15 re f
+BT /F2 8 Tf 1 1 1 rg 53 380 Td (Mood State) Tj ET
+BT /F2 8 Tf 1 1 1 rg 138 380 Td (Eye Expression \(RoboEyes\)) Tj ET
+BT /F2 8 Tf 1 1 1 rg 233 380 Td (Trigger Condition) Tj ET
+BT /F2 8 Tf 1 1 1 rg 338 380 Td (Buzzer Behavior) Tj ET
+BT /F2 8 Tf 1 1 1 rg 433 380 Td (Screen Dialogue / Subtitle) Tj ET
+0.96 0.97 1.0 rg 50 360.5 495 15 re f
+0.85 0.85 0.85 RG 0.5 w 50 360.5 495 15 re S
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 53 365 Td (Happy \(Default\)) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 138 365 Td (Round pupils, smooth blinks) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 233 365 Td (Habits on track, seated) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 338 365 Td (Occasional silent blink) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 433 365 Td (Doing great, human!) Tj ET
+1 1 1 rg 50 345.5 495 15 re f
+0.85 0.85 0.85 RG 0.5 w 50 345.5 495 15 re S
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 53 350 Td (Looking Left/Right) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 138 350 Td (Pupils track swipe direction) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 233 350 Td (Gesture Swipe Left / Right) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 338 350 Td (Subtle click) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 433 350 Td (Switches active habit) Tj ET
+0.96 0.97 1.0 rg 50 330.5 495 15 re f
+0.85 0.85 0.85 RG 0.5 w 50 330.5 495 15 re S
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 53 335 Td (Excited / Petting) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 138 335 Td (Curved arches \(smile\) + hearts) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 233 335 Td (Swipe UP or Hover close) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 338 335 Td (Low frequency purr tone) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 433 335 Td (*Purrrr... +1 Done!*) Tj ET
+1 1 1 rg 50 315.5 495 15 re f
+0.85 0.85 0.85 RG 0.5 w 50 315.5 495 15 re S
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 53 320 Td (Thirsty / Nudge) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 138 320 Td (Droopy half-closed eyelids) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 233 320 Td (> 90 min habit overdue) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 338 320 Td (Soft 2-tone meow drop) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 433 320 Td (Plz drink water ;_;) Tj ET
+0.96 0.97 1.0 rg 50 300.5 495 15 re f
+0.85 0.85 0.85 RG 0.5 w 50 300.5 495 15 re S
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 53 305 Td (Sleepy / Idle) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 138 305 Td (Closed horizontal slit lines) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 233 305 Td (PIR inactive > 10 mins) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 338 305 Td (Silent, OLED dimmed) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 433 305 Td (Human away. Sleeping...) Tj ET
+1 1 1 rg 50 285.5 495 15 re f
+0.85 0.85 0.85 RG 0.5 w 50 285.5 495 15 re S
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 53 290 Td (Curious / Welcome) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 138 290 Td (Wide alert eyes \(dilated\)) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 233 290 Td (PIR motion after sleep) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 338 290 Td (Two-note greeting chime) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 433 290 Td (Welcome back! Ready?) Tj ET
+0.96 0.97 1.0 rg 50 270.5 495 15 re f
+0.85 0.85 0.85 RG 0.5 w 50 270.5 495 15 re S
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 53 275 Td (Cranky \(Ergo Alert\)) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 138 275 Td (Narrow stern glare) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 233 275 Td (Seated > 50 min continuously) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 338 275 Td (Insistent rhythm chime) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 433 275 Td (Stretch! Move around!) Tj ET
+1 1 1 rg 50 255.5 495 15 re f
+0.85 0.85 0.85 RG 0.5 w 50 255.5 495 15 re S
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 53 260 Td (Celebrate / Win) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 138 260 Td (Star sparkle eyes + confetti) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 233 260 Td (All 5 daily targets reached) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 338 260 Td (8-bit victory melody) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 433 260 Td (ALL GOALS MET! WINNER!) Tj ET
+0.75 0.75 0.75 RG 0.5 w
+50 805 m 545 805 l S
+BT /F3 8 Tf 0.35 0.35 0.35 rg 50 810 Td (Desk Cat Companion - Refined Project Brief | COMET Ideathon 1.0) Tj ET
+50 45 m 545 45 l S
+BT /F1 8 Tf 0.35 0.35 0.35 rg 500 35 Td (Page 2 of 3) Tj ET
+BT /F3 8 Tf 0.35 0.35 0.35 rg 50 35 Td (CONFIDENTIAL - Damini Sori | IIIT Naya Raipur) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Length 7079 >>
+stream
+BT /F2 12.5 Tf 0.12 0.23 0.50 rg 50 783 Td (5. Touchless Gesture Vocabulary \(APDS-9960\)) Tj ET
+0.82 0.86 0.95 RG 1 w 50 779 m 545 779 l S
+BT /F1 9 Tf 0.2 0.2 0.2 rg 50 768 Td (The APDS-9960 uses four directional infrared photodiodes and internal state-machine processing to recognize) Tj ET
+BT /F1 9 Tf 0.2 0.2 0.2 rg 50 756 Td (unambiguous directional gestures:) Tj ET
+BT /F1 8.5 Tf 0.2 0.2 0.2 rg 62 741 Td (- Swipe Right: Advance to the next task in the carousel \(Water -> 20-20-20 Eyes -> Posture\). Eyes glance right.) Tj ET
+BT /F1 8.5 Tf 0.2 0.2 0.2 rg 62 726.5 Td (- Swipe Left: Return to the previous habit in the task carousel. Eyes glance left.) Tj ET
+BT /F1 8.5 Tf 0.2 0.2 0.2 rg 62 712 Td (- Swipe UP \(The Dedicated "Done" Gesture\): Increments active task \(+1\), triggers celebration purr, flashes heart) Tj ET
+BT /F1 8.5 Tf 0.2 0.2 0.2 rg 62 700.5 Td (icons, and recalculates daily completion.) Tj ET
+BT /F1 8.5 Tf 0.2 0.2 0.2 rg 62 686 Td (- Hover Close \(~1.5s\): "Pet the cat" or acknowledge and silence an active ergonomic stretch/drink alert.) Tj ET
+BT /F1 8.5 Tf 0.2 0.2 0.2 rg 62 671.5 Td (- Swipe Down: Displays the Daily Statistics Summary Card \(total habits completed, sitting hours, daily streak\).) Tj ET
+BT /F2 12.5 Tf 0.12 0.23 0.50 rg 50 650 Td (6. Zero-Cloud Task Configuration Portal \(Captive Portal\)) Tj ET
+0.82 0.86 0.95 RG 1 w 50 646 m 545 646 l S
+BT /F1 9 Tf 0.2 0.2 0.2 rg 50 635 Td (No third-party app or router connection is required. The ESP8266 broadcasts its own standalone Access Point) Tj ET
+BT /F1 9 Tf 0.2 0.2 0.2 rg 50 623 Td (and Captive Portal, guaranteeing 100% demo stability under congested campus Wi-Fi conditions:) Tj ET
+BT /F1 8.5 Tf 0.2 0.2 0.2 rg 62 608 Td (- Access Point Credentials: SSID "DeskCat-Companion" | WPA2 Password "meow1234".) Tj ET
+BT /F1 8.5 Tf 0.2 0.2 0.2 rg 62 593.5 Td (- Captive Portal Automation: Connecting triggers the smartphone OS "Sign in to network" prompt, immediately) Tj ET
+BT /F1 8.5 Tf 0.2 0.2 0.2 rg 62 582 Td (serving http://192.168.4.1 without manual URL entry.) Tj ET
+BT /F1 8.5 Tf 0.2 0.2 0.2 rg 62 567.5 Td (- Automatic Time Sync: Background client JS automatically transmits current phone time \(new Date\(\)\) to ESP8266,) Tj ET
+BT /F1 8.5 Tf 0.2 0.2 0.2 rg 62 556 Td (eliminating the need for an external DS3231 RTC clock.) Tj ET
+BT /F1 8.5 Tf 0.2 0.2 0.2 rg 62 541.5 Td (- Quick-Add Habit Presets: 1-tap buttons for common student habits \(Water, 20-20-20 Eyes, Posture Stretch,) Tj ET
+BT /F1 8.5 Tf 0.2 0.2 0.2 rg 62 530 Td (Pomodoro\) plus custom names \(up to 12 chars\).) Tj ET
+BT /F1 8.5 Tf 0.2 0.2 0.2 rg 62 515.5 Td (- Non-Volatile Storage: Task profiles, daily targets, and streaks persist across power cuts using ESP8266) Tj ET
+BT /F1 8.5 Tf 0.2 0.2 0.2 rg 62 504 Td (internal EEPROM / LittleFS.) Tj ET
+BT /F2 12.5 Tf 0.12 0.23 0.50 rg 50 482.5 Td (7. COMET Ideathon 5-Day Execution Roadmap) Tj ET
+0.82 0.86 0.95 RG 1 w 50 478.5 m 545 478.5 l S
+0.12 0.22 0.48 rg 50 452.5 495 15 re f
+BT /F2 8 Tf 1 1 1 rg 53 457 Td (Day) Tj ET
+BT /F2 8 Tf 1 1 1 rg 98 457 Td (Core Focus & Deliverables) Tj ET
+BT /F2 8 Tf 1 1 1 rg 328 457 Td (Completion Verification Criteria) Tj ET
+0.96 0.97 1.0 rg 50 437.5 495 15 re f
+0.85 0.85 0.85 RG 0.5 w 50 437.5 495 15 re S
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 53 442 Td (Day 1) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 98 442 Td (Component Issuance & Base Hardware Verification) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 328 442 Td (OLED displays RoboEyes demo; APDS-9960 prints Raw Gestures to Serial.) Tj ET
+1 1 1 rg 50 422.5 495 15 re f
+0.85 0.85 0.85 RG 0.5 w 50 422.5 495 15 re S
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 53 427 Td (Day 2) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 98 427 Td (Gesture Engine & RoboEyes State Machine Integration) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 328 427 Td (Swipe L/R switches tasks & moves pupils; Swipe UP increments counter & purrs.) Tj ET
+0.96 0.97 1.0 rg 50 407.5 495 15 re f
+0.85 0.85 0.85 RG 0.5 w 50 407.5 495 15 re S
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 53 412 Td (Day 3) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 98 412 Td (PIR Motion Sensor & Ergonomic Presence Logic) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 328 412 Td (Cat sleeps after 10m idle; Cranky glare alert triggers on 50m sitting.) Tj ET
+1 1 1 rg 50 392.5 495 15 re f
+0.85 0.85 0.85 RG 0.5 w 50 392.5 495 15 re S
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 53 397 Td (Day 4) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 98 397 Td (Captive Portal Web Server & Auto-Time Sync) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 328 397 Td (Phone connects, syncs time, updates tasks in EEPROM; midnight reset.) Tj ET
+0.96 0.97 1.0 rg 50 377.5 495 15 re f
+0.85 0.85 0.85 RG 0.5 w 50 377.5 495 15 re S
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 53 382 Td (Day 5) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 98 382 Td (Cardboard Desk Enclosure, Pitch Deck & Demo Rehearsal) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 328 382 Td (Three flawless end-to-end runs; 8-slide presentation & backup video.) Tj ET
+BT /F2 12.5 Tf 0.12 0.23 0.50 rg 50 363.5 Td (8. Pitch & Judging Criteria Strategy \(55 Marks Total\)) Tj ET
+0.82 0.86 0.95 RG 1 w 50 359.5 m 545 359.5 l S
+0.12 0.22 0.48 rg 50 333.5 495 15 re f
+BT /F2 8 Tf 1 1 1 rg 53 338 Td (Criterion) Tj ET
+BT /F2 8 Tf 1 1 1 rg 163 338 Td (Marks) Tj ET
+BT /F2 8 Tf 1 1 1 rg 198 338 Td (How This Refined Build Wins Maximum Score) Tj ET
+0.96 0.97 1.0 rg 50 318.5 495 15 re f
+0.85 0.85 0.85 RG 0.5 w 50 318.5 495 15 re S
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 53 323 Td (Creativity of Idea) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 163 323 Td (10) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 198 323 Td (Reframed from a passive pet into an active ergonomic companion with animated RoboEyes and touchless optical gestures.) Tj ET
+1 1 1 rg 50 303.5 495 15 re f
+0.85 0.85 0.85 RG 0.5 w 50 303.5 495 15 re S
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 53 308 Td (Presentation Ability) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 163 308 Td (15) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 198 308 Td (Problem-first hook \(phone distraction vs ambient hardware\), 30-second live demo, pre-recorded backup video.) Tj ET
+0.96 0.97 1.0 rg 50 288.5 495 15 re f
+0.85 0.85 0.85 RG 0.5 w 50 288.5 495 15 re S
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 53 293 Td (Research & Depth) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 163 293 Td (15) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 198 293 Td (Explain APDS-9960 optical photodiode phase difference, non-blocking millis\(\) FSM, and passive ergonomic presence analytics.) Tj ET
+1 1 1 rg 50 273.5 495 15 re f
+0.85 0.85 0.85 RG 0.5 w 50 273.5 495 15 re S
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 53 278 Td (Prototype / Architecture) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 163 278 Td (15) Tj ET
+BT /F1 7.5 Tf 0.2 0.2 0.2 rg 198 278 Td (Fully demonstrable physical prototype, smooth procedural OLED animations, zero cloud dependence, and clean breadboard pinout.) Tj ET
+0.75 0.75 0.75 RG 0.5 w
+50 805 m 545 805 l S
+BT /F3 8 Tf 0.35 0.35 0.35 rg 50 810 Td (Desk Cat Companion - Refined Project Brief | COMET Ideathon 1.0) Tj ET
+50 45 m 545 45 l S
+BT /F1 8 Tf 0.35 0.35 0.35 rg 500 35 Td (Page 3 of 3) Tj ET
+BT /F3 8 Tf 0.35 0.35 0.35 rg 50 35 Td (CONFIDENTIAL - Damini Sori | IIIT Naya Raipur) Tj ET
+endstream
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000127 00000 n 
+0000000467 00000 n 
+0000000589 00000 n 
+0000000711 00000 n 
+0000000833 00000 n 
+0000007467 00000 n 
+0000017713 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+24844
+%%EOF

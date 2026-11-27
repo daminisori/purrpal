@@ -1,0 +1,214 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 5 0 R 6 0 R] /Count 3 >>
+endobj
+3 0 obj
+<<
+  /F1 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+  /F2 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+  /F3 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique >>
+  /F4 << /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+  /F5 << /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+>>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 7 0 R /Resources << /Font 3 0 R >> >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 8 0 R /Resources << /Font 3 0 R >> >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 9 0 R /Resources << /Font 3 0 R >> >>
+endobj
+7 0 obj
+<< /Length 5746 >>
+stream
+BT /F2 19 Tf 0.10 0.22 0.52 rg 50 790 Td (Desk Cat Companion \(PurrPal\)) Tj ET
+BT /F3 10.5 Tf 0.35 0.35 0.35 rg 50 771 Td (Pitch Deck Master Script & Judge Q&A Defense Guide) Tj ET
+0.10 0.22 0.52 RG 2 w 50 754 m 545 754 l S
+BT /F1 8.8 Tf 0.2 0.2 0.2 rg 50 740 Td (This master guide provides the exact slide-by-slide verbal script for the 5-minute COMET Ideathon presentation,) Tj ET
+BT /F1 8.8 Tf 0.2 0.2 0.2 rg 50 728.2 Td (followed by 12 difficult technical questions anticipated from faculty and student judges with winning model) Tj ET
+BT /F1 8.8 Tf 0.2 0.2 0.2 rg 50 716.4000000000001 Td (answers.) Tj ET
+BT /F2 12.5 Tf 0.12 0.23 0.50 rg 50 694.6000000000001 Td (Part 1: The 8-Slide Pitch Deck Presentation) Tj ET
+0.82 0.86 0.95 RG 1 w 50 690.6000000000001 m 545 690.6000000000001 l S
+BT /F2 10 Tf 0.2 0.2 0.2 rg 50 676.6000000000001 Td (Slide 1: Title & Hook \(The 30-Second Opening\)) Tj ET
+0.80 0.85 0.95 RG 0.97 0.98 1.0 rg 0.75 w
+50 621.6000000000001 495 42 re B
+BT /F2 8.5 Tf 0.15 0.25 0.5 rg 60 651.6000000000001 Td (On-Screen Visual:) Tj ET
+BT /F1 8 Tf 0.2 0.2 0.2 rg 60 639.6000000000001 Td (Hero image of PurrPal on modern desk. Title: "PurrPal: Touchless Ambient Habit Pet". Subtitle: Damini Sori | IIIT-NR) Tj ET
+BT /F3 7.5 Tf 0.4 0.4 0.4 rg 60 628.6000000000001 Td (Keep text minimal, use strong imagery and live hardware demo) Tj ET
+BT /F3 8.5 Tf 0.15 0.25 0.25 rg 55 615.6000000000001 Td (Speaker Script: "Good morning respected judges. How many times have you unlocked your phone just to log a glass of) Tj ET
+BT /F3 8.5 Tf 0.15 0.25 0.25 rg 55 604.1000000000001 Td (water, only to find yourself 20 minutes later mindlessly scrolling Instagram? Smartphone habit trackers fail) Tj ET
+BT /F3 8.5 Tf 0.15 0.25 0.25 rg 55 592.6000000000001 Td (because the phone itself is the distraction. Today, I introduce PurrPal: a touchless, context-aware desk companion) Tj ET
+BT /F3 8.5 Tf 0.15 0.25 0.25 rg 55 581.1000000000001 Td (that builds healthy habits without touching a phone.") Tj ET
+BT /F2 10 Tf 0.2 0.2 0.2 rg 50 557.6000000000001 Td (Slide 2: The Problem: The Attention Paradox) Tj ET
+0.80 0.85 0.95 RG 0.97 0.98 1.0 rg 0.75 w
+50 502.60000000000014 495 42 re B
+BT /F2 8.5 Tf 0.15 0.25 0.5 rg 60 532.6000000000001 Td (On-Screen Visual:) Tj ET
+BT /F1 8 Tf 0.2 0.2 0.2 rg 60 520.6000000000001 Td (Graphic: Smartphone notification flood vs Broken study flow state. Stat: 84% of mobile habit notifications are dismissed.) Tj ET
+BT /F3 7.5 Tf 0.4 0.4 0.4 rg 60 509.60000000000014 Td (Keep text minimal, use strong imagery and live hardware demo) Tj ET
+BT /F3 8.5 Tf 0.15 0.25 0.25 rg 55 496.60000000000014 Td (Speaker Script: "Current productivity tools suffer from notification fatigue. Mobile alerts pull students out of) Tj ET
+BT /F3 8.5 Tf 0.15 0.25 0.25 rg 55 485.10000000000014 Td (deep work. Furthermore, physical buttons on desks collect dirt and require interruptive physical contact. We needed) Tj ET
+BT /F3 8.5 Tf 0.15 0.25 0.25 rg 55 473.60000000000014 Td (an unobtrusive, ambient physical presence that holds us accountable gently and seamlessly.") Tj ET
+BT /F2 10 Tf 0.2 0.2 0.2 rg 50 450.10000000000014 Td (Slide 3: The Solution: Physical, Ambient & Touchless) Tj ET
+0.80 0.85 0.95 RG 0.97 0.98 1.0 rg 0.75 w
+50 395.10000000000014 495 42 re B
+BT /F2 8.5 Tf 0.15 0.25 0.5 rg 60 425.10000000000014 Td (On-Screen Visual:) Tj ET
+BT /F1 8 Tf 0.2 0.2 0.2 rg 60 413.10000000000014 Td (3 Pillars: 1. Animated OLED Companion | 2. APDS-9960 Touchless Gestures | 3. Passive PIR Ergonomic Sentinel) Tj ET
+BT /F3 7.5 Tf 0.4 0.4 0.4 rg 60 402.10000000000014 Td (Keep text minimal, use strong imagery and live hardware demo) Tj ET
+BT /F3 8.5 Tf 0.15 0.25 0.25 rg 55 389.10000000000014 Td (Speaker Script: "PurrPal sits right on your desk. Driven by an animated OLED screen, the cats mood directly) Tj ET
+BT /F3 8.5 Tf 0.15 0.25 0.25 rg 55 377.60000000000014 Td (reflects your daily habits: hydration, eye rests, and stretching. You interact with zero physical touch: a simple) Tj ET
+BT /F3 8.5 Tf 0.15 0.25 0.25 rg 55 366.10000000000014 Td (swipe up logs your habit, while an infrared PIR sensor passively tracks your continuous desk sitting time.") Tj ET
+BT /F2 10 Tf 0.2 0.2 0.2 rg 50 342.60000000000014 Td (Slide 4: System Architecture & Frugal Hardware) Tj ET
+0.80 0.85 0.95 RG 0.97 0.98 1.0 rg 0.75 w
+50 287.60000000000014 495 42 re B
+BT /F2 8.5 Tf 0.15 0.25 0.5 rg 60 317.60000000000014 Td (On-Screen Visual:) Tj ET
+BT /F1 8 Tf 0.2 0.2 0.2 rg 60 305.60000000000014 Td (Clean block diagram showing ESP8266 connecting to I2C Bus \(OLED + APDS-9960\), PIR Sensor, and Buzzer.) Tj ET
+BT /F3 7.5 Tf 0.4 0.4 0.4 rg 60 294.60000000000014 Td (Keep text minimal, use strong imagery and live hardware demo) Tj ET
+BT /F3 8.5 Tf 0.15 0.25 0.25 rg 55 281.60000000000014 Td (Speaker Script: "The hardware architecture is engineered for frugal reproducibility. An ESP8266 microcontroller) Tj ET
+BT /F3 8.5 Tf 0.15 0.25 0.25 rg 55 270.10000000000014 Td (acts as the central brain. Both the 0.96 inch SSD1306 OLED and the APDS-9960 gesture sensor run on a shared) Tj ET
+BT /F3 8.5 Tf 0.15 0.25 0.25 rg 55 258.60000000000014 Td (hardware I2C bus. A PIR sensor detects human body heat motion, and an active buzzer produces lifelike purrs and) Tj ET
+BT /F3 8.5 Tf 0.15 0.25 0.25 rg 55 247.10000000000014 Td (meows. Total bill of materials: 100% issued from our institute IoT lab.") Tj ET
+0.75 0.75 0.75 RG 0.5 w
+50 805 m 545 805 l S
+BT /F3 8 Tf 0.35 0.35 0.35 rg 50 810 Td (Desk Cat Companion - Pitch Script & Judge Q&A Defense Guide | COMET Ideathon 1.0) Tj ET
+50 45 m 545 45 l S
+BT /F1 8 Tf 0.35 0.35 0.35 rg 500 35 Td (Page 1 of 3) Tj ET
+BT /F3 8 Tf 0.35 0.35 0.35 rg 50 35 Td (PITCH & DEFENSE HANDBOOK - Damini Sori | IIIT Naya Raipur) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Length 5918 >>
+stream
+BT /F2 10 Tf 0.2 0.2 0.2 rg 50 787 Td (Slide 5: Technical Depth: Signal Processing & State Machine) Tj ET
+0.80 0.85 0.95 RG 0.97 0.98 1.0 rg 0.75 w
+50 732 495 42 re B
+BT /F2 8.5 Tf 0.15 0.25 0.5 rg 60 762 Td (On-Screen Visual:) Tj ET
+BT /F1 8 Tf 0.2 0.2 0.2 rg 60 750 Td (Diagram of APDS-9960 optical photodiode phase difference + Finite State Machine diagram of 7 Cat Moods.) Tj ET
+BT /F3 7.5 Tf 0.4 0.4 0.4 rg 60 739 Td (Keep text minimal, use strong imagery and live hardware demo) Tj ET
+BT /F3 8.5 Tf 0.15 0.25 0.25 rg 55 726 Td (Speaker Script: "Beneath the cute exterior is robust embedded engineering. Gesture recognition uses optical) Tj ET
+BT /F3 8.5 Tf 0.15 0.25 0.25 rg 55 714.5 Td (phase-shift detection across four directional infrared photodiodes, processed via hardware interrupts. The cat runs) Tj ET
+BT /F3 8.5 Tf 0.15 0.25 0.25 rg 55 703 Td (a non-blocking Finite State Machine evaluating presence, time elapsed, and habit progress without a single blocking) Tj ET
+BT /F3 8.5 Tf 0.15 0.25 0.25 rg 55 691.5 Td (delay call, ensuring the Wi-Fi web server stays 100% responsive.") Tj ET
+BT /F2 10 Tf 0.2 0.2 0.2 rg 50 668 Td (Slide 6: Live Demonstration \(The 45-Second Demo\)) Tj ET
+0.80 0.85 0.95 RG 0.97 0.98 1.0 rg 0.75 w
+50 613 495 42 re B
+BT /F2 8.5 Tf 0.15 0.25 0.5 rg 60 643 Td (On-Screen Visual:) Tj ET
+BT /F1 8 Tf 0.2 0.2 0.2 rg 60 631 Td (LIVE PROTOTYPE ON TABLE: Camera feeds or judges gathering around hardware. Backup video on standby.) Tj ET
+BT /F3 7.5 Tf 0.4 0.4 0.4 rg 60 620 Td (Keep text minimal, use strong imagery and live hardware demo) Tj ET
+BT /F3 8.5 Tf 0.15 0.25 0.25 rg 55 607 Td (Speaker Script: "Watch as I sit at the desk: the PIR sensor detects motion, and PurrPals eyes immediately open with) Tj ET
+BT /F3 8.5 Tf 0.15 0.25 0.25 rg 55 595.5 Td (a welcoming chime. Now, I take a sip of water. Without touching anything, I make a quick upward swipe over the) Tj ET
+BT /F3 8.5 Tf 0.15 0.25 0.25 rg 55 584 Td (sensor: the cat blinks happily, purrs, and the water progress counter advances. If I swipe right, I seamlessly) Tj ET
+BT /F3 8.5 Tf 0.15 0.25 0.25 rg 55 572.5 Td (browse to my 20-20-20 eye rest habit.") Tj ET
+BT /F2 10 Tf 0.2 0.2 0.2 rg 50 549 Td (Slide 7: Privacy, Ergonomics & Zero-Cloud Philosophy) Tj ET
+0.80 0.85 0.95 RG 0.97 0.98 1.0 rg 0.75 w
+50 494 495 42 re B
+BT /F2 8.5 Tf 0.15 0.25 0.5 rg 60 524 Td (On-Screen Visual:) Tj ET
+BT /F1 8 Tf 0.2 0.2 0.2 rg 60 512 Td (Feature highlights: Captive Portal phone setup, Auto-Time Sync, Air-gapped privacy, Sedentary Posture Alerts.) Tj ET
+BT /F3 7.5 Tf 0.4 0.4 0.4 rg 60 501 Td (Keep text minimal, use strong imagery and live hardware demo) Tj ET
+BT /F3 8.5 Tf 0.15 0.25 0.25 rg 55 488 Td (Speaker Script: "Unlike commercial smart gadgets that sell your routine to the cloud, PurrPal is 100% air-gapped.) Tj ET
+BT /F3 8.5 Tf 0.15 0.25 0.25 rg 55 476.5 Td (You configure tasks once through its self-hosted Wi-Fi hotspot which auto-syncs your phones clock. Furthermore, if) Tj ET
+BT /F3 8.5 Tf 0.15 0.25 0.25 rg 55 465 Td (you sit continuously for over 50 minutes, the cat glares sternly to protect your spine and posture.") Tj ET
+BT /F2 10 Tf 0.2 0.2 0.2 rg 50 441.5 Td (Slide 8: Conclusion, Impact & Future Scope) Tj ET
+0.80 0.85 0.95 RG 0.97 0.98 1.0 rg 0.75 w
+50 386.5 495 42 re B
+BT /F2 8.5 Tf 0.15 0.25 0.5 rg 60 416.5 Td (On-Screen Visual:) Tj ET
+BT /F1 8 Tf 0.2 0.2 0.2 rg 60 404.5 Td (Summary metrics: 0 INR cost, 100% lab parts. Future: Custom PCB, 3D printed enclosure, BLE mesh sync.) Tj ET
+BT /F3 7.5 Tf 0.4 0.4 0.4 rg 60 393.5 Td (Keep text minimal, use strong imagery and live hardware demo) Tj ET
+BT /F3 8.5 Tf 0.15 0.25 0.25 rg 55 380.5 Td (Speaker Script: "In conclusion, PurrPal bridges human-computer interaction, ergonomics, and frugal engineering. It) Tj ET
+BT /F3 8.5 Tf 0.15 0.25 0.25 rg 55 369 Td (proves that meaningful ambient hardware does not require expensive sensors or complex cloud servers. Thank you, and) Tj ET
+BT /F3 8.5 Tf 0.15 0.25 0.25 rg 55 357.5 Td (I am now ready for your questions.") Tj ET
+BT /F2 12.5 Tf 0.12 0.23 0.50 rg 50 330 Td (Part 2: Top 12 Tough Judge Questions & Winning Answers) Tj ET
+0.82 0.86 0.95 RG 1 w 50 326 m 545 326 l S
+BT /F2 9 Tf 0.10 0.22 0.52 rg 50 315 Td (Q1: Why use an optical gesture sensor like APDS-9960 instead of cheap ultrasonic sensors \(HC-SR04\)?) Tj ET
+BT /F1 8.5 Tf 0.25 0.25 0.25 rg 60 300 Td (Response: Ultrasonic sensors rely on sound echoes, which bounce unpredictably off laptop screens, coffee mugs, and) Tj ET
+BT /F1 8.5 Tf 0.25 0.25 0.25 rg 60 288.5 Td (clothing, causing frequent false triggers. The APDS-9960 uses four directional infrared photodiodes in silicon,) Tj ET
+BT /F1 8.5 Tf 0.25 0.25 0.25 rg 60 277 Td (detecting true optical phase difference. Furthermore, it operates on the I2C bus at native 3.3V, saving 4 GPIO) Tj ET
+BT /F1 8.5 Tf 0.25 0.25 0.25 rg 60 265.5 Td (pins and eliminating noisy 5V-to-3.3V resistor voltage dividers.) Tj ET
+BT /F2 9 Tf 0.10 0.22 0.52 rg 50 248 Td (Q2: Why did you choose an animated OLED over a standard 20x4 Character LCD?) Tj ET
+BT /F1 8.5 Tf 0.25 0.25 0.25 rg 60 233 Td (Response: A character LCD is restricted to fixed 5x8 text blocks with visible gaps, making fluid facial animation) Tj ET
+BT /F1 8.5 Tf 0.25 0.25 0.25 rg 60 221.5 Td (impossible. The 0.96 inch SSD1306 OLED provides 8,192 addressable pixels, enabling the FluxGarage RoboEyes library) Tj ET
+BT /F1 8.5 Tf 0.25 0.25 0.25 rg 60 210 Td (to render procedural blinking, eye tracking, and emotional states that make the companion feel alive and engaging.) Tj ET
+0.75 0.75 0.75 RG 0.5 w
+50 805 m 545 805 l S
+BT /F3 8 Tf 0.35 0.35 0.35 rg 50 810 Td (Desk Cat Companion - Pitch Script & Judge Q&A Defense Guide | COMET Ideathon 1.0) Tj ET
+50 45 m 545 45 l S
+BT /F1 8 Tf 0.35 0.35 0.35 rg 500 35 Td (Page 2 of 3) Tj ET
+BT /F3 8 Tf 0.35 0.35 0.35 rg 50 35 Td (PITCH & DEFENSE HANDBOOK - Damini Sori | IIIT Naya Raipur) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Length 6642 >>
+stream
+BT /F2 9 Tf 0.10 0.22 0.52 rg 50 790 Td (Q3: What prevents false gesture triggers from ambient room lighting or sunlight?) Tj ET
+BT /F1 8.5 Tf 0.25 0.25 0.25 rg 60 775 Td (Response: The APDS-9960 incorporates built-in optical ambient light rejection and an optical filter that isolates) Tj ET
+BT /F1 8.5 Tf 0.25 0.25 0.25 rg 60 763.5 Td (the 950 nm infrared wavelength emitted by its internal LED. Additionally, our firmware enforces an interrupt) Tj ET
+BT /F1 8.5 Tf 0.25 0.25 0.25 rg 60 752 Td (threshold and gesture timeout window \(300 ms\), completely ignoring steady ambient sunlight or fluorescent office) Tj ET
+BT /F1 8.5 Tf 0.25 0.25 0.25 rg 60 740.5 Td (lights.) Tj ET
+BT /F2 9 Tf 0.10 0.22 0.52 rg 50 723 Td (Q4: Why does the user have to make a gesture to log water? Why not automate it with a load cell scale?) Tj ET
+BT /F1 8.5 Tf 0.25 0.25 0.25 rg 60 708 Td (Response: We intentionally evaluated a load cell coaster, but in habit psychology, completely passive tracking) Tj ET
+BT /F1 8.5 Tf 0.25 0.25 0.25 rg 60 696.5 Td (fails to build conscious behavioral mindfulness. Taking a mindful sip followed by an intentional touchless flick) Tj ET
+BT /F1 8.5 Tf 0.25 0.25 0.25 rg 60 685 Td (creates a micro-reward dopamine loop \(the cat purring\). Practically, touchless logging also prevents wet fingers) Tj ET
+BT /F1 8.5 Tf 0.25 0.25 0.25 rg 60 673.5 Td (from smudging buttons or phones.) Tj ET
+BT /F2 9 Tf 0.10 0.22 0.52 rg 50 656 Td (Q5: How do you keep track of time and midnight resets without an external RTC module \(DS3231\)?) Tj ET
+BT /F1 8.5 Tf 0.25 0.25 0.25 rg 60 641 Td (Response: When the user connects their phone to the PurrPal Wi-Fi hotspot to set tasks, our captive portal page) Tj ET
+BT /F1 8.5 Tf 0.25 0.25 0.25 rg 60 629.5 Td (executes a lightweight JavaScript snippet that grabs the phones local time and syncs it to the ESP8266 internal) Tj ET
+BT /F1 8.5 Tf 0.25 0.25 0.25 rg 60 618 Td (clock. The ESP8266 then tracks seconds accurately using hardware timers and resets the habit counters at 00:00) Tj ET
+BT /F1 8.5 Tf 0.25 0.25 0.25 rg 60 606.5 Td (midnight.) Tj ET
+BT /F2 9 Tf 0.10 0.22 0.52 rg 50 589 Td (Q6: How does the PIR motion sensor differentiate between the user and someone walking past the desk?) Tj ET
+BT /F1 8.5 Tf 0.25 0.25 0.25 rg 60 574 Td (Response: The PIR sensor is recessed inside the enclosure and fitted with a narrow-angle cone shield restricting) Tj ET
+BT /F1 8.5 Tf 0.25 0.25 0.25 rg 60 562.5 Td (its field of view to approximately 60 degrees directly in front of the chair. It only registers motion within 0.5) Tj ET
+BT /F1 8.5 Tf 0.25 0.25 0.25 rg 60 551 Td (to 1 meter directly at the desk workstation, ignoring distant passersby.) Tj ET
+BT /F2 9 Tf 0.10 0.22 0.52 rg 50 533.5 Td (Q7: What happens if the device loses power? Are all my configured tasks deleted?) Tj ET
+BT /F1 8.5 Tf 0.25 0.25 0.25 rg 60 518.5 Td (Response: No. All task names, daily target numbers, and active streaks are written directly to the ESP8266) Tj ET
+BT /F1 8.5 Tf 0.25 0.25 0.25 rg 60 507 Td (non-volatile EEPROM/LittleFS flash memory upon saving. They persist indefinitely across power outages and reboots.) Tj ET
+BT /F2 9 Tf 0.10 0.22 0.52 rg 50 489.5 Td (Q8: Does the Wi-Fi hotspot create security vulnerabilities or require internet access?) Tj ET
+BT /F1 8.5 Tf 0.25 0.25 0.25 rg 60 474.5 Td (Response: The device is completely offline and air-gapped; it does not connect to the campus network or internet,) Tj ET
+BT /F1 8.5 Tf 0.25 0.25 0.25 rg 60 463 Td (eliminating cloud data interception. The Access Point uses WPA2 password encryption, runs only for setup, and can) Tj ET
+BT /F1 8.5 Tf 0.25 0.25 0.25 rg 60 451.5 Td (automatically disable its Wi-Fi radio after 5 minutes of inactivity to save power and enhance security.) Tj ET
+BT /F2 9 Tf 0.10 0.22 0.52 rg 50 434 Td (Q9: Why use ESP8266 instead of Arduino Uno or Raspberry Pi?) Tj ET
+BT /F1 8.5 Tf 0.25 0.25 0.25 rg 60 419 Td (Response: An Arduino Uno lacks built-in Wi-Fi, has insufficient flash memory for web server hosting, and operates) Tj ET
+BT /F1 8.5 Tf 0.25 0.25 0.25 rg 60 407.5 Td (at 5V which requires level shifting for 3.3V sensors. A Raspberry Pi is over-engineered, draws 5 to 10 times more) Tj ET
+BT /F1 8.5 Tf 0.25 0.25 0.25 rg 60 396 Td (power, and takes 30 seconds to boot. The ESP8266 provides 3.3V logic, Wi-Fi SoftAP, 80 MHz processing speed, and) Tj ET
+BT /F1 8.5 Tf 0.25 0.25 0.25 rg 60 384.5 Td (costs a fraction of a Pi.) Tj ET
+BT /F2 9 Tf 0.10 0.22 0.52 rg 50 367 Td (Q10: How does the ergonomic sitting timer work?) Tj ET
+BT /F1 8.5 Tf 0.25 0.25 0.25 rg 60 352 Td (Response: The firmware monitors PIR state transitions. If motion pulses continue regularly over a 50-minute window) Tj ET
+BT /F1 8.5 Tf 0.25 0.25 0.25 rg 60 340.5 Td (without an interruption of at least 5 minutes \(indicating the user has not stood up\), the cat transitions to the) Tj ET
+BT /F1 8.5 Tf 0.25 0.25 0.25 rg 60 329 Td (Cranky mood \(=o_o=\)! with an audible stretch alert, encouraging the user to take an ergonomic break.) Tj ET
+BT /F2 9 Tf 0.10 0.22 0.52 rg 50 311.5 Td (Q11: What was the single hardest engineering challenge you encountered during the build?) Tj ET
+BT /F1 8.5 Tf 0.25 0.25 0.25 rg 60 296.5 Td (Response: Balancing the non-blocking I2C bus timing. Reading high-rate gesture data from the APDS-9960 while) Tj ET
+BT /F1 8.5 Tf 0.25 0.25 0.25 rg 60 285 Td (refreshing the OLED display and serving HTTP packets from the WebServer required replacing all standard delay\(\)) Tj ET
+BT /F1 8.5 Tf 0.25 0.25 0.25 rg 60 273.5 Td (calls with non-blocking millis\(\) state tracking to ensure the display never flickers and gestures register) Tj ET
+BT /F1 8.5 Tf 0.25 0.25 0.25 rg 60 262 Td (instantly.) Tj ET
+BT /F2 9 Tf 0.10 0.22 0.52 rg 50 244.5 Td (Q12: What is the total production cost if manufactured at scale?) Tj ET
+BT /F1 8.5 Tf 0.25 0.25 0.25 rg 60 229.5 Td (Response: In single-unit lab prototyping, the parts total under 1,000 INR. If mass-produced on a custom PCB with) Tj ET
+BT /F1 8.5 Tf 0.25 0.25 0.25 rg 60 218 Td (SMD components and an injection-molded enclosure, the bill of materials drops to approximately 450 to 550 INR \($5) Tj ET
+BT /F1 8.5 Tf 0.25 0.25 0.25 rg 60 206.5 Td (to $6 USD\), making it an affordable student consumer product.) Tj ET
+0.75 0.75 0.75 RG 0.5 w
+50 805 m 545 805 l S
+BT /F3 8 Tf 0.35 0.35 0.35 rg 50 810 Td (Desk Cat Companion - Pitch Script & Judge Q&A Defense Guide | COMET Ideathon 1.0) Tj ET
+50 45 m 545 45 l S
+BT /F1 8 Tf 0.35 0.35 0.35 rg 500 35 Td (Page 3 of 3) Tj ET
+BT /F3 8 Tf 0.35 0.35 0.35 rg 50 35 Td (PITCH & DEFENSE HANDBOOK - Damini Sori | IIIT Naya Raipur) Tj ET
+endstream
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000127 00000 n 
+0000000467 00000 n 
+0000000589 00000 n 
+0000000711 00000 n 
+0000000833 00000 n 
+0000006631 00000 n 
+0000012601 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+19295
+%%EOF

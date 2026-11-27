@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PurrPal — Complete Prototype Workstation</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <span class="cat-logo">🐾</span>
+        <h1>PurrPal <span>Full Prototype Rig</span></h1>
+      </div>
+      <p class="subtitle">Tri-Module Architecture: OLED Simulator + Task Manager + Motion/Gesture Rig</p>
+    </header>
+
+    <!-- 3-Column Workstation Grid -->
+    <main class="workstation-grid">
+      
+      <!-- ================= COLUMN 1: OLED HARDWARE MODULE ================= -->
+      <section class="col-oled">
+        <div class="panel-card oled-card">
+          <div class="card-header">
+            <h3>Module 1: 0.96" SSD1306 OLED</h3>
+            <span class="badge badge-accent" id="activeMoodBadge">HAPPY</span>
+          </div>
+
+          <!-- Physical OLED PCB Replica -->
+          <div class="oled-pcb">
+            <div class="pcb-pins">
+              <div class="pin"><span class="pin-dot"></span>GND</div>
+              <div class="pin"><span class="pin-dot"></span>VCC</div>
+              <div class="pin"><span class="pin-dot"></span>SCL</div>
+              <div class="pin"><span class="pin-dot"></span>SDA</div>
+            </div>
+
+            <div class="screw-hole top-left"></div>
+            <div class="screw-hole top-right"></div>
+            <div class="screw-hole bottom-left"></div>
+            <div class="screw-hole bottom-right"></div>
+
+            <div class="oled-bezel">
+              <canvas id="oledCanvas" width="128" height="64"></canvas>
+              <div class="glass-glare"></div>
+            </div>
+
+            <div class="pcb-footer">
+              <span class="pcb-text">128 × 64 I2C OLED (0x3C)</span>
+              <span class="badge" id="currentViewBadge">CAT VIEW</span>
+            </div>
+          </div>
+
+          <!-- Display Mode Switcher -->
+          <div class="btn-group view-switcher">
+            <button class="btn btn-sm active" id="btnViewCat">🐱 Cat View</button>
+            <button class="btn btn-sm" id="btnViewDashboard">📊 Dashboard</button>
+            <button class="btn btn-sm" id="btnViewSplit">🌓 Split View</button>
+          </div>
+
+          <!-- 7 Mood State Selectors -->
+          <div class="mood-selector-block">
+            <span class="label-tiny">OLED EXPRESSIONS (7 FSM STATES):</span>
+            <div class="mood-chips">
+              <button class="chip btn-mood active" data-mood="happy">1. Happy</button>
+              <button class="chip btn-mood" data-mood="curious">2. Curious</button>
+              <button class="chip btn-mood" data-mood="excited">3. Excited</button>
+              <button class="chip btn-mood" data-mood="cranky">4. Cranky</button>
+              <button class="chip btn-mood" data-mood="sleepy">5. Sleepy</button>
+              <button class="chip btn-mood" data-mood="thirsty">6. Thirsty</button>
+              <button class="chip btn-mood" data-mood="celebrate">7. Celebrate</button>
+            </div>
+          </div>
+
+          <!-- Phosphor and CRT Options -->
+          <div class="display-options">
+            <div class="control-row">
+              <label for="colorTheme">Phosphor:</label>
+              <select id="colorTheme">
+                <option value="white" selected>Pure White (SSD1306)</option>
+                <option value="iceblue">Ice Blue (OLED Cyan)</option>
+                <option value="mint">Mint Green</option>
+                <option value="amber">Warm Amber</option>
+              </select>
+            </div>
+            <div class="control-row-checkboxes">
+              <label><input type="checkbox" id="glowToggle" checked> Bloom Glow</label>
+              <label><input type="checkbox" id="pixelGridToggle"> CRT Grid</label>
+              <label><input type="checkbox" id="autoBlinkToggle" checked> Auto-Blink</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Serial Debug Monitor -->
+        <div class="panel-card console-card">
+          <div class="card-header">
+            <h3>Event Bus & Serial Log</h3>
+            <button class="btn btn-sm btn-text" id="btnClearLog">Clear</button>
+          </div>
+          <div class="console-box" id="serialLog"></div>
+        </div>
+      </section>
+
+      <!-- ================= COLUMN 2: MOTION & GESTURE SIMULATOR ================= -->
+      <section class="col-sensors">
+        <div class="panel-card">
+          <div class="card-header">
+            <h3>Module 2: Motion Sensor Rig</h3>
+            <span class="badge badge-green" id="pirStatusBadge">MOTION PRESENT</span>
+          </div>
+          
+          <!-- PIR Presence Controller -->
+          <div class="sensor-subpanel">
+            <span class="subpanel-title">PIR BODY HEAT SENSING (GPIO 14)</span>
+            <div class="btn-group">
+              <button class="btn btn-action-sensor" id="btnPirArrive">
+                <span class="action-icon">🚶‍♂️</span>
+                <div class="btn-text-block">
+                  <strong>Person Arrived</strong>
+                  <span>Wakes cat up</span>
+                </div>
+              </button>
+              <button class="btn btn-action-sensor" id="btnPirLeave">
+                <span class="action-icon">🚪</span>
+                <div class="btn-text-block">
+                  <strong>Person Left</strong>
+                  <span>Away / Idle</span>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Ergonomic Sitting & Inactivity Timers -->
+          <div class="telemetry-box">
+            <div class="telemetry-item">
+              <span class="telemetry-label">Sitting Duration:</span>
+              <span class="telemetry-value" id="sittingTimeLabel">00:00</span>
+              <span class="telemetry-note">Max 50:00</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-label">Away Inactivity:</span>
+              <span class="telemetry-value" id="idleTimeLabel">00:00</span>
+              <span class="telemetry-note">Sleep at 10:00</span>
+            </div>
+          </div>
+
+          <!-- Fast-Forward Triggers -->
+          <div class="sim-actions">
+            <span class="label-tiny">SIMULATE EDGE CASES:</span>
+            <div class="btn-group-row">
+              <button class="btn btn-sm btn-outline-warning" id="btnSimulateSedentary">⚡ Jump to 50m Sitting (Alert)</button>
+              <button class="btn btn-sm btn-outline-info" id="btnSimulateSleep">⚡ Jump to 10m Away (Sleep)</button>
+            </div>
+          </div>
+
+          <!-- APDS-9960 Virtual Gesture D-Pad -->
+          <div class="gesture-pad-container">
+            <span class="subpanel-title">APDS-9960 OPTICAL GESTURE PAD (I2C 0x39)</span>
+            <div class="dpad-grid">
+              <button class="btn btn-dpad dpad-up" id="btnGestureUp" title="Swipe Up: Log Active Task (+1)">
+                <span>▲</span>
+                <small>UP: Log (+1)</small>
+              </button>
+              <button class="btn btn-dpad dpad-left" id="btnGestureLeft" title="Swipe Left: Previous Task">
+                <span>◀</span>
+                <small>Prev Task</small>
+              </button>
+              <button class="btn btn-dpad dpad-center" id="btnGestureHover" title="Hover: Pet Cat / Silence Alarm">
+                <span>🖐️</span>
+                <small>Hover Pet</small>
+              </button>
+              <button class="btn btn-dpad dpad-right" id="btnGestureRight" title="Swipe Right: Next Task">
+                <span>▶</span>
+                <small>Next Task</small>
+              </button>
+              <button class="btn btn-dpad dpad-down" id="btnGestureDown" title="Swipe Down: Toggle View">
+                <span>▼</span>
+                <small>DOWN: View</small>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= COLUMN 3: TASK & HABIT MANAGER ================= -->
+      <section class="col-tasks">
+        <div class="panel-card task-card">
+          <div class="card-header">
+            <h3>Module 3: Task Manager</h3>
+            <button class="btn btn-sm btn-outline" id="btnResetAllTasks">Reset Daily Counts</button>
+          </div>
+
+          <!-- Overall Progress Bar -->
+          <div class="overall-progress-box">
+            <div class="progress-labels">
+              <span>Today's Completion:</span>
+              <strong id="taskProgressText">0/0 (0%)</strong>
+            </div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" id="taskProgressBar" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <!-- Add Task Form -->
+          <form class="add-task-form" id="formAddTask">
+            <div class="form-row">
+              <input type="text" id="inputTaskName" placeholder="New Task (e.g. Water)" maxlength="16" required>
+              <select id="selectPriority">
+                <option value="high">High Priority</option>
+                <option value="medium" selected>Medium Priority</option>
+                <option value="low">Low Priority</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <input type="number" id="inputTarget" placeholder="Target" min="1" max="20" value="1" title="Daily Target">
+              <input type="time" id="inputDueTime" value="18:00" title="Reminder Time">
+              <button type="submit" class="btn btn-primary btn-add">+ Add Task</button>
+            </div>
+          </form>
+
+          <!-- Task Items List -->
+          <div class="task-list-container">
+            <span class="subpanel-title">ACTIVE TASKS & HABITS</span>
+            <div class="task-list" id="taskList"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>PurrPal Embedded System Architecture | COMET Ideathon 1.0 | Damini Sori — IIIT Naya Raipur</p>
+    </footer>
+  </div>
+
+  <!-- Scripts: Modular Architecture -->
+  <script src="js/bus.js"></script>
+  <script src="js/oled.js"></script>
+  <script src="js/tasks.js"></script>
+  <script src="js/sensors.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
