@@ -342,8 +342,8 @@ class CatExpressions {
       case 'happy':
         this.drawLoaf(32, 38, 'curved', true);
         d.drawBitmap(16, 18, d.icons.sparkle);
-        d.drawText(86, 26, 'Z');
-        d.drawText(76, 32, 'z');
+        d.drawBitmap(84, 22, d.icons.heart);
+        d.drawBitmap(74, 30, d.icons.sparkle);
         d.drawText(30, 54, 'CALM & COZY');
         break;
 

@@ -235,6 +235,8 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('btnTriggerBlink')?.addEventListener('click', () => sendHardwareCommand('blink'));
   document.getElementById('btnReset')?.addEventListener('click', () => sendHardwareCommand('reset'));
   document.getElementById('gUp')?.addEventListener('click', () => sendHardwareCommand('log'));
+  document.getElementById('gLeft')?.addEventListener('click', () => sendHardwareCommand('prevtask'));
+  document.getElementById('gRight')?.addEventListener('click', () => sendHardwareCommand('nexttask'));
   document.getElementById('gHover')?.addEventListener('click', () => sendHardwareCommand('pet'));
   document.getElementById('gDown')?.addEventListener('click', () => sendHardwareCommand('toggle'));
 

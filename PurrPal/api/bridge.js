@@ -162,13 +162,18 @@ module.exports = async function handler(req, res) {
       });
     }
 
-    if (body.source === 'web' && body.cmd) {
-      mem.state.cmdSeq = (mem.state.cmdSeq || 0) + 1;
-      mem.state.pendingCmd = {
-        ...body.cmd,
-        seq: mem.state.cmdSeq,
-        ts: Date.now()
-      };
+    if (body.source === 'web' && (body.cmd || Array.isArray(body.habits))) {
+      if (Array.isArray(body.habits) && body.habits.length > 0) {
+        mem.state.habits = body.habits.slice(0, 3);
+      }
+      if (body.cmd) {
+        mem.state.cmdSeq = (mem.state.cmdSeq || 0) + 1;
+        mem.state.pendingCmd = {
+          ...body.cmd,
+          seq: mem.state.cmdSeq,
+          ts: Date.now()
+        };
+      }
       await persistToBlob(mem, true);
       return res.status(200).json({ ok: true, queued: mem.state.pendingCmd });
     }

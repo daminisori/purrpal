@@ -2,28 +2,33 @@
  * PurrPal Task Manager — storage.js
  * 
  * LocalStorage wrapper ensuring state persistence across browser refreshes.
- * Handles JSON serialization, deserialization, and provides sensible defaults.
+ * Handles JSON serialization, deserialization, and default OLED habit slots.
  */
 
 const STORAGE_KEY = 'purrpal_tasks_v1';
 
-// Default initial tasks if user has never added any
 const DEFAULT_TASKS = [
   {
     id: 'task_init_1',
-    text: 'Hydrate: Drink 1 glass of water',
-    completed: true,
+    text: 'WATER',
+    current: 3,
+    target: 8,
+    completed: false,
     createdAt: Date.now() - 3600000
   },
   {
     id: 'task_init_2',
-    text: '20-20-20 Eye break: Look at distance for 20s',
+    text: 'EYE REST',
+    current: 2,
+    target: 6,
     completed: false,
     createdAt: Date.now() - 1800000
   },
   {
     id: 'task_init_3',
-    text: 'Posture check: Roll shoulders back & sit upright',
+    text: 'POSTURE',
+    current: 1,
+    target: 4,
     completed: false,
     createdAt: Date.now()
   }
@@ -34,35 +39,28 @@ class TaskStorage {
     this.key = key;
   }
 
-  /**
-   * Load tasks from localStorage.
-   * If storage is empty or corrupt, initializes with default tasks.
-   * @returns {Array} Array of task objects
-   */
   load() {
     try {
       const raw = localStorage.getItem(this.key);
       if (raw === null) {
-        // First visit: save and return defaults
         this.save(DEFAULT_TASKS);
-        return [...DEFAULT_TASKS];
+        return DEFAULT_TASKS.map(t => ({ ...t }));
       }
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed)) {
-        return parsed;
+        return parsed.map(t => ({
+          ...t,
+          target: Number(t.target) > 0 ? Number(t.target) : 1,
+          current: Number(t.current) >= 0 ? Number(t.current) : (t.completed ? 1 : 0)
+        }));
       }
       return [];
     } catch (err) {
-      console.warn('[TaskStorage] Failed to parse localStorage data. Resetting to empty.', err);
+      console.warn('[TaskStorage] Failed to parse localStorage data.', err);
       return [];
     }
   }
 
-  /**
-   * Save tasks array to localStorage.
-   * @param {Array} tasks
-   * @returns {boolean} Success status
-   */
   save(tasks) {
     try {
       if (!Array.isArray(tasks)) {
@@ -76,9 +74,6 @@ class TaskStorage {
     }
   }
 
-  /**
-   * Clear all tasks from storage.
-   */
   clear() {
     try {
       localStorage.removeItem(this.key);
@@ -88,5 +83,4 @@ class TaskStorage {
   }
 }
 
-// Expose to window for modular script access
 window.TaskStorage = TaskStorage;

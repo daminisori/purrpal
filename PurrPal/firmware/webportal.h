@@ -1,13 +1,14 @@
 /**
- * webportal.h — Dual-Mode Wi-Fi (AP + Cloud Bridge) & Live Companion Dashboard
+ * webportal.h — Japanese Bento Offline Mobile Wi-Fi Portal + Cloud Bridge
  * 
  * Target: ESP8266 NodeMCU
  * Features:
- * - Self-hosted Air-Gapped Hotspot ("PurrPal-Cat", Open, IP 192.168.4.1)
- * - Captive Portal DNS redirection
- * - Optional Wi-Fi Station (WIFI_AP_STA) saved to EEPROM for live Cloud Sync
- * - Zero-dependency HTTPS bridge to https://purrpal-studio.vercel.app/api/bridge
- * - Bidirectional command execution (Web -> Physical OLED & Hardware -> Web)
+ * - Self-hosted Offline Mobile Wi-Fi ("PurrPal-Cat", Open, IP 192.168.4.1)
+ * - Captive Portal DNS redirection (auto-opens on mobile phones)
+ * - Japanese Bento UI matching purrpal-studio.vercel.app with zero internet dependencies
+ * - Edit OLED Task slots (Name, Progress, Target) directly onto physical OLED + EEPROM
+ * - Touchless Gesture Simulator Pad (Prev / Next / Log +1 / Pet / Flip View)
+ * - Dual-Mode Cloud Bridge (WIFI_AP_STA) syncing to https://purrpal-studio.vercel.app/api/bridge
  */
 
 #ifndef PURRPAL_WEBPORTAL_H
@@ -41,6 +42,7 @@ static unsigned long lastCloudSyncTime = 0;
 static int lastCloudMood = -1;
 static int lastCloudDone = -1;
 static bool lastCloudPir = false;
+static int lastCloudSelected = -1;
 static bool cloudBridgeOnline = false;
 #endif
 
@@ -50,258 +52,219 @@ static const char PURRPAL_DASHBOARD_HTML[] PROGMEM = R"rawliteral(
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>PurrPal Live Companion</title>
+  <title>PurrPal Offline Mobile Studio</title>
   <style>
     :root {
-      --bg: #0b0f19;
-      --card: #151c2c;
-      --border: #25304a;
-      --accent: #38bdf8;
-      --pink: #f472b6;
-      --green: #34d399;
-      --amber: #fbbf24;
-      --purple: #a78bfa;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
+      --bg: #F7F5F0;
+      --card: #FFFFFF;
+      --border: #E8E3D9;
+      --text: #171717;
+      --muted: #77736D;
+      --yellow: #FFE58A;
+      --pink: #F5B6C5;
+      --mint: #B8DFD1;
+      --sky: #A9D5F5;
+      --lav: #D9C8F2;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding: 14px; max-width: 460px; margin: 0 auto; }
-    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .brand { font-size: 1.2rem; font-weight: 800; letter-spacing: 0.5px; color: var(--accent); }
-    .badge { font-size: 0.68rem; padding: 4px 10px; border-radius: 999px; background: #1e293b; border: 1px solid var(--border); color: var(--green); font-weight: 600; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
-    .cat-stage { text-align: center; padding: 12px 10px; background: #0f1523; border-radius: 12px; border: 1px dashed var(--border); margin-bottom: 10px; }
-    .cat-face { font-family: "Courier New", monospace; font-size: 2rem; font-weight: 700; color: var(--accent); margin-bottom: 6px; letter-spacing: 2px; }
+    body { background: var(--bg); color: var(--text); padding: 14px; max-width: 480px; margin: 0 auto; line-height: 1.45; }
+    .header { display: flex; justify-content: space-between; align-items: center; background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 10px 16px; margin-bottom: 12px; }
+    .brand { font-size: 0.95rem; font-weight: 800; letter-spacing: 0.02em; }
+    .badge { font-size: 0.66rem; padding: 4px 10px; border-radius: 999px; background: var(--mint); color: var(--text); font-weight: 700; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 14px; margin-bottom: 12px; }
+    .card-sky { background: var(--sky); border: none; }
+    .card-mint { background: var(--mint); border: none; }
+    .cat-stage { text-align: center; padding: 12px 10px; background: #101626; color: #FFFFFF; border-radius: 16px; margin-bottom: 10px; }
+    .cat-face { font-family: "Courier New", monospace; font-size: 1.9rem; font-weight: 700; letter-spacing: 2px; margin-bottom: 6px; }
     .pill-row { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
-    .mood-pill { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: rgba(56,189,248,0.15); color: var(--accent); text-transform: uppercase; }
-    .xp-pill { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: rgba(167,139,250,0.16); color: var(--purple); }
+    .pill { font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,0.14); }
     .stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .stat-box { background: #0f1523; border-radius: 10px; padding: 9px; text-align: center; border: 1px solid var(--border); }
-    .stat-val { font-size: 1rem; font-weight: 700; color: var(--text); }
-    .stat-lbl { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; margin-top: 2px; }
-    .section-title { font-size: 0.76rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
-    .habit-item { padding: 9px 11px; border-radius: 10px; background: #0f1523; border: 1px solid var(--border); margin-bottom: 7px; cursor: pointer; }
-    .habit-item.active { border-color: var(--accent); background: rgba(56,189,248,0.08); }
-    .habit-top { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; }
-    .bar-bg { width: 100%; height: 7px; background: #1e293b; border-radius: 99px; overflow: hidden; }
-    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--green)); border-radius: 99px; transition: width 0.3s ease; }
+    .stat-box { background: rgba(255,255,255,0.84); border-radius: 12px; padding: 8px; text-align: center; }
+    .stat-val { font-size: 0.92rem; font-weight: 800; }
+    .stat-lbl { font-size: 0.64rem; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+    .sec-title { font-size: 0.7rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+    .habit-item { padding: 10px 12px; border-radius: 14px; background: var(--bg); border: 1.5px solid transparent; margin-bottom: 8px; }
+    .habit-item.active { border-color: var(--text); background: #FFFFFF; }
+    .habit-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 0.84rem; font-weight: 700; margin-bottom: 6px; }
+    .bar-bg { width: 100%; height: 7px; background: #E8E3D9; border-radius: 99px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--text); border-radius: 99px; transition: width 0.3s ease; }
+    .edit-form { display: grid; grid-template-columns: 1fr 56px 56px auto; gap: 6px; margin-top: 8px; }
+    .inp { width: 100%; padding: 8px 10px; border-radius: 10px; border: 1.5px solid var(--border); background: #FFFFFF; font-size: 0.8rem; color: var(--text); }
+    .btn { border: none; border-radius: 999px; padding: 9px 12px; font-size: 0.76rem; font-weight: 700; cursor: pointer; background: var(--text); color: #FFFFFF; }
+    .btn:active { transform: scale(0.96); }
+    .btn-soft { background: rgba(255,255,255,0.88); color: var(--text); border: 1px solid rgba(23,23,23,0.1); }
+    .btn-yellow { background: var(--yellow); color: var(--text); }
+    .btn-pink { background: var(--pink); color: var(--text); }
+    .btn-mini { padding: 4px 9px; font-size: 0.68rem; border-radius: 999px; }
     .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .btn-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-    button { border: none; border-radius: 10px; padding: 10px 8px; font-size: 0.82rem; font-weight: 700; cursor: pointer; color: #0b0f19; transition: transform 0.1s; }
-    button:active { transform: scale(0.96); }
-    .btn-treat { background: var(--amber); }
-    .btn-pet { background: var(--pink); }
-    .btn-log { background: var(--green); }
-    .btn-view { background: var(--accent); }
-    .btn-focus { background: var(--purple); color: #0b0f19; }
-    .btn-ghost { background: #1e293b; color: var(--text); border: 1px solid var(--border); }
+    .dpad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    #gU { grid-column: 2; grid-row: 1; } #gL { grid-column: 1; grid-row: 2; }
+    #gP { grid-column: 2; grid-row: 2; } #gR { grid-column: 3; grid-row: 2; }
+    #gD { grid-column: 2; grid-row: 3; }
     .mood-bar { display: flex; flex-wrap: wrap; gap: 6px; }
-    .mood-btn { flex: 1 1 28%; padding: 7px 6px; font-size: 0.72rem; background: #0f1523; color: var(--text); border: 1px solid var(--border); border-radius: 8px; }
-    .focus-timer { font-family: "Courier New", monospace; font-size: 1.5rem; font-weight: 800; color: var(--purple); text-align: center; margin-bottom: 8px; }
-    .lux-warn { color: var(--amber); font-weight: 700; }
-    .wifi-input { width: 100%; padding: 9px 10px; border-radius: 8px; border: 1px solid var(--border); background: #0f1523; color: var(--text); margin-bottom: 7px; font-size: 0.84rem; }
-    details { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 11px 14px; margin-bottom: 12px; }
-    summary { font-size: 0.78rem; font-weight: 700; color: var(--muted); text-transform: uppercase; cursor: pointer; }
-    .tel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; font-size: 0.75rem; color: var(--muted); }
-    .tel-item { background: #0f1523; padding: 7px 9px; border-radius: 8px; border: 1px solid var(--border); }
-    .tel-item b { color: var(--text); display: block; margin-top: 2px; font-size: 0.8rem; }
+    .mood-btn { flex: 1 1 29%; padding: 7px 6px; font-size: 0.7rem; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 10px; font-weight: 700; cursor: pointer; }
+    details { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 11px 14px; margin-bottom: 12px; }
+    summary { font-size: 0.72rem; font-weight: 800; color: var(--muted); text-transform: uppercase; cursor: pointer; }
   </style>
 </head>
 <body>
   <div class="header">
-    <div class="brand">🐾 PURRPAL</div>
-    <div class="badge" id="connBadge">● LOCAL LIVE</div>
+    <div class="brand">🐾 PURRPAL STUDIO</div>
+    <div class="badge" id="connBadge">● OFFLINE WI-FI</div>
   </div>
 
-  <div class="card">
+  <div class="card card-sky">
     <div class="cat-stage">
       <div class="cat-face" id="catFace">( ^ . ^ )</div>
       <div class="pill-row">
-        <span class="mood-pill" id="moodText">MOOD: HAPPY</span>
-        <span class="xp-pill" id="xpText">Lv.1 • 15 XP</span>
+        <span class="pill" id="moodText">HAPPY</span>
+        <span class="pill" id="xpText">Lv.1 • 15 XP</span>
       </div>
     </div>
     <div class="stats-row">
-      <div class="stat-box">
-        <div class="stat-val" id="presenceVal">AT DESK</div>
-        <div class="stat-lbl">PIR Sentinel</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-val" id="luxVal">GOOD</div>
-        <div class="stat-lbl">Eye-Strain Light</div>
-      </div>
+      <div class="stat-box"><div class="stat-val" id="presenceVal">AT DESK</div><div class="stat-lbl">PIR Sentinel</div></div>
+      <div class="stat-box"><div class="stat-val" id="luxVal">GOOD</div><div class="stat-lbl">APDS Light</div></div>
     </div>
   </div>
 
   <div class="card">
-    <div class="section-title">
-      <span>☁️ Vercel Cloud Wi-Fi Sync</span>
-      <span id="staBadge" style="color:var(--amber)">NOT LINKED</span>
+    <div class="sec-title">
+      <span>📋 OLED Tasks (Edit &amp; Sync Live)</span>
+      <span id="progressVal">6 / 18</span>
     </div>
-    <p style="font-size:0.74rem;color:var(--muted);margin-bottom:8px;">Connect ESP8266 to your Wi-Fi / Mobile Hotspot to sync live with <b>purrpal-studio.vercel.app</b>:</p>
-    <input class="wifi-input" id="wifiSsid" placeholder="Wi-Fi / Hotspot Name (SSID)">
-    <input class="wifi-input" id="wifiPass" type="password" placeholder="Wi-Fi Password">
-    <button class="btn-view" style="width:100%" onclick="saveWifi()">🔗 Connect &amp; Sync to Vercel</button>
-  </div>
-
-  <div class="card">
-    <div class="section-title">
-      <span>🍅 Pomodoro Focus Sprint</span>
-      <span id="progressVal" style="color:var(--green)">6 / 18</span>
-    </div>
-    <div class="focus-timer" id="focusClock">READY</div>
-    <div class="btn-3">
-      <button class="btn-focus" onclick="sendCmd('/api/focus?s=1500')">25m Study</button>
-      <button class="btn-view" onclick="sendCmd('/api/focus?s=20')">20s Demo</button>
-      <button class="btn-ghost" onclick="sendCmd('/api/focus?s=0')">Stop</button>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="section-title">Remote Companion Actions</div>
-    <div class="btn-grid">
-      <button class="btn-treat" onclick="sendCmd('/api/treat')">🐟 Give Treat</button>
-      <button class="btn-pet" onclick="sendCmd('/api/pet')">💖 Pet Cat</button>
-      <button class="btn-log" onclick="sendCmd('/api/log')">✅ Log Habit +1</button>
-      <button class="btn-view" onclick="sendCmd('/api/toggle')">🖥️ Flip OLED View</button>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="section-title">Habit Tracker (Saved in EEPROM)</div>
     <div id="habitList"></div>
+    <div class="btn-grid" style="margin-top:8px;">
+      <button class="btn btn-yellow" onclick="sendCmd('/api/treat')">🐟 Give Treat</button>
+      <button class="btn btn-soft" onclick="sendCmd('/api/toggle')">🖥️ Flip OLED View</button>
+    </div>
+  </div>
+
+  <div class="card card-mint">
+    <div class="sec-title" style="color:var(--text)"><span>✋ Hand Gesture System</span><span>TOUCHLESS</span></div>
+    <div class="dpad">
+      <button id="gU" class="btn btn-soft" onclick="sendCmd('/api/log')">▲ Log +1</button>
+      <button id="gL" class="btn btn-soft" onclick="sendCmd('/api/prev')">◀ Prev</button>
+      <button id="gP" class="btn" onclick="sendCmd('/api/pet')">🐾 Pet</button>
+      <button id="gR" class="btn btn-soft" onclick="sendCmd('/api/next')">▶ Next</button>
+      <button id="gD" class="btn btn-soft" onclick="sendCmd('/api/toggle')">▼ View</button>
+    </div>
   </div>
 
   <div class="card">
-    <div class="section-title">🎭 Judge Mood Showcase (7 States)</div>
+    <div class="sec-title"><span>🍅 Pomodoro Sprint</span><span id="focusClock">READY</span></div>
+    <div class="btn-grid">
+      <button class="btn" onclick="sendCmd('/api/focus?s=1500')">25m Study</button>
+      <button class="btn btn-pink" onclick="sendCmd('/api/focus?s=20')">20s Demo</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title">🎭 7 Mood Showcase</div>
     <div class="mood-bar">
-      <button class="mood-btn" onclick="sendCmd('/api/mood?m=0')">😊 Happy</button>
-      <button class="mood-btn" onclick="sendCmd('/api/mood?m=1')">👀 Curious</button>
-      <button class="mood-btn" onclick="sendCmd('/api/mood?m=2')">🤩 Excited</button>
-      <button class="mood-btn" onclick="sendCmd('/api/mood?m=3')">💢 Cranky</button>
-      <button class="mood-btn" onclick="sendCmd('/api/mood?m=4')">😴 Sleepy</button>
-      <button class="mood-btn" onclick="sendCmd('/api/mood?m=5')">💧 Thirsty</button>
-      <button class="mood-btn" onclick="sendCmd('/api/mood?m=6')">🎉 Celebrate</button>
+      <button class="mood-btn" onclick="sendCmd('/api/mood?m=0')">Happy</button>
+      <button class="mood-btn" onclick="sendCmd('/api/mood?m=1')">Curious</button>
+      <button class="mood-btn" onclick="sendCmd('/api/mood?m=2')">Excited</button>
+      <button class="mood-btn" onclick="sendCmd('/api/mood?m=3')">Cranky</button>
+      <button class="mood-btn" onclick="sendCmd('/api/mood?m=4')">Sleepy</button>
+      <button class="mood-btn" onclick="sendCmd('/api/mood?m=5')">Thirsty</button>
+      <button class="mood-btn" onclick="sendCmd('/api/mood?m=6')">Celebrate</button>
     </div>
   </div>
 
   <details>
-    <summary>⚙️ Engineering Telemetry & Controls</summary>
-    <div class="tel-grid">
-      <div class="tel-item">APDS Light<b id="apdsTel">--</b></div>
-      <div class="tel-item">Free Heap RAM<b id="heapTel">--</b></div>
-      <div class="tel-item">System Uptime<b id="upTel">--</b></div>
-      <div class="tel-item">Wi-Fi STA IP<b id="staIpTel">--</b></div>
-    </div>
-    <div class="btn-grid" style="margin-top:10px;">
-      <button class="btn-ghost" onclick="sendCmd('/api/cal')">🔄 Recalibrate APDS</button>
-      <button class="btn-ghost" onclick="sendCmd('/api/reset')">🧹 Reset Habits</button>
+    <summary>☁️ Link to Vercel Cloud &amp; Telemetry (<span id="staBadge">AP ONLY</span>)</summary>
+    <p style="font-size:0.72rem;color:var(--muted);margin:8px 0;">Optional: link ESP8266 to hotspot to mirror live on <b>purrpal-studio.vercel.app</b>.</p>
+    <input class="inp" style="margin-bottom:6px;" id="wifiSsid" placeholder="Hotspot / Wi-Fi Name (SSID)">
+    <input class="inp" style="margin-bottom:8px;" id="wifiPass" type="password" placeholder="Password">
+    <button class="btn" style="width:100%;margin-bottom:8px;" onclick="saveWifi()">🔗 Connect Wi-Fi Bridge</button>
+    <div style="font-size:0.72rem;color:var(--muted);margin-bottom:8px;" id="telLine">APDS: -- · Heap: -- · IP: --</div>
+    <div class="btn-grid">
+      <button class="btn btn-soft" onclick="sendCmd('/api/cal')">🔄 Recalibrate APDS</button>
+      <button class="btn btn-soft" onclick="sendCmd('/api/reset')">🧹 Reset Counts</button>
     </div>
   </details>
 
   <script>
-    const faces = {
-      HAPPY: "( ^ . ^ )",
-      CURIOUS: "( o . o ) !?",
-      EXCITED: "( > w < )",
-      CRANKY: "( ` _ ´ )",
-      SLEEPY: "( - . - ) zZ",
-      THIRSTY: "( ; _ ; )",
-      CELEBRATE: "\\( ^ o ^ )/"
-    };
+    const faces = { HAPPY:"( ^ . ^ )", CURIOUS:"( o . o ) !?", EXCITED:"( > w < )", CRANKY:"( ` _ ´ )", SLEEPY:"( - . - ) zZ", THIRSTY:"( ; _ ; )", CELEBRATE:"\\( ^ o ^ )/" };
+    let editingIdx = -1;
 
     function syncClock() {
       const now = new Date();
-      const hh = String(now.getHours()).padStart(2, '0');
-      const mm = String(now.getMinutes()).padStart(2, '0');
-      fetch('/api/sync?t=' + hh + ':' + mm).catch(() => {});
+      fetch('/api/sync?t=' + String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0')).catch(()=>{});
     }
-
-    function sendCmd(url) {
-      fetch(url).then(() => fetchState()).catch(() => {});
+    function sendCmd(url) { fetch(url).then(() => fetchState()).catch(()=>{}); }
+    function openEdit(idx) { editingIdx = (editingIdx === idx) ? -1 : idx; fetchState(); }
+    function saveEdit(idx) {
+      const n = document.getElementById('edName_' + idx).value.trim();
+      const c = document.getElementById('edCur_' + idx).value;
+      const t = document.getElementById('edTar_' + idx).value;
+      editingIdx = -1;
+      fetch('/api/edit?idx=' + idx + '&name=' + encodeURIComponent(n) + '&current=' + c + '&target=' + t).then(() => fetchState());
     }
-
-    function selectHabit(idx) {
-      fetch('/api/select?idx=' + idx).then(() => fetchState()).catch(() => {});
-    }
-
     function saveWifi() {
-      const ssid = document.getElementById('wifiSsid').value.trim();
-      const pass = document.getElementById('wifiPass').value;
-      if (!ssid) return;
-      document.getElementById('staBadge').textContent = "CONNECTING...";
-      fetch('/api/wifi?ssid=' + encodeURIComponent(ssid) + '&pass=' + encodeURIComponent(pass))
-        .then(() => setTimeout(fetchState, 2000))
-        .catch(() => {});
+      const s = document.getElementById('wifiSsid').value.trim();
+      const p = document.getElementById('wifiPass').value;
+      if (!s) return;
+      fetch('/api/wifi?ssid=' + encodeURIComponent(s) + '&pass=' + encodeURIComponent(p)).then(() => setTimeout(fetchState, 1800));
     }
 
     function fetchState() {
-      fetch('/api/state')
-        .then(r => r.json())
-        .then(d => {
-          document.getElementById('connBadge').textContent = d.cloud ? "● CLOUD + AP LIVE" : "● LOCAL AP LIVE";
-          document.getElementById('catFace').textContent = faces[d.mood] || "( ^ . ^ )";
-          document.getElementById('moodText').textContent = "MOOD: " + d.mood;
-          document.getElementById('xpText').textContent = "Lv." + d.lvl + " " + d.title + " • " + d.xp + " XP";
-          document.getElementById('presenceVal').textContent = d.pir ? "MOTION!" : (d.active ? "AT DESK (" + d.sessionMin + "m)" : "AWAY");
-          document.getElementById('progressVal').textContent = d.totalDone + " / " + d.totalTarget;
+      fetch('/api/state').then(r => r.json()).then(d => {
+        document.getElementById('connBadge').textContent = d.cloud ? "● CLOUD + AP" : "● OFFLINE WI-FI";
+        document.getElementById('catFace').textContent = faces[d.mood] || "( ^ . ^ )";
+        document.getElementById('moodText').textContent = d.mood;
+        document.getElementById('xpText').textContent = "Lv." + d.lvl + " • " + d.xp + " XP";
+        document.getElementById('presenceVal').textContent = d.pir ? "MOTION!" : (d.active ? "AT DESK" : "AWAY");
+        document.getElementById('progressVal').textContent = d.totalDone + " / " + d.totalTarget;
+        document.getElementById('luxVal').textContent = d.apdsOk ? d.light : "OFFLINE";
+        document.getElementById('staBadge').textContent = d.staOk ? "LINKED" : "AP ONLY";
+        document.getElementById('telLine').textContent = "APDS: " + d.light + " (Base " + d.base + ") · Heap: " + (d.heap/1024).toFixed(1) + "KB · IP: " + (d.staIp || "192.168.4.1");
 
-          const staBadge = document.getElementById('staBadge');
-          if (d.staOk) {
-            staBadge.textContent = d.cloud ? "VERCEL SYNCED" : "WI-FI CONNECTED";
-            staBadge.style.color = "var(--green)";
-          } else if (d.ssid) {
-            staBadge.textContent = "CONNECTING (" + d.ssid + ")";
-            staBadge.style.color = "var(--amber)";
-          } else {
-            staBadge.textContent = "NOT LINKED";
-            staBadge.style.color = "var(--amber)";
-          }
+        if (d.focusRem > 0) {
+          document.getElementById('focusClock').textContent = String(Math.floor(d.focusRem/60)).padStart(2,'0') + ":" + String(d.focusRem%60).padStart(2,'0');
+        } else { document.getElementById('focusClock').textContent = "READY"; }
 
-          const luxEl = document.getElementById('luxVal');
-          if (!d.apdsOk) {
-            luxEl.textContent = "OFFLINE";
-            luxEl.className = "stat-val lux-warn";
-          } else if (d.light < Math.max(8, d.base * 0.45)) {
-            luxEl.textContent = "DIM! LAMP?";
-            luxEl.className = "stat-val lux-warn";
-          } else {
-            luxEl.textContent = "GOOD (" + d.light + ")";
-            luxEl.className = "stat-val";
-          }
-
-          if (d.focusRem > 0) {
-            const m = String(Math.floor(d.focusRem / 60)).padStart(2, '0');
-            const s = String(d.focusRem % 60).padStart(2, '0');
-            document.getElementById('focusClock').textContent = m + ":" + s;
-          } else {
-            document.getElementById('focusClock').textContent = "READY";
-          }
-
-          document.getElementById('apdsTel').textContent = d.apdsOk ? (d.light + " (Base " + d.base + ")") : "OFFLINE";
-          document.getElementById('heapTel').textContent = (d.heap / 1024).toFixed(1) + " KB";
-          document.getElementById('upTel').textContent = d.uptime + " s";
-          document.getElementById('staIpTel').textContent = d.staIp || "Not connected";
-
-          let html = '';
-          d.habits.forEach((h, i) => {
-            const pct = Math.min(100, Math.round((h.current / h.target) * 100));
-            const cls = (i === d.selected) ? 'habit-item active' : 'habit-item';
-            html += `<div class="${cls}" onclick="selectHabit(${i})">
-              <div class="habit-top"><span>${i === d.selected ? '▸ ' : ''}${h.name}</span><span>${h.current}/${h.target}</span></div>
-              <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
-            </div>`;
-          });
-          document.getElementById('habitList').innerHTML = html;
-        })
-        .catch(() => {
-          document.getElementById('connBadge').textContent = "● RECONNECTING";
+        if (editingIdx !== -1) return;
+        let html = '';
+        d.habits.forEach((h, i) => {
+          const pct = Math.min(100, Math.round((h.current / h.target) * 100));
+          html += `<div class="habit-item ${i===d.selected?'active':''}">
+            <div class="habit-top">
+              <span onclick="sendCmd('/api/select?idx=${i}')" style="cursor:pointer;flex:1">${i===d.selected?'▸ ':''}${h.name} (${h.current}/${h.target})</span>
+              <button class="btn btn-soft btn-mini" onclick="openEdit(${i})">✏️ Edit</button>
+            </div>
+            <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
+          </div>`;
         });
+        document.getElementById('habitList').innerHTML = html;
+      }).catch(()=>{});
     }
 
     syncClock();
     fetchState();
-    setInterval(fetchState, 1200);
+    setInterval(() => { if (editingIdx === -1) fetchState(); }, 1200);
+
+    // Override openEdit to render editor inline without overwriting inputs
+    openEdit = function(idx) {
+      fetch('/api/state').then(r => r.json()).then(d => {
+        editingIdx = idx;
+        let html = '';
+        d.habits.forEach((h, i) => {
+          const pct = Math.min(100, Math.round((h.current / h.target) * 100));
+          html += `<div class="habit-item ${i===d.selected?'active':''}">
+            <div class="habit-top"><span>${h.name} (${h.current}/${h.target})</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
+            ${i===idx ? `<div class="edit-form">
+              <input class="inp" id="edName_${i}" value="${h.name}" maxlength="9" placeholder="Name">
+              <input class="inp" id="edCur_${i}" type="number" min="0" max="99" value="${h.current}">
+              <input class="inp" id="edTar_${i}" type="number" min="1" max="99" value="${h.target}">
+              <button class="btn btn-mini" onclick="saveEdit(${i})">Save</button>
+            </div>` : ''}
+          </div>`;
+        });
+        document.getElementById('habitList').innerHTML = html;
+      });
+    };
   </script>
 </body>
 </html>
@@ -356,6 +319,28 @@ inline String buildTelemetryJson() {
   return json;
 }
 
+inline void parseAndApplyTasksList(const String& encoded) {
+  int slot = 0;
+  int start = 0;
+  while (slot < HABIT_COUNT && start < (int)encoded.length()) {
+    int semi = encoded.indexOf(';', start);
+    String item = (semi < 0) ? encoded.substring(start) : encoded.substring(start, semi);
+    int p1 = item.indexOf('|');
+    int p2 = (p1 >= 0) ? item.indexOf('|', p1 + 1) : -1;
+    if (p1 > 0 && p2 > p1) {
+      String nm = item.substring(0, p1);
+      int cur = item.substring(p1 + 1, p2).toInt();
+      int tar = item.substring(p2 + 1).toInt();
+      setHabitSlot(slot, nm, cur, tar);
+      slot++;
+    }
+    if (semi < 0) break;
+    start = semi + 1;
+  }
+  saveCompanionState();
+  setDisplayView(VIEW_DASHBOARD);
+}
+
 inline void applyRemoteCommand(const String& type, const String& val) {
   if (type == "mood") {
     setDisplayView(VIEW_CAT);
@@ -385,6 +370,24 @@ inline void applyRemoteCommand(const String& type, const String& val) {
     addBondXP(10);
     setMood(hit ? MOOD_CELEBRATE : MOOD_EXCITED, true, 3000);
     triggerChirp();
+  } else if (type == "nexttask") {
+    selectNextTask();
+    setMood(MOOD_CURIOUS, true, 2000);
+  } else if (type == "prevtask") {
+    selectPrevTask();
+    setMood(MOOD_CURIOUS, true, 2000);
+  } else if (type == "settasks") {
+    parseAndApplyTasksList(val);
+    addBondXP(5);
+  } else if (type == "focus") {
+    long sec = val.toInt();
+    if (sec > 0) {
+      startFocusTimer((unsigned long)sec);
+      setDisplayView(VIEW_CAT);
+      setMood(MOOD_CURIOUS, true, 2000);
+    } else {
+      stopFocusTimer();
+    }
   } else if (type == "blink") {
     isBlinking = true;
     blinkTimer = millis();
@@ -413,14 +416,15 @@ inline void syncWithCloudBridge(unsigned long now) {
 
   int totalDone = getTotalHabitsDone();
   bool pirNow = isPirPinHigh();
-  bool changed = ((int)currentMood != lastCloudMood) || (totalDone != lastCloudDone) || (pirNow != lastCloudPir);
-  unsigned long interval = changed ? 600UL : 2500UL;
+  bool changed = ((int)currentMood != lastCloudMood) || (totalDone != lastCloudDone) || (pirNow != lastCloudPir) || (selectedHabitIndex != lastCloudSelected);
+  unsigned long interval = changed ? 500UL : 3000UL;
   if (now - lastCloudSyncTime < interval) return;
 
   lastCloudSyncTime = now;
   lastCloudMood = (int)currentMood;
   lastCloudDone = totalDone;
   lastCloudPir = pirNow;
+  lastCloudSelected = selectedHabitIndex;
 
   std::unique_ptr<BearSSL::WiFiClientSecure> client(new BearSSL::WiFiClientSecure);
   client->setInsecure();
@@ -446,10 +450,6 @@ inline void syncWithCloudBridge(unsigned long now) {
       String cmdType = extractJsonField(resp, "type");
       String cmdVal = extractJsonField(resp, "value");
       if (cmdType.length() > 0) {
-        Serial.print(F("[CLOUD] Command received: "));
-        Serial.print(cmdType);
-        Serial.print(F(" -> "));
-        Serial.println(cmdVal);
         applyRemoteCommand(cmdType, cmdVal);
       }
     }
@@ -464,6 +464,7 @@ inline void handleWebRoot() {
 }
 
 inline void handleWebState() {
+  webServer.sendHeader("Access-Control-Allow-Origin", "*");
   webServer.send(200, "application/json", buildTelemetryJson());
 }
 
@@ -473,8 +474,6 @@ inline void initWebPortal() {
 
   if (strlen(savedWifiSsid) > 0) {
     WiFi.begin(savedWifiSsid, savedWifiPass);
-    Serial.print(F("[WIFI] Connecting Station to saved SSID: "));
-    Serial.println(savedWifiSsid);
   }
 
   IPAddress apIP = WiFi.softAPIP();
@@ -484,50 +483,78 @@ inline void initWebPortal() {
   webServer.on("/api/state", handleWebState);
 
   webServer.on("/api/wifi", []() {
+    webServer.sendHeader("Access-Control-Allow-Origin", "*");
     if (webServer.hasArg("ssid")) {
-      String ssid = webServer.arg("ssid");
-      String pass = webServer.arg("pass");
-      saveWifiCredentials(ssid, pass);
+      saveWifiCredentials(webServer.arg("ssid"), webServer.arg("pass"));
       WiFi.begin(savedWifiSsid, savedWifiPass);
     }
     webServer.send(200, "text/plain", "OK");
   });
 
+  webServer.on("/api/edit", []() {
+    webServer.sendHeader("Access-Control-Allow-Origin", "*");
+    int idx = webServer.arg("idx").toInt();
+    String nm = webServer.arg("name");
+    int cur = webServer.arg("current").toInt();
+    int tar = webServer.arg("target").toInt();
+    setHabitSlot(idx, nm, cur, tar);
+    saveCompanionState();
+    setDisplayView(VIEW_DASHBOARD);
+    webServer.send(200, "text/plain", "OK");
+  });
+
+  webServer.on("/api/settasks", []() {
+    webServer.sendHeader("Access-Control-Allow-Origin", "*");
+    if (webServer.hasArg("data")) {
+      applyRemoteCommand("settasks", webServer.arg("data"));
+    }
+    webServer.send(200, "text/plain", "OK");
+  });
+
+  webServer.on("/api/next", []() {
+    webServer.sendHeader("Access-Control-Allow-Origin", "*");
+    applyRemoteCommand("nexttask", "");
+    webServer.send(200, "text/plain", "OK");
+  });
+
+  webServer.on("/api/prev", []() {
+    webServer.sendHeader("Access-Control-Allow-Origin", "*");
+    applyRemoteCommand("prevtask", "");
+    webServer.send(200, "text/plain", "OK");
+  });
+
   webServer.on("/api/treat", []() {
+    webServer.sendHeader("Access-Control-Allow-Origin", "*");
     applyRemoteCommand("treat", "");
     webServer.send(200, "text/plain", "OK");
   });
 
   webServer.on("/api/pet", []() {
+    webServer.sendHeader("Access-Control-Allow-Origin", "*");
     applyRemoteCommand("pet", "");
     webServer.send(200, "text/plain", "OK");
   });
 
   webServer.on("/api/log", []() {
+    webServer.sendHeader("Access-Control-Allow-Origin", "*");
     applyRemoteCommand("log", "");
     webServer.send(200, "text/plain", "OK");
   });
 
   webServer.on("/api/toggle", []() {
+    webServer.sendHeader("Access-Control-Allow-Origin", "*");
     toggleDisplayView();
     webServer.send(200, "text/plain", "OK");
   });
 
   webServer.on("/api/focus", []() {
-    if (webServer.hasArg("s")) {
-      long sec = webServer.arg("s").toInt();
-      if (sec > 0) {
-        startFocusTimer((unsigned long)sec);
-        setDisplayView(VIEW_CAT);
-        setMood(MOOD_CURIOUS, true, 2000);
-      } else {
-        stopFocusTimer();
-      }
-    }
+    webServer.sendHeader("Access-Control-Allow-Origin", "*");
+    if (webServer.hasArg("s")) applyRemoteCommand("focus", webServer.arg("s"));
     webServer.send(200, "text/plain", "OK");
   });
 
   webServer.on("/api/mood", []() {
+    webServer.sendHeader("Access-Control-Allow-Origin", "*");
     if (webServer.hasArg("m")) {
       int m = webServer.arg("m").toInt();
       if (m >= 0 && m <= 6) {
@@ -539,16 +566,19 @@ inline void initWebPortal() {
   });
 
   webServer.on("/api/cal", []() {
+    webServer.sendHeader("Access-Control-Allow-Origin", "*");
     recalibrateApds();
     webServer.send(200, "text/plain", "OK");
   });
 
   webServer.on("/api/reset", []() {
+    webServer.sendHeader("Access-Control-Allow-Origin", "*");
     applyRemoteCommand("reset", "");
     webServer.send(200, "text/plain", "OK");
   });
 
   webServer.on("/api/select", []() {
+    webServer.sendHeader("Access-Control-Allow-Origin", "*");
     if (webServer.hasArg("idx")) {
       int idx = webServer.arg("idx").toInt();
       if (idx >= 0 && idx < HABIT_COUNT) {
@@ -559,8 +589,10 @@ inline void initWebPortal() {
   });
 
   webServer.on("/api/sync", []() {
+    webServer.sendHeader("Access-Control-Allow-Origin", "*");
     if (webServer.hasArg("t")) {
       syncedClockTime = webServer.arg("t");
+      syncedClockTime.toCharArray(oledClockLabel, 7);
     }
     webServer.send(200, "text/plain", "OK");
   });

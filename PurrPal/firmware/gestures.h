@@ -39,6 +39,7 @@ static uint16_t lastClearLight = 100;
 static unsigned long gestureHandEntryTime = 0;
 static unsigned long gestureHandExitTime = 0;
 static unsigned long gestureLastWaveTime = 0;
+static unsigned long lastApdsRetryTime = 0;
 static bool gestureIsHandPresent = false;
 static bool gestureIsSleeping = false;
 static bool gesturePettingFired = false;
@@ -124,7 +125,14 @@ inline uint16_t getApdsBaseline() {
  * Returns GESTURE_NONE, GESTURE_PETTING, GESTURE_SWIPE, GESTURE_HIGH_FIVE, or GESTURE_SLEEP
  */
 inline int checkGesture() {
-  if (!apdsOnline) return GESTURE_NONE;
+  unsigned long now = millis();
+  if (!apdsOnline) {
+    if (now - lastApdsRetryTime >= 3000UL) {
+      lastApdsRetryTime = now;
+      initGestures();
+    }
+    return GESTURE_NONE;
+  }
 
   uint16_t light = readClearLightInternal();
   lastClearLight = light;
@@ -132,7 +140,6 @@ inline int checkGesture() {
   if (shadowThreshold < 2) shadowThreshold = 2;
 
   bool handDetectedNow = (light <= shadowThreshold);
-  unsigned long now = millis();
 
   if (handDetectedNow) {
     if (!gestureIsHandPresent) {

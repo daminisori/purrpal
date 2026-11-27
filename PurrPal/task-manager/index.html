@@ -3,89 +3,220 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PurrPal — Task Manager</title>
+  <title>PurrPal Task Workbench — Editable OLED Habits &amp; Gestures</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="taskManager.css">
 </head>
 <body>
-  <main class="task-app-container">
-    <!-- Header -->
-    <header class="app-header">
-      <div class="pixel-brand">
-        <span class="cat-logo">(=^･ω･^=)</span>
-        <h1>PURRPAL TASK MANAGER</h1>
+  <div class="page-shell">
+    <!-- Navigation -->
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="site-logo" href="../simulator/index.html">
+          <svg width="36" height="22" viewBox="0 0 38 24" fill="none" aria-hidden="true">
+            <circle cx="11" cy="12" r="9.5" fill="#171717"/>
+            <circle cx="27" cy="12" r="9.5" fill="#171717"/>
+            <ellipse cx="12.5" cy="11.5" rx="2.2" ry="3.2" fill="#FFFFFF"/>
+            <ellipse cx="25.5" cy="11.5" rx="2.2" ry="3.2" fill="#FFFFFF"/>
+          </svg>
+          <span class="brand-text">
+            <strong>パルパル工房</strong>
+            <small>TASK &amp; OLED WORKBENCH</small>
+          </span>
+        </a>
+
+        <nav class="site-nav" aria-label="Workbench navigation">
+          <a href="../simulator/index.html" class="nav-link">← OLED SIMULATOR</a>
+          <a href="#gesture-card" class="nav-link">GESTURES</a>
+          <a href="http://192.168.4.1" target="_blank" rel="noopener" class="nav-pill-link">OFFLINE WI-FI ↗</a>
+        </nav>
       </div>
-      <p class="subtitle">RETRO MONOCHROME DESK COMPANION · HABIT & TASK TRACKER</p>
     </header>
 
-    <!-- Progress Dashboard: Total, Completed, Remaining -->
-    <section class="progress-section" aria-label="Task Statistics">
-      <div class="stat-card">
-        <span class="stat-label">TOTAL</span>
-        <span class="stat-number" id="totalTasks">0</span>
-      </div>
-      <div class="stat-separator">/</div>
-      <div class="stat-card">
-        <span class="stat-label">COMPLETED</span>
-        <span class="stat-number" id="completedTasks">0</span>
-      </div>
-      <div class="stat-separator">/</div>
-      <div class="stat-card">
-        <span class="stat-label">REMAINING</span>
-        <span class="stat-number" id="remainingTasks">0</span>
-      </div>
-    </section>
+    <main class="bento-grid">
+      <!-- LEFT COLUMN: Task Editor + Progress + OLED Push -->
+      <section class="col-main" aria-label="Task Editor and Sync">
+        <!-- Hero & Stats Card -->
+        <article class="card card-hero">
+          <div class="hero-top">
+            <div>
+              <span class="kicker">EDITABLE OLED HABITS · 最大3スロット同期</span>
+              <h1>PurrPal Task Workbench</h1>
+              <p class="lead">Add, edit, and track tasks here—the top 3 habits mirror onto your physical 128×64 SSD1306 OLED screen.</p>
+            </div>
+            <div class="stats-row" aria-label="Task Statistics">
+              <div class="stat-pill">
+                <small>TOTAL</small>
+                <strong id="totalTasks">0</strong>
+              </div>
+              <div class="stat-pill stat-mint">
+                <small>DONE</small>
+                <strong id="completedTasks">0</strong>
+              </div>
+              <div class="stat-pill stat-yellow">
+                <small>LEFT</small>
+                <strong id="remainingTasks">0</strong>
+              </div>
+            </div>
+          </div>
 
-    <!-- Add Task Form -->
-    <section class="add-section">
-      <form class="add-task-form" id="addTaskForm" novalidate>
-        <div class="input-row">
-          <input 
-            type="text" 
-            id="taskInput" 
-            class="task-input" 
-            placeholder="ENTER NEW TASK DESCRIPTION..." 
-            maxlength="100" 
-            autocomplete="off"
-            aria-label="New task description"
-          >
-          <button type="submit" id="addTaskBtn" class="btn-pixel btn-add">
-            + ADD TASK
-          </button>
-        </div>
-        <p id="inputError" class="input-error-msg" aria-live="polite"></p>
-      </form>
-    </section>
+          <!-- Hardware Sync Strip -->
+          <div class="sync-strip">
+            <div class="sync-meta">
+              <span class="sync-badge" id="tmSyncBadge">○ LOCAL BROWSER ONLY</span>
+              <small id="tmSyncInfo">Connect via Cloud Wi-Fi, Offline Mobile Wi-Fi (192.168.4.1), or USB.</small>
+            </div>
+            <div class="sync-actions">
+              <button type="button" class="btn-pill btn-sky" id="tmCloudSyncBtn" aria-pressed="false">📡 Wi-Fi Sync</button>
+              <button type="button" class="btn-pill btn-yellow" id="tmOfflinePushBtn">📶 Push 192.168.4.1</button>
+              <button type="button" class="btn-pill" id="tmUsbBtn">🔌 USB Link</button>
+            </div>
+          </div>
+        </article>
 
-    <!-- Task List Section -->
-    <section class="tasks-section" aria-label="Task List">
-      <div class="section-banner">
-        <span class="banner-title">CURRENT TASKS</span>
-        <span class="badge" id="listBadge">0 TASKS</span>
-      </div>
+        <!-- Add Task Card -->
+        <article class="card">
+          <span class="kicker">ADD NEW TASK OR HABIT</span>
+          <form class="add-task-form" id="addTaskForm" novalidate>
+            <div class="input-row">
+              <input
+                type="text"
+                id="taskInput"
+                class="studio-input"
+                placeholder="e.g. DRINK WATER, DSA PRACTICE, EYE REST..."
+                maxlength="100"
+                autocomplete="off"
+                aria-label="New task description"
+              >
+              <input
+                type="number"
+                id="taskTargetInput"
+                class="studio-input target-input"
+                value="5"
+                min="1"
+                max="99"
+                title="Daily Target Count"
+                aria-label="Daily target count"
+              >
+              <button type="submit" id="addTaskBtn" class="btn-primary">
+                <span>+ Add Task</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+            <p id="inputError" class="input-error-msg" aria-live="polite"></p>
+          </form>
+        </article>
 
-      <!-- Task items rendered dynamically by tasks.js -->
-      <ul class="task-list" id="taskList" role="list"></ul>
+        <!-- Task List Card -->
+        <article class="card">
+          <div class="list-head">
+            <div>
+              <span class="kicker">ACTIVE TASKS (TOP 3 APPEAR ON OLED)</span>
+              <h2>Your Habit Queue</h2>
+            </div>
+            <div class="list-head-right">
+              <span class="badge-count" id="listBadge">0 TASKS</span>
+              <button type="button" class="btn-pill btn-dark" id="tmPushNowBtn">↑ Sync Top 3 to OLED</button>
+            </div>
+          </div>
 
-      <!-- Empty state shown when zero tasks exist -->
-      <div class="empty-state" id="emptyState" style="display: none;">
-        <pre class="empty-art">
-   /\_/\  
-  ( -.- ) zZz
-   &gt; ^ &lt;  
-        </pre>
-        <p class="empty-title">NO TASKS IN QUEUE</p>
-        <p class="empty-hint">Type a task above and press "ADD TASK" or hit Enter.</p>
-      </div>
-    </section>
+          <ul class="task-list" id="taskList" role="list"></ul>
 
-    <!-- Footer -->
-    <footer class="app-footer">
-      <a href="../simulator/index.html" class="nav-back">← RETURN TO OLED SIMULATOR</a>
-      <span class="tech-spec">LOCALSTORAGE SYNCED · 100% OFFLINE</span>
-    </footer>
-  </main>
+          <div class="empty-state" id="emptyState" style="display: none;">
+            <pre class="empty-art"> /\_/\
+( -.- ) zZz
+ &gt; ^ &lt;</pre>
+            <p class="empty-title">No tasks in queue</p>
+            <p class="empty-hint">Add a task above and sync it straight to PurrPal's OLED display.</p>
+          </div>
+        </article>
+      </section>
 
+      <!-- RIGHT COLUMN: Live OLED Preview + Hand Gesture System + Offline Wi-Fi -->
+      <aside class="col-side">
+        <!-- Live OLED Preview Card -->
+        <article class="card card-sky">
+          <div class="card-head">
+            <div>
+              <span class="kicker">LIVE SSD1306 MIRROR</span>
+              <h3>OLED Task Screen</h3>
+            </div>
+            <span class="mono-chip" id="tmOledStatus">ACTIVE</span>
+          </div>
+
+          <div class="oled-frame">
+            <canvas id="tmOledCanvas" width="128" height="64" aria-label="Live 128 by 64 OLED preview"></canvas>
+          </div>
+
+          <div class="oled-controls">
+            <button type="button" class="btn-soft active" id="tmViewDashBtn">📊 Task Bars</button>
+            <button type="button" class="btn-soft" id="tmViewCatBtn">🐱 Cat Mood</button>
+          </div>
+        </article>
+
+        <!-- Hand Gesture System Card -->
+        <article class="card card-mint" id="gesture-card">
+          <div class="card-head">
+            <div>
+              <span class="kicker">TOUCHLESS + OPTICAL</span>
+              <h3>Hand Gesture System</h3>
+            </div>
+            <span class="mono-chip" id="gestureFeedback">READY</span>
+          </div>
+          <p class="card-desc">Control tasks &amp; OLED hands-free via camera hand-waves, arrow keys, or touchless buttons.</p>
+
+          <!-- Touchless D-Pad -->
+          <div class="dpad-grid">
+            <button type="button" class="btn-dpad" id="tmGestLog">▲ <small>Log +1</small></button>
+            <button type="button" class="btn-dpad" id="tmGestPrev">◀ <small>Prev</small></button>
+            <button type="button" class="btn-dpad btn-dpad-dark" id="tmGestDone">✓ <small>Complete</small></button>
+            <button type="button" class="btn-dpad" id="tmGestNext">▶ <small>Next</small></button>
+            <button type="button" class="btn-dpad" id="tmGestPet">🐾 <small>Pet OLED</small></button>
+          </div>
+
+          <!-- Opt-In Camera Hand-Wave Detector -->
+          <div class="cam-box">
+            <div class="cam-row">
+              <div>
+                <strong>📷 Camera Hand-Wave Control</strong>
+                <small id="camStatusText">100% local in browser RAM (zero upload)</small>
+              </div>
+              <button type="button" class="btn-pill btn-dark" id="btnToggleCam" aria-pressed="false">Start</button>
+            </div>
+            <div class="cam-preview-wrap" id="camPreviewWrap" hidden>
+              <video id="gestureVideo" autoplay playsinline muted width="160" height="90"></video>
+              <div class="cam-zones" aria-hidden="true">
+                <span>◀ PREV</span>
+                <span>▲ +1 / LOG</span>
+                <span>NEXT ▶</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Offline Mobile Wi-Fi Card -->
+        <article class="card card-pink">
+          <span class="kicker">AIR-GAPPED HOTSPOT · NO INTERNET NEEDED</span>
+          <h3>Offline Mobile Wi-Fi</h3>
+          <p class="card-desc">
+            When connected to ESP8266 hotspot <strong>PurrPal-Cat</strong>, open <code>http://192.168.4.1</code> on your phone to edit OLED tasks completely offline.
+          </p>
+          <a href="http://192.168.4.1" target="_blank" rel="noopener" class="btn-primary btn-full">
+            <span>Open 192.168.4.1 Portal</span>
+            <span class="btn-arrow" aria-hidden="true">↗</span>
+          </a>
+        </article>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Reuse OLED Renderer + Task Persistence + Workbench Integration -->
+  <script src="../simulator/display.js"></script>
+  <script src="../simulator/catExpressions.js"></script>
   <script src="storage.js"></script>
   <script src="tasks.js"></script>
+  <script src="workbench.js"></script>
 </body>
 </html>
