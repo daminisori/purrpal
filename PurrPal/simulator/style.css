@@ -573,6 +573,52 @@ select:focus-visible {
   background: transparent;
 }
 
+.hw-bridge-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 10px 12px;
+}
+
+.hw-bridge-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hw-status-badge {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.hw-status-badge.is-online {
+  color: #059669;
+}
+
+.hw-meta {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--muted);
+}
+
+.hw-bridge-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.btn-hw-wifi[aria-pressed="true"] {
+  background: var(--mint);
+  border-color: var(--text);
+}
+
 /* ============================================================================
    SECTION C — VISUAL SHOWCASE (Pastel Sensor Bento Cards)
    ============================================================================ */

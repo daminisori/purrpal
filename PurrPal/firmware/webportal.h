@@ -1,15 +1,13 @@
 /**
- * webportal.h — Air-Gapped Wi-Fi SoftAP & Live Companion Dashboard
+ * webportal.h — Dual-Mode Wi-Fi (AP + Cloud Bridge) & Live Companion Dashboard
  * 
  * Target: ESP8266 NodeMCU
  * Features:
- * - Self-hosted Wi-Fi Hotspot ("PurrPal-Cat", Open, IP 192.168.4.1)
- * - Captive Portal DNS redirection (auto-opens on smartphones)
- * - Real-time 1Hz telemetry sync + remote judge interactions (Treat, Pet, Log, Toggle)
- * - Bond XP & Companion Leveling Badge
- * - Pomodoro Focus Sprint Controller (25m Study + 20s Demo)
- * - On-Demand 7-Mood Showcase for live presentation
- * - Smart Eye-Strain Light Guardian + Collapsible Engineering Telemetry Drawer
+ * - Self-hosted Air-Gapped Hotspot ("PurrPal-Cat", Open, IP 192.168.4.1)
+ * - Captive Portal DNS redirection
+ * - Optional Wi-Fi Station (WIFI_AP_STA) saved to EEPROM for live Cloud Sync
+ * - Zero-dependency HTTPS bridge to https://purrpal-studio.vercel.app/api/bridge
+ * - Bidirectional command execution (Web -> Physical OLED & Hardware -> Web)
  */
 
 #ifndef PURRPAL_WEBPORTAL_H
@@ -18,6 +16,8 @@
 #include <Arduino.h>
 #include <ESP8266WiFi.h>
 #include <ESP8266WebServer.h>
+#include <ESP8266HTTPClient.h>
+#include <WiFiClientSecureBearSSL.h>
 #include <DNSServer.h>
 #include "config.h"
 #include "animations.h"
@@ -29,6 +29,7 @@
 
 #define AP_SSID "PurrPal-Cat"
 #define DNS_PORT 53
+#define CLOUD_BRIDGE_URL "https://purrpal-studio.vercel.app/api/bridge"
 
 #ifndef WEBPORTAL_GLOBAL_STATE_DEFINED
 #define WEBPORTAL_GLOBAL_STATE_DEFINED
@@ -36,6 +37,11 @@ static DNSServer dnsServer;
 static ESP8266WebServer webServer(80);
 static bool portalOnline = false;
 static String syncedClockTime = "Syncing...";
+static unsigned long lastCloudSyncTime = 0;
+static int lastCloudMood = -1;
+static int lastCloudDone = -1;
+static bool lastCloudPir = false;
+static bool cloudBridgeOnline = false;
 #endif
 
 static const char PURRPAL_DASHBOARD_HTML[] PROGMEM = R"rawliteral(
@@ -62,7 +68,7 @@ static const char PURRPAL_DASHBOARD_HTML[] PROGMEM = R"rawliteral(
     body { background: var(--bg); color: var(--text); padding: 14px; max-width: 460px; margin: 0 auto; }
     .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .brand { font-size: 1.2rem; font-weight: 800; letter-spacing: 0.5px; color: var(--accent); }
-    .badge { font-size: 0.7rem; padding: 4px 10px; border-radius: 999px; background: #1e293b; border: 1px solid var(--border); color: var(--green); font-weight: 600; }
+    .badge { font-size: 0.68rem; padding: 4px 10px; border-radius: 999px; background: #1e293b; border: 1px solid var(--border); color: var(--green); font-weight: 600; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
     .cat-stage { text-align: center; padding: 12px 10px; background: #0f1523; border-radius: 12px; border: 1px dashed var(--border); margin-bottom: 10px; }
     .cat-face { font-family: "Courier New", monospace; font-size: 2rem; font-weight: 700; color: var(--accent); margin-bottom: 6px; letter-spacing: 2px; }
@@ -93,6 +99,7 @@ static const char PURRPAL_DASHBOARD_HTML[] PROGMEM = R"rawliteral(
     .mood-btn { flex: 1 1 28%; padding: 7px 6px; font-size: 0.72rem; background: #0f1523; color: var(--text); border: 1px solid var(--border); border-radius: 8px; }
     .focus-timer { font-family: "Courier New", monospace; font-size: 1.5rem; font-weight: 800; color: var(--purple); text-align: center; margin-bottom: 8px; }
     .lux-warn { color: var(--amber); font-weight: 700; }
+    .wifi-input { width: 100%; padding: 9px 10px; border-radius: 8px; border: 1px solid var(--border); background: #0f1523; color: var(--text); margin-bottom: 7px; font-size: 0.84rem; }
     details { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 11px 14px; margin-bottom: 12px; }
     summary { font-size: 0.78rem; font-weight: 700; color: var(--muted); text-transform: uppercase; cursor: pointer; }
     .tel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; font-size: 0.75rem; color: var(--muted); }
@@ -103,7 +110,7 @@ static const char PURRPAL_DASHBOARD_HTML[] PROGMEM = R"rawliteral(
 <body>
   <div class="header">
     <div class="brand">🐾 PURRPAL</div>
-    <div class="badge" id="connBadge">● AIR-GAPPED LIVE</div>
+    <div class="badge" id="connBadge">● LOCAL LIVE</div>
   </div>
 
   <div class="card">
@@ -124,6 +131,17 @@ static const char PURRPAL_DASHBOARD_HTML[] PROGMEM = R"rawliteral(
         <div class="stat-lbl">Eye-Strain Light</div>
       </div>
     </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">
+      <span>☁️ Vercel Cloud Wi-Fi Sync</span>
+      <span id="staBadge" style="color:var(--amber)">NOT LINKED</span>
+    </div>
+    <p style="font-size:0.74rem;color:var(--muted);margin-bottom:8px;">Connect ESP8266 to your Wi-Fi / Mobile Hotspot to sync live with <b>purrpal-studio.vercel.app</b>:</p>
+    <input class="wifi-input" id="wifiSsid" placeholder="Wi-Fi / Hotspot Name (SSID)">
+    <input class="wifi-input" id="wifiPass" type="password" placeholder="Wi-Fi Password">
+    <button class="btn-view" style="width:100%" onclick="saveWifi()">🔗 Connect &amp; Sync to Vercel</button>
   </div>
 
   <div class="card">
@@ -173,7 +191,7 @@ static const char PURRPAL_DASHBOARD_HTML[] PROGMEM = R"rawliteral(
       <div class="tel-item">APDS Light<b id="apdsTel">--</b></div>
       <div class="tel-item">Free Heap RAM<b id="heapTel">--</b></div>
       <div class="tel-item">System Uptime<b id="upTel">--</b></div>
-      <div class="tel-item">Synced Clock<b id="clockTel">--</b></div>
+      <div class="tel-item">Wi-Fi STA IP<b id="staIpTel">--</b></div>
     </div>
     <div class="btn-grid" style="margin-top:10px;">
       <button class="btn-ghost" onclick="sendCmd('/api/cal')">🔄 Recalibrate APDS</button>
@@ -207,16 +225,38 @@ static const char PURRPAL_DASHBOARD_HTML[] PROGMEM = R"rawliteral(
       fetch('/api/select?idx=' + idx).then(() => fetchState()).catch(() => {});
     }
 
+    function saveWifi() {
+      const ssid = document.getElementById('wifiSsid').value.trim();
+      const pass = document.getElementById('wifiPass').value;
+      if (!ssid) return;
+      document.getElementById('staBadge').textContent = "CONNECTING...";
+      fetch('/api/wifi?ssid=' + encodeURIComponent(ssid) + '&pass=' + encodeURIComponent(pass))
+        .then(() => setTimeout(fetchState, 2000))
+        .catch(() => {});
+    }
+
     function fetchState() {
       fetch('/api/state')
         .then(r => r.json())
         .then(d => {
-          document.getElementById('connBadge').textContent = "● AIR-GAPPED LIVE";
+          document.getElementById('connBadge').textContent = d.cloud ? "● CLOUD + AP LIVE" : "● LOCAL AP LIVE";
           document.getElementById('catFace').textContent = faces[d.mood] || "( ^ . ^ )";
           document.getElementById('moodText').textContent = "MOOD: " + d.mood;
           document.getElementById('xpText').textContent = "Lv." + d.lvl + " " + d.title + " • " + d.xp + " XP";
           document.getElementById('presenceVal').textContent = d.pir ? "MOTION!" : (d.active ? "AT DESK (" + d.sessionMin + "m)" : "AWAY");
           document.getElementById('progressVal').textContent = d.totalDone + " / " + d.totalTarget;
+
+          const staBadge = document.getElementById('staBadge');
+          if (d.staOk) {
+            staBadge.textContent = d.cloud ? "VERCEL SYNCED" : "WI-FI CONNECTED";
+            staBadge.style.color = "var(--green)";
+          } else if (d.ssid) {
+            staBadge.textContent = "CONNECTING (" + d.ssid + ")";
+            staBadge.style.color = "var(--amber)";
+          } else {
+            staBadge.textContent = "NOT LINKED";
+            staBadge.style.color = "var(--amber)";
+          }
 
           const luxEl = document.getElementById('luxVal');
           if (!d.apdsOk) {
@@ -241,7 +281,7 @@ static const char PURRPAL_DASHBOARD_HTML[] PROGMEM = R"rawliteral(
           document.getElementById('apdsTel').textContent = d.apdsOk ? (d.light + " (Base " + d.base + ")") : "OFFLINE";
           document.getElementById('heapTel').textContent = (d.heap / 1024).toFixed(1) + " KB";
           document.getElementById('upTel').textContent = d.uptime + " s";
-          document.getElementById('clockTel').textContent = d.clock;
+          document.getElementById('staIpTel').textContent = d.staIp || "Not connected";
 
           let html = '';
           d.habits.forEach((h, i) => {
@@ -261,7 +301,7 @@ static const char PURRPAL_DASHBOARD_HTML[] PROGMEM = R"rawliteral(
 
     syncClock();
     fetchState();
-    setInterval(fetchState, 1000);
+    setInterval(fetchState, 1200);
   </script>
 </body>
 </html>
@@ -280,13 +320,10 @@ inline const char* getMoodString(CatMood m) {
   }
 }
 
-inline void handleWebRoot() {
-  webServer.send_P(200, "text/html", PURRPAL_DASHBOARD_HTML);
-}
-
-inline void handleWebState() {
+inline String buildTelemetryJson() {
   String json = "{";
   json += "\"mood\":\""; json += getMoodString(currentMood); json += "\",";
+  json += "\"view\":\""; json += (currentView == VIEW_CAT ? "cat" : "dashboard"); json += "\",";
   json += "\"pir\":"; json += (isPirPinHigh() ? "true" : "false"); json += ",";
   json += "\"apdsOk\":"; json += (isApdsOnline() ? "true" : "false"); json += ",";
   json += "\"light\":"; json += String(getApdsLight()); json += ",";
@@ -303,6 +340,10 @@ inline void handleWebState() {
   json += "\"heap\":"; json += String(ESP.getFreeHeap()); json += ",";
   json += "\"uptime\":"; json += String(millis() / 1000UL); json += ",";
   json += "\"clock\":\""; json += syncedClockTime; json += "\",";
+  json += "\"ssid\":\""; json += String(savedWifiSsid); json += "\",";
+  json += "\"staOk\":"; json += (WiFi.status() == WL_CONNECTED ? "true" : "false"); json += ",";
+  json += "\"staIp\":\""; json += (WiFi.status() == WL_CONNECTED ? WiFi.localIP().toString() : ""); json += "\",";
+  json += "\"cloud\":"; json += (cloudBridgeOnline ? "true" : "false"); json += ",";
   json += "\"habits\":[";
   for (int i = 0; i < HABIT_COUNT; i++) {
     if (i > 0) json += ",";
@@ -312,12 +353,129 @@ inline void handleWebState() {
     json += "}";
   }
   json += "]}";
-  webServer.send(200, "application/json", json);
+  return json;
+}
+
+inline void applyRemoteCommand(const String& type, const String& val) {
+  if (type == "mood") {
+    setDisplayView(VIEW_CAT);
+    if (val == "happy") setMood(MOOD_HAPPY, false);
+    else if (val == "curious") setMood(MOOD_CURIOUS, true, 4000);
+    else if (val == "excited") setMood(MOOD_EXCITED, true, 4000);
+    else if (val == "cranky") setMood(MOOD_CRANKY, true, 4000);
+    else if (val == "sleepy") setMood(MOOD_SLEEPY, false);
+    else if (val == "thirsty") setMood(MOOD_THIRSTY, true, 4000);
+    else if (val == "celebrate") setMood(MOOD_CELEBRATE, true, 4500);
+  } else if (type == "view") {
+    setDisplayView(val == "dashboard" ? VIEW_DASHBOARD : VIEW_CAT);
+  } else if (type == "toggle") {
+    toggleDisplayView();
+  } else if (type == "treat") {
+    addBondXP(15);
+    setDisplayView(VIEW_CAT);
+    setMood(MOOD_CELEBRATE, true, 4500);
+    triggerCelebrateTone();
+  } else if (type == "pet") {
+    addBondXP(5);
+    setDisplayView(VIEW_CAT);
+    setMood(MOOD_EXCITED, true, 3500);
+    triggerPurr();
+  } else if (type == "log") {
+    bool hit = completeSelectedTask();
+    addBondXP(10);
+    setMood(hit ? MOOD_CELEBRATE : MOOD_EXCITED, true, 3000);
+    triggerChirp();
+  } else if (type == "blink") {
+    isBlinking = true;
+    blinkTimer = millis();
+  } else if (type == "reset") {
+    resetCompanionDay();
+    setDisplayView(VIEW_CAT);
+    setMood(MOOD_HAPPY, false);
+  }
+}
+
+inline String extractJsonField(const String& src, const char* key) {
+  String pat = String("\"") + key + "\":\"";
+  int idx = src.indexOf(pat);
+  if (idx < 0) return "";
+  int start = idx + pat.length();
+  int end = src.indexOf('"', start);
+  if (end < 0) return "";
+  return src.substring(start, end);
+}
+
+inline void syncWithCloudBridge(unsigned long now) {
+  if (WiFi.status() != WL_CONNECTED) {
+    cloudBridgeOnline = false;
+    return;
+  }
+
+  int totalDone = getTotalHabitsDone();
+  bool pirNow = isPirPinHigh();
+  bool changed = ((int)currentMood != lastCloudMood) || (totalDone != lastCloudDone) || (pirNow != lastCloudPir);
+  unsigned long interval = changed ? 600UL : 2500UL;
+  if (now - lastCloudSyncTime < interval) return;
+
+  lastCloudSyncTime = now;
+  lastCloudMood = (int)currentMood;
+  lastCloudDone = totalDone;
+  lastCloudPir = pirNow;
+
+  std::unique_ptr<BearSSL::WiFiClientSecure> client(new BearSSL::WiFiClientSecure);
+  client->setInsecure();
+  client->setBufferSizes(1024, 512);
+
+  HTTPClient http;
+  http.setTimeout(1800);
+  if (!http.begin(*client, CLOUD_BRIDGE_URL)) {
+    cloudBridgeOnline = false;
+    return;
+  }
+  http.addHeader("Content-Type", "application/json");
+
+  String payload = buildTelemetryJson();
+  payload.remove(payload.length() - 1);
+  payload += ",\"source\":\"esp8266\"}";
+
+  int code = http.POST(payload);
+  if (code == 200) {
+    cloudBridgeOnline = true;
+    String resp = http.getString();
+    if (resp.indexOf("\"cmd\":null") < 0 && resp.indexOf("\"type\":\"") >= 0) {
+      String cmdType = extractJsonField(resp, "type");
+      String cmdVal = extractJsonField(resp, "value");
+      if (cmdType.length() > 0) {
+        Serial.print(F("[CLOUD] Command received: "));
+        Serial.print(cmdType);
+        Serial.print(F(" -> "));
+        Serial.println(cmdVal);
+        applyRemoteCommand(cmdType, cmdVal);
+      }
+    }
+  } else {
+    cloudBridgeOnline = false;
+  }
+  http.end();
+}
+
+inline void handleWebRoot() {
+  webServer.send_P(200, "text/html", PURRPAL_DASHBOARD_HTML);
+}
+
+inline void handleWebState() {
+  webServer.send(200, "application/json", buildTelemetryJson());
 }
 
 inline void initWebPortal() {
-  WiFi.mode(WIFI_AP);
+  WiFi.mode(WIFI_AP_STA);
   WiFi.softAP(AP_SSID);
+
+  if (strlen(savedWifiSsid) > 0) {
+    WiFi.begin(savedWifiSsid, savedWifiPass);
+    Serial.print(F("[WIFI] Connecting Station to saved SSID: "));
+    Serial.println(savedWifiSsid);
+  }
 
   IPAddress apIP = WiFi.softAPIP();
   dnsServer.start(DNS_PORT, "*", apIP);
@@ -325,28 +483,28 @@ inline void initWebPortal() {
   webServer.on("/", handleWebRoot);
   webServer.on("/api/state", handleWebState);
 
+  webServer.on("/api/wifi", []() {
+    if (webServer.hasArg("ssid")) {
+      String ssid = webServer.arg("ssid");
+      String pass = webServer.arg("pass");
+      saveWifiCredentials(ssid, pass);
+      WiFi.begin(savedWifiSsid, savedWifiPass);
+    }
+    webServer.send(200, "text/plain", "OK");
+  });
+
   webServer.on("/api/treat", []() {
-    Serial.println(F("[WEB] Judge gave a Treat!"));
-    addBondXP(15);
-    setMood(MOOD_CELEBRATE, true, 4000);
-    triggerCelebrateTone();
+    applyRemoteCommand("treat", "");
     webServer.send(200, "text/plain", "OK");
   });
 
   webServer.on("/api/pet", []() {
-    Serial.println(F("[WEB] Remote Petting!"));
-    addBondXP(5);
-    setMood(MOOD_EXCITED, true, 3000);
-    triggerPurr();
+    applyRemoteCommand("pet", "");
     webServer.send(200, "text/plain", "OK");
   });
 
   webServer.on("/api/log", []() {
-    Serial.println(F("[WEB] Remote Habit Logged +1!"));
-    bool targetReached = completeSelectedTask();
-    addBondXP(10);
-    setMood(targetReached ? MOOD_CELEBRATE : MOOD_EXCITED, true, 3000);
-    triggerChirp();
+    applyRemoteCommand("log", "");
     webServer.send(200, "text/plain", "OK");
   });
 
@@ -386,8 +544,7 @@ inline void initWebPortal() {
   });
 
   webServer.on("/api/reset", []() {
-    resetCompanionDay();
-    setMood(MOOD_HAPPY, false);
+    applyRemoteCommand("reset", "");
     webServer.send(200, "text/plain", "OK");
   });
 
@@ -404,8 +561,6 @@ inline void initWebPortal() {
   webServer.on("/api/sync", []() {
     if (webServer.hasArg("t")) {
       syncedClockTime = webServer.arg("t");
-      Serial.print(F("[WEB] Phone clock synced: "));
-      Serial.println(syncedClockTime);
     }
     webServer.send(200, "text/plain", "OK");
   });
@@ -424,6 +579,7 @@ inline void updateWebPortal() {
   if (!portalOnline) return;
   dnsServer.processNextRequest();
   webServer.handleClient();
+  syncWithCloudBridge(millis());
 }
 
 #endif // PURRPAL_WEBPORTAL_H

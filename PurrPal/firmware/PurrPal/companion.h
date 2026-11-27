@@ -1,9 +1,9 @@
 /**
- * companion.h — EEPROM Persistence, Bond XP Leveling & Pomodoro Focus Timer
+ * companion.h — EEPROM Persistence, Wi-Fi Credentials, Bond XP & Pomodoro Timer
  * 
  * Target: ESP8266 NodeMCU
  * Features:
- * - Non-volatile Flash EEPROM storage (habits + Bond XP survive power-off)
+ * - Non-volatile Flash EEPROM storage (habits, Bond XP & Wi-Fi STA credentials)
  * - Bond XP & Companion Leveling System
  * - Non-blocking Pomodoro Focus Sprint Timer (25m Study / 20s Demo)
  */
@@ -15,36 +15,52 @@
 #include <EEPROM.h>
 #include "tasks.h"
 
-#define EEPROM_MAGIC 0x5051
+#define EEPROM_MAGIC 0x5053
 
 struct PurrPalSaveData {
   uint16_t magic;
   int counts[HABIT_COUNT];
   int xp;
+  char wifiSsid[33];
+  char wifiPass[65];
 };
 
 #ifndef COMPANION_GLOBAL_STATE_DEFINED
 #define COMPANION_GLOBAL_STATE_DEFINED
 static int bondXP = 15;
+static char savedWifiSsid[33] = "";
+static char savedWifiPass[65] = "";
 static bool focusRunning = false;
 static unsigned long focusEndMillis = 0;
 static unsigned long focusTotalSec = 0;
-static bool focusJustFinished = false;
 #endif
 
 inline void saveCompanionState() {
   PurrPalSaveData data;
+  memset(&data, 0, sizeof(data));
   data.magic = EEPROM_MAGIC;
   for (int i = 0; i < HABIT_COUNT; i++) {
     data.counts[i] = habitList[i].current;
   }
   data.xp = bondXP;
+  strncpy(data.wifiSsid, savedWifiSsid, 32);
+  strncpy(data.wifiPass, savedWifiPass, 64);
   EEPROM.put(0, data);
   EEPROM.commit();
 }
 
+inline void saveWifiCredentials(const String& ssid, const String& pass) {
+  memset(savedWifiSsid, 0, sizeof(savedWifiSsid));
+  memset(savedWifiPass, 0, sizeof(savedWifiPass));
+  ssid.toCharArray(savedWifiSsid, 32);
+  pass.toCharArray(savedWifiPass, 64);
+  saveCompanionState();
+  Serial.print(F("[EEPROM] Saved Wi-Fi STA SSID: "));
+  Serial.println(savedWifiSsid);
+}
+
 inline void initCompanionStorage() {
-  EEPROM.begin(64);
+  EEPROM.begin(256);
   PurrPalSaveData data;
   EEPROM.get(0, data);
 
@@ -58,6 +74,10 @@ inline void initCompanionStorage() {
     if (data.xp >= 0 && data.xp < 100000) {
       bondXP = data.xp;
     }
+    data.wifiSsid[32] = '\0';
+    data.wifiPass[64] = '\0';
+    strncpy(savedWifiSsid, data.wifiSsid, 32);
+    strncpy(savedWifiPass, data.wifiPass, 64);
     Serial.print(F("[EEPROM] Restored saved habits & Bond XP: "));
     Serial.println(bondXP);
   } else {
@@ -95,7 +115,6 @@ inline const char* getBondTitle() {
 
 inline void startFocusTimer(unsigned long seconds) {
   focusRunning = true;
-  focusJustFinished = false;
   focusTotalSec = seconds;
   focusEndMillis = millis() + (seconds * 1000UL);
   Serial.print(F("[FOCUS] Started sprint for "));

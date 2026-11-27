@@ -1,5 +1,5 @@
 /**
- * studio.js — Responsive Popover Navbar, Scroll Reveals & Component Bench Wiring
+ * studio.js — Responsive Popover Navbar, Scroll Reveals, Cloud Wi-Fi Bridge & USB Serial Sync
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -67,7 +67,178 @@ document.addEventListener('DOMContentLoaded', () => {
     reveals.forEach(el => el.classList.add('is-visible'));
   }
 
-  // 3. Wire Interactive Component Bench to Live Simulator
+  // 3. Hardware Integration: Cloud Wi-Fi Bridge (/api/bridge) + USB Web Serial
+  const hwLinkBadge = document.getElementById('hwLinkBadge');
+  const hwSensorMeta = document.getElementById('hwSensorMeta');
+  const btnCloudSync = document.getElementById('btnCloudSync');
+  const btnUsbConnect = document.getElementById('btnUsbConnect');
+
+  let cloudSyncEnabled = false;
+  let cloudPollTimer = null;
+  let serialPort = null;
+  let serialWriter = null;
+  let applyingRemoteState = false;
+
+  function applyHardwareSnapshot(d) {
+    if (!d) return;
+    const app = window.simulatorApp;
+    applyingRemoteState = true;
+    try {
+      if (app) {
+        if (d.view === 'dashboard' || d.view === 'cat') {
+          app.setView(d.view);
+        }
+        if (d.mood) {
+          app.cat.setMood(String(d.mood).toLowerCase());
+          app.updateMoodUI();
+        }
+        if (Array.isArray(d.habits) && app.dashboard && app.dashboard.habits) {
+          const mapKeys = ['water', 'eyeRest', 'posture'];
+          d.habits.forEach((h, idx) => {
+            const key = mapKeys[idx];
+            if (key && app.dashboard.habits[key]) {
+              app.dashboard.habits[key].current = Number(h.current || 0);
+              app.dashboard.habits[key].target = Number(h.target || app.dashboard.habits[key].target);
+            }
+          });
+        }
+        if (app.motion) {
+          app.motion.isSitting = Boolean(d.active);
+          app.motion.updateUI();
+        }
+      }
+      if (hwSensorMeta) {
+        const pirTxt = d.pir ? 'MOTION!' : (d.active ? 'AT DESK' : 'AWAY');
+        const apdsTxt = d.apdsOk ? String(d.light) : 'OFFLINE';
+        const xpTxt = d.xp !== undefined ? `Lv.${d.lvl || 1} (${d.xp} XP)` : '--';
+        hwSensorMeta.textContent = `PIR: ${pirTxt} · APDS Light: ${apdsTxt} · Bond: ${xpTxt}`;
+      }
+    } finally {
+      applyingRemoteState = false;
+    }
+  }
+
+  async function sendHardwareCommand(type, value = '') {
+    if (applyingRemoteState) return;
+
+    // 1. Send over USB Serial if connected
+    if (serialWriter) {
+      try {
+        const line = value ? `CMD:${type}:${value}\n` : `CMD:${type}\n`;
+        await serialWriter.write(new TextEncoder().encode(line));
+      } catch (err) {
+        console.warn('[USB] Command failed:', err);
+      }
+    }
+
+    // 2. Send over Vercel Wi-Fi Cloud Bridge if enabled
+    if (cloudSyncEnabled) {
+      try {
+        await fetch('/api/bridge', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ source: 'web', cmd: { type, value } })
+        });
+      } catch (err) {
+        console.warn('[CLOUD] Command failed:', err);
+      }
+    }
+  }
+
+  async function pollCloudBridge() {
+    if (!cloudSyncEnabled) return;
+    try {
+      const res = await fetch('/api/bridge', { cache: 'no-store' });
+      if (!res.ok) return;
+      const d = await res.json();
+      if (hwLinkBadge) {
+        if (d.hardwareOnline) {
+          hwLinkBadge.textContent = '● ESP8266 WI-FI LIVE';
+          hwLinkBadge.classList.add('is-online');
+        } else {
+          hwLinkBadge.textContent = '◌ WAITING FOR ESP8266 WI-FI...';
+          hwLinkBadge.classList.remove('is-online');
+        }
+      }
+      if (d.hardwareOnline) {
+        applyHardwareSnapshot(d);
+      }
+    } catch (_) {}
+  }
+
+  btnCloudSync?.addEventListener('click', () => {
+    cloudSyncEnabled = !cloudSyncEnabled;
+    btnCloudSync.setAttribute('aria-pressed', String(cloudSyncEnabled));
+    if (cloudSyncEnabled) {
+      if (hwLinkBadge) hwLinkBadge.textContent = '◌ CONNECTING WI-FI BRIDGE...';
+      pollCloudBridge();
+      cloudPollTimer = setInterval(pollCloudBridge, 1200);
+    } else {
+      clearInterval(cloudPollTimer);
+      cloudPollTimer = null;
+      if (hwLinkBadge) {
+        hwLinkBadge.textContent = '○ SIMULATION MODE';
+        hwLinkBadge.classList.remove('is-online');
+      }
+    }
+  });
+
+  btnUsbConnect?.addEventListener('click', async () => {
+    if (!('serial' in navigator)) {
+      if (hwLinkBadge) hwLinkBadge.textContent = '✕ USE CHROME/EDGE FOR USB SERIAL';
+      return;
+    }
+    try {
+      serialPort = await navigator.serial.requestPort();
+      await serialPort.open({ baudRate: 115200 });
+      serialWriter = serialPort.writable.getWriter();
+
+      if (hwLinkBadge) {
+        hwLinkBadge.textContent = '● USB HARDWARE LIVE';
+        hwLinkBadge.classList.add('is-online');
+      }
+
+      const decoder = new TextDecoderStream();
+      serialPort.readable.pipeTo(decoder.writable);
+      const reader = decoder.readable.getReader();
+      let buffer = '';
+
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buffer += value;
+        const lines = buffer.split('\n');
+        buffer = lines.pop() || '';
+        for (const rawLine of lines) {
+          const line = rawLine.trim();
+          if (line.startsWith('STATUS:')) {
+            try {
+              const snapshot = JSON.parse(line.slice(7));
+              applyHardwareSnapshot(snapshot);
+            } catch (_) {}
+          }
+        }
+      }
+    } catch (err) {
+      console.warn('[USB] Serial closed/cancelled:', err);
+    }
+  });
+
+  // Forward UI clicks to real connected ESP8266 hardware
+  document.querySelectorAll('.btn-mood').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (btn.dataset.mood) sendHardwareCommand('mood', btn.dataset.mood);
+    });
+  });
+  document.getElementById('btnViewCat')?.addEventListener('click', () => sendHardwareCommand('view', 'cat'));
+  document.getElementById('btnViewDashboard')?.addEventListener('click', () => sendHardwareCommand('view', 'dashboard'));
+  document.getElementById('btnTriggerBlink')?.addEventListener('click', () => sendHardwareCommand('blink'));
+  document.getElementById('btnReset')?.addEventListener('click', () => sendHardwareCommand('reset'));
+  document.getElementById('gUp')?.addEventListener('click', () => sendHardwareCommand('log'));
+  document.getElementById('gHover')?.addEventListener('click', () => sendHardwareCommand('pet'));
+  document.getElementById('gDown')?.addEventListener('click', () => sendHardwareCommand('toggle'));
+
+  // 4. Wire Interactive Component Bench to Live Simulator + Hardware
   const benchCheerBtn = document.getElementById('benchCheerBtn');
   const benchDashBtn = document.getElementById('benchDashBtn');
   const zoomSlider = document.getElementById('oledZoomSlider');
@@ -80,12 +251,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   benchCheerBtn?.addEventListener('click', () => {
     window.simulatorApp?.setMood('celebrate');
+    sendHardwareCommand('treat');
   });
 
   benchDashBtn?.addEventListener('click', () => {
     if (!window.simulatorApp) return;
     const next = window.simulatorApp.currentView === 'cat' ? 'dashboard' : 'cat';
     window.simulatorApp.setView(next);
+    sendHardwareCommand('view', next);
   });
 
   zoomSlider?.addEventListener('input', (e) => {
@@ -96,6 +269,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   presetSelect?.addEventListener('change', (e) => {
     window.simulatorApp?.setMood(e.target.value);
+    sendHardwareCommand('mood', e.target.value);
   });
 
   calmSwitch?.addEventListener('change', (e) => {
@@ -105,7 +279,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Icon toggle buttons
   ['btnLove', 'btnShare', 'btnBookmark'].forEach(id => {
     const btn = document.getElementById(id);
     btn?.addEventListener('click', () => {
@@ -113,7 +286,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const next = btn.getAttribute('aria-pressed') !== 'true';
         btn.setAttribute('aria-pressed', String(next));
       }
-      if (id === 'btnLove') window.simulatorApp?.setMood('excited');
+      if (id === 'btnLove') {
+        window.simulatorApp?.setMood('excited');
+        sendHardwareCommand('pet');
+      }
       if (benchToast) {
         benchToast.textContent = id === 'btnLove' ? 'Sent ♥ to PurrPal'
           : id === 'btnShare' ? 'Spec copied!'
@@ -122,7 +298,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Checkboxes -> Progress indicator
   const checks = document.querySelectorAll('.bench-check');
   const progress = document.getElementById('benchProgress');
   const progressPct = document.getElementById('benchProgressPct');

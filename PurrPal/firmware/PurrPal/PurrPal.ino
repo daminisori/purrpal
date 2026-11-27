@@ -30,6 +30,7 @@
 
 // Non-blocking loop scheduler timestamps
 static unsigned long lastDisplayRefresh = 0;
+static unsigned long lastSerialTelemetry = 0;
 static unsigned long buttonPressStart = 0;
 static int lastRawButtonState = HIGH;
 static int stableButtonState = HIGH;
@@ -121,10 +122,30 @@ void loop() {
   }
 
   // ---------------------------------------------------------------------------
-  // 4. ACTIVE BUZZER & AIR-GAPPED WI-FI PORTAL SCHEDULERS
+  // 4. ACTIVE BUZZER, WI-FI PORTAL & SERIAL BRIDGE SCHEDULERS
   // ---------------------------------------------------------------------------
   updateSound(currentMillis);
   updateWebPortal();
+
+  // Handle USB Web Serial commands (format: CMD:type:value)
+  if (Serial.available()) {
+    String line = Serial.readStringUntil('\n');
+    line.trim();
+    if (line.startsWith("CMD:")) {
+      String rest = line.substring(4);
+      int colon = rest.indexOf(':');
+      String cmdType = (colon >= 0) ? rest.substring(0, colon) : rest;
+      String cmdVal = (colon >= 0) ? rest.substring(colon + 1) : "";
+      applyRemoteCommand(cmdType, cmdVal);
+    }
+  }
+
+  // Emit USB Web Serial telemetry JSON every 1s
+  if (currentMillis - lastSerialTelemetry >= 1000UL) {
+    lastSerialTelemetry = currentMillis;
+    Serial.print(F("STATUS:"));
+    Serial.println(buildTelemetryJson());
+  }
 
   // ---------------------------------------------------------------------------
   // 5. ORGANIC EYE BLINKING, FOCUS TIMER & MOOD STATE MACHINES

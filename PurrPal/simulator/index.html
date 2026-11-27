@@ -137,6 +137,18 @@
             </div>
             <button type="button" class="btn-pill btn-reset" id="btnReset">↺ Reset</button>
           </div>
+
+          <!-- Live Hardware Wi-Fi & USB Bridge Strip -->
+          <div class="hw-bridge-strip" id="hwBridgePanel" aria-label="Live Hardware Connection">
+            <div class="hw-bridge-info">
+              <span class="hw-status-badge" id="hwLinkBadge">○ SIMULATION MODE</span>
+              <small class="hw-meta" id="hwSensorMeta">PIR: -- · APDS Light: -- · Bond: --</small>
+            </div>
+            <div class="hw-bridge-actions">
+              <button type="button" class="btn-pill btn-hw-wifi" id="btnCloudSync" aria-pressed="false">📡 Wi-Fi Sync</button>
+              <button type="button" class="btn-pill" id="btnUsbConnect">🔌 USB Link</button>
+            </div>
+          </div>
         </article>
       </section>
 
