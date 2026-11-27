@@ -177,28 +177,39 @@ class CatExpressions {
 
     switch (this.mood) {
       case 'sleepy': {
-        const y = 34 + breathY;
-        const lx = 50;
-        d.drawHLine(lx - 13, y - 13, 4);
-        d.drawHLine(lx - 14, y - 12, 6);
+        const br = Math.floor(this.tick / 10) % 4;
+        const breath = (br === 1 || br === 2) ? 1 : 0;
+        const y = 34 + breath;
+        const lx = 48;
+        const dFold = (this.tick % 90 < 6) ? 1 : 0;
+        d.drawHLine(lx - 13, y - 13 + dFold, 4);
+        d.drawHLine(lx - 14, y - 12 + dFold, 6);
         d.drawHLine(lx + 9, y - 13, 4);
         d.drawHLine(lx + 8, y - 12, 6);
         d.drawHLine(lx - 8, y - 11, 17);
-        d.drawVLine(lx - 16, y - 10, 15);
+        d.drawVLine(lx - 16, y - 10, 15 - breath);
         d.drawVLine(lx + 16, y - 10, 7);
         d.drawHLine(lx + 16, y - 3, 24);
-        d.drawVLine(lx + 40, y - 3, 8);
-        d.drawHLine(lx - 15, y + 6, 55);
-        d.drawHLine(lx + 36, y + 4, 8);
-        d.drawVLine(lx + 44, y + 1, 4);
-        d.drawHLine(lx - 11, y - 4, 6);
-        d.drawHLine(lx + 5, y - 4, 6);
-        const bRad = Math.floor(this.tick / 12) % 2 === 0 ? 2 : 3;
-        d.drawCircle(lx + 2, y - 1, bRad);
-        const z1 = Math.floor(this.tick / 3) % 10;
-        d.drawText(88, 28 - z1, 'z');
-        d.drawText(98, 21 - ((z1 + 3) % 10), 'Z');
-        d.drawText(109, 14 - ((z1 + 6) % 10), 'Z');
+        d.drawVLine(lx + 40, y - 3, 8 - breath);
+        d.drawHLine(lx - 15, 40, 56);
+        const tSway = Math.floor(this.tick / 8) % 2 === 0 ? 0 : 1;
+        d.drawHLine(lx + 38, 38, 6);
+        d.drawVLine(lx + 44, 34 - tSway, 4 + tSway);
+        d.drawHLine(lx - 11, y - 4, 5);
+        d.setPixel(lx - 12, y - 5);
+        d.setPixel(lx - 6, y - 5);
+        d.drawHLine(lx + 6, y - 4, 5);
+        d.setPixel(lx + 5, y - 5);
+        d.setPixel(lx + 11, y - 5);
+        const bPhase = Math.floor(this.tick / 10) % 3;
+        const bRad = bPhase === 0 ? 1 : (bPhase === 1 ? 2 : 3);
+        d.drawCircle(lx + 1, y + 1, bRad);
+        const z1 = Math.floor(this.tick / 3) % 12;
+        const z2 = (z1 + 4) % 12;
+        const z3 = (z1 + 8) % 12;
+        d.drawText(92, 30 - z1, 'z');
+        d.drawText(101, 24 - z2, 'Z');
+        d.drawText(111, 18 - z3, 'Z');
         break;
       }
 

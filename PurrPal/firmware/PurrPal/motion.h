@@ -64,8 +64,8 @@ inline void updateMotion(unsigned long currentMillis) {
   if (pirPinHighNow) {
     lastMotionSeenTime = currentMillis;
 
-    // Wake companion cleanly only when transitioning from sleep/away
-    if (!userActiveAtDesk || currentMood == MOOD_SLEEPY) {
+    // Wake companion cleanly only on a real arrival from away state
+    if (!userActiveAtDesk) {
       userActiveAtDesk = true;
       sessionStartTime = currentMillis;
       sedentaryAlertGiven = false;

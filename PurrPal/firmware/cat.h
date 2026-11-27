@@ -158,39 +158,54 @@ inline void drawExpressiveCat(const char* expr, bool isBlinking, uint32_t tick) 
   int16_t cx = 64;
 
   // -------------------------------------------------------------------------
-  // 1. SLEEPY (Low cozy curled loaf + staggered rising z Z Z + nose bubble)
+  // 1. SLEEPY (Curled loaf nap + dream ear twitch + breathing + tail + z Z Z)
   // -------------------------------------------------------------------------
   if (strcmp(expr, "sleepy") == 0) {
-    int16_t y = 34 + breathY;
-    // Rounded loaf shell centered left slightly so Zs float right
-    int16_t lx = 50;
-    // Ears
-    display.drawFastHLine(lx - 13, y - 13, 4, SSD1306_WHITE);
-    display.drawFastHLine(lx - 14, y - 12, 6, SSD1306_WHITE);
+    uint8_t br = (tick / 10) % 4;
+    int16_t breath = (br == 1 || br == 2) ? 1 : 0;
+    int16_t y = 34 + breath;
+    int16_t lx = 48;
+
+    // Ears with occasional dream twitch
+    int16_t dFold = (tick % 90 < 6) ? 1 : 0;
+    display.drawFastHLine(lx - 13, y - 13 + dFold, 4, SSD1306_WHITE);
+    display.drawFastHLine(lx - 14, y - 12 + dFold, 6, SSD1306_WHITE);
     display.drawFastHLine(lx + 9, y - 13, 4, SSD1306_WHITE);
     display.drawFastHLine(lx + 8, y - 12, 6, SSD1306_WHITE);
-    // Head + Curled Body
+
+    // Head + Curled Loaf Body (rises smoothly with breathing)
     display.drawFastHLine(lx - 8, y - 11, 17, SSD1306_WHITE);
-    display.drawFastVLine(lx - 16, y - 10, 15, SSD1306_WHITE);
+    display.drawFastVLine(lx - 16, y - 10, 15 - breath, SSD1306_WHITE);
     display.drawFastVLine(lx + 16, y - 10, 7, SSD1306_WHITE);
     display.drawFastHLine(lx + 16, y - 3, 24, SSD1306_WHITE);
-    display.drawFastVLine(lx + 40, y - 3, 8, SSD1306_WHITE);
-    display.drawFastHLine(lx - 15, y + 6, 55, SSD1306_WHITE);
-    // Tucked tail
-    display.drawFastHLine(lx + 36, y + 4, 8, SSD1306_WHITE);
-    display.drawFastVLine(lx + 44, y + 1, 4, SSD1306_WHITE);
-    // Closed peaceful eyes --
-    display.drawFastHLine(lx - 11, y - 4, 6, SSD1306_WHITE);
-    display.drawFastHLine(lx + 5, y - 4, 6, SSD1306_WHITE);
-    // Tiny pulsing nose snore bubble
-    uint8_t bRad = ((tick / 12) % 2 == 0) ? 2 : 3;
-    display.drawCircle(lx + 2, y - 1, bRad, SSD1306_WHITE);
-    // Floating z -> Z -> Z
-    int16_t z1 = (tick / 3) % 10;
+    display.drawFastVLine(lx + 40, y - 3, 8 - breath, SSD1306_WHITE);
+    display.drawFastHLine(lx - 15, 40, 56, SSD1306_WHITE); // Resting floor line
+
+    // Gentle dreaming tail wag behind loaf
+    int16_t tSway = ((tick / 8) % 2 == 0) ? 0 : 1;
+    display.drawFastHLine(lx + 38, 38, 6, SSD1306_WHITE);
+    display.drawFastVLine(lx + 44, 34 - tSway, 4 + tSway, SSD1306_WHITE);
+
+    // Peaceful curved sleeping eyes (u u)
+    display.drawFastHLine(lx - 11, y - 4, 5, SSD1306_WHITE);
+    display.drawPixel(lx - 12, y - 5, SSD1306_WHITE);
+    display.drawPixel(lx - 6, y - 5, SSD1306_WHITE);
+    display.drawFastHLine(lx + 6, y - 4, 5, SSD1306_WHITE);
+    display.drawPixel(lx + 5, y - 5, SSD1306_WHITE);
+    display.drawPixel(lx + 11, y - 5, SSD1306_WHITE);
+
+    // Tiny pulsing dream bubble on mouth
+    uint8_t bRad = ((tick / 10) % 3 == 0) ? 1 : (((tick / 10) % 3 == 1) ? 2 : 3);
+    display.drawCircle(lx + 1, y + 1, bRad, SSD1306_WHITE);
+
+    // Smooth rising z -> Z -> Z
+    int16_t z1 = (tick / 3) % 12;
+    int16_t z2 = (z1 + 4) % 12;
+    int16_t z3 = (z1 + 8) % 12;
     display.setTextSize(1);
-    display.setCursor(88, 28 - z1); display.print(F("z"));
-    display.setCursor(98, 21 - ((z1 + 3) % 10)); display.print(F("Z"));
-    display.setCursor(109, 14 - ((z1 + 6) % 10)); display.print(F("Z"));
+    display.setCursor(92, 30 - z1); display.print(F("z"));
+    display.setCursor(101, 24 - z2); display.print(F("Z"));
+    display.setCursor(111, 18 - z3); display.print(F("Z"));
     return;
   }
 

@@ -150,14 +150,17 @@ inline int checkGesture() {
       }
     } else {
       unsigned long hoverDuration = now - gestureHandEntryTime;
-      if (hoverDuration > 2500) {
+      if (hoverDuration > 1800) {
         if (!gestureIsSleeping) {
           gestureIsSleeping = true;
           return GESTURE_SLEEP;
         }
       } else if (hoverDuration > 650 && !gesturePettingFired) {
         gesturePettingFired = true;
-        gestureIsSleeping = false;
+        if (gestureIsSleeping) {
+          gestureIsSleeping = false;
+          return GESTURE_WAKEUP;
+        }
         return GESTURE_PETTING;
       }
     }
@@ -168,10 +171,11 @@ inline int checkGesture() {
       gesturePettingFired = false;
       gestureHandExitTime = now;
 
-      if (gestureIsSleeping) {
-        gestureIsSleeping = false;
-        return GESTURE_WAKEUP;
-      } else if (waveDuration >= 60 && waveDuration <= 600) {
+      if (waveDuration >= 60 && waveDuration <= 600) {
+        if (gestureIsSleeping) {
+          gestureIsSleeping = false;
+          return GESTURE_WAKEUP;
+        }
         if (now - gestureLastWaveTime <= 1200 && (now - gestureLastWaveTime >= 280)) {
           gestureLastWaveTime = 0;
           return GESTURE_HIGH_FIVE;
