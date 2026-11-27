@@ -64,19 +64,12 @@ inline void updateMotion(unsigned long currentMillis) {
   if (pirPinHighNow) {
     lastMotionSeenTime = currentMillis;
 
-    // Fresh rising edge (LOW -> HIGH)
-    bool risingEdge = !lastPirPinHigh;
-
-    // Transition from Inactive/Sleep to Active, or perk up on fresh motion
+    // Wake companion cleanly only when transitioning from sleep/away
     if (!userActiveAtDesk || currentMood == MOOD_SLEEPY) {
       userActiveAtDesk = true;
       sessionStartTime = currentMillis;
       sedentaryAlertGiven = false;
-      Serial.println(F("[PIR] Motion detected! Waking companion from sleep."));
-      setMood(MOOD_CURIOUS, true, 3500);
-    } else if (risingEdge && currentMood == MOOD_HAPPY) {
-      Serial.println(F("[PIR] Fresh motion pulse -> Curious (!?)"));
-      setMood(MOOD_CURIOUS, true, 2200);
+      setMood(MOOD_CURIOUS, true, 3000);
     }
 
     // Check 50-minute continuous session threshold

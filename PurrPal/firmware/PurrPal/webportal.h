@@ -159,15 +159,18 @@ static const char PURRPAL_DASHBOARD_HTML[] PROGMEM = R"rawliteral(
   </div>
 
   <div class="card">
-    <div class="sec-title">🎭 7 Mood Showcase</div>
+    <div class="sec-title">🎭 10 Mood Showcase</div>
     <div class="mood-bar">
       <button class="mood-btn" onclick="sendCmd('/api/mood?m=0')">Happy</button>
       <button class="mood-btn" onclick="sendCmd('/api/mood?m=1')">Curious</button>
       <button class="mood-btn" onclick="sendCmd('/api/mood?m=2')">Excited</button>
+      <button class="mood-btn" onclick="sendCmd('/api/mood?m=7')">Love</button>
+      <button class="mood-btn" onclick="sendCmd('/api/mood?m=8')">Wink</button>
+      <button class="mood-btn" onclick="sendCmd('/api/mood?m=9')">Study</button>
       <button class="mood-btn" onclick="sendCmd('/api/mood?m=3')">Cranky</button>
       <button class="mood-btn" onclick="sendCmd('/api/mood?m=4')">Sleepy</button>
       <button class="mood-btn" onclick="sendCmd('/api/mood?m=5')">Thirsty</button>
-      <button class="mood-btn" onclick="sendCmd('/api/mood?m=6')">Celebrate</button>
+      <button class="mood-btn" style="flex-basis:100%" onclick="sendCmd('/api/mood?m=6')">🎉 Celebrate</button>
     </div>
   </div>
 
@@ -185,7 +188,7 @@ static const char PURRPAL_DASHBOARD_HTML[] PROGMEM = R"rawliteral(
   </details>
 
   <script>
-    const faces = { HAPPY:"( ^ . ^ )", CURIOUS:"( o . o ) !?", EXCITED:"( > w < )", CRANKY:"( ` _ ´ )", SLEEPY:"( - . - ) zZ", THIRSTY:"( ; _ ; )", CELEBRATE:"\\( ^ o ^ )/" };
+    const faces = { HAPPY:"( ^ . ^ )", CURIOUS:"( o . o ) !?", EXCITED:"( > w < )", CRANKY:"( ` _ ´ )", SLEEPY:"( - . - ) zZ", THIRSTY:"( ; _ ; )", CELEBRATE:"\\( ^ o ^ )/", LOVE:"( ♥ ◡ ♥ )", WINK:"( ^ . < )", STUDY:"( ⊡ _ ⊡ )" };
     let editingIdx = -1;
 
     function syncClock() {
@@ -279,6 +282,9 @@ inline const char* getMoodString(CatMood m) {
     case MOOD_SLEEPY:    return "SLEEPY";
     case MOOD_THIRSTY:   return "THIRSTY";
     case MOOD_CELEBRATE: return "CELEBRATE";
+    case MOOD_LOVE:      return "LOVE";
+    case MOOD_WINK:      return "WINK";
+    case MOOD_STUDY:     return "STUDY";
     default:             return "HAPPY";
   }
 }
@@ -351,6 +357,9 @@ inline void applyRemoteCommand(const String& type, const String& val) {
     else if (val == "sleepy") setMood(MOOD_SLEEPY, false);
     else if (val == "thirsty") setMood(MOOD_THIRSTY, true, 4000);
     else if (val == "celebrate") setMood(MOOD_CELEBRATE, true, 4500);
+    else if (val == "love") setMood(MOOD_LOVE, true, 4000);
+    else if (val == "wink") setMood(MOOD_WINK, true, 3500);
+    else if (val == "study") setMood(MOOD_STUDY, true, 4500);
   } else if (type == "view") {
     setDisplayView(val == "dashboard" ? VIEW_DASHBOARD : VIEW_CAT);
   } else if (type == "toggle") {
@@ -557,7 +566,7 @@ inline void initWebPortal() {
     webServer.sendHeader("Access-Control-Allow-Origin", "*");
     if (webServer.hasArg("m")) {
       int m = webServer.arg("m").toInt();
-      if (m >= 0 && m <= 6) {
+      if (m >= 0 && m <= 9) {
         setDisplayView(VIEW_CAT);
         setMood((CatMood)m, true, 4500);
       }

@@ -101,7 +101,10 @@ if (display.width === 128 && display.height === 64) {
 
 // Test 2: Verify all 7 Cat Expressions render without crashing
 const cat = new window.CatExpressions(display);
-const expressions = ['happy', 'curious', 'excited', 'cranky', 'sleepy', 'thirsty', 'celebrate'];
+const expressions = [
+  'happy', 'curious', 'excited', 'cranky', 'sleepy',
+  'thirsty', 'celebrate', 'love', 'wink', 'study'
+];
 
 expressions.forEach(expr => {
   display.clear();

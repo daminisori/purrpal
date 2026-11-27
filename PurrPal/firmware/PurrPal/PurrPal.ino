@@ -200,7 +200,7 @@ void dispatchGestureEvent(int gesture) {
       Serial.println(F("[GESTURE] PETTING: Touchless Companion Petting!"));
       addBondXP(5);
       triggerPurr();
-      setMood(MOOD_EXCITED, true, 3000);
+      setMood(MOOD_LOVE, true, 3500);
       break;
 
     case GESTURE_SWIPE: {
@@ -214,7 +214,7 @@ void dispatchGestureEvent(int gesture) {
         setMood(MOOD_CELEBRATE, true, 4000);
         triggerCelebrateTone();
       } else {
-        setMood(MOOD_EXCITED, true, 2500);
+        setMood(MOOD_WINK, true, 2800);
       }
       break;
     }

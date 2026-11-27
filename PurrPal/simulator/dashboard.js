@@ -33,34 +33,25 @@ class DashboardView {
   render() {
     const d = this.d;
 
-    // Header Bar with Title & Clock
-    d.drawText(4, 3, 'PURRPAL HABITS');
-    d.drawText(94, 3, this.timeStr);
-    d.drawHLine(0, 12, d.width);
-
-    // Indicator 1: WATER (3/8)
-    d.drawText(4, 16, 'WATER');
-    d.drawProgressBar(56, 16, 42, 7, this.habits.water.current, this.habits.water.target);
-    d.drawText(102, 16, `${this.habits.water.current}/${this.habits.water.target}`);
-
-    // Indicator 2: EYE REST (2/6)
-    d.drawText(4, 28, 'EYE REST');
-    d.drawProgressBar(56, 28, 42, 7, this.habits.eyeRest.current, this.habits.eyeRest.target);
-    d.drawText(102, 28, `${this.habits.eyeRest.current}/${this.habits.eyeRest.target}`);
-
-    // Indicator 3: POSTURE (1/4)
-    d.drawText(4, 40, 'POSTURE');
-    d.drawProgressBar(56, 40, 42, 7, this.habits.posture.current, this.habits.posture.target);
-    d.drawText(102, 40, `${this.habits.posture.current}/${this.habits.posture.target}`);
-
-    // Footer Summary Bar
-    d.drawHLine(0, 50, d.width);
     const totalCurrent = this.habits.water.current + this.habits.eyeRest.current + this.habits.posture.current;
     const totalTarget = this.habits.water.target + this.habits.eyeRest.target + this.habits.posture.target;
     const pct = Math.round((totalCurrent / totalTarget) * 100);
 
-    d.drawText(4, 54, `DONE: ${totalCurrent}/${totalTarget} (${pct}%)`);
-    d.drawText(98, 54, 'ACTIVE');
+    d.drawText(4, 2, 'TASKS');
+    d.drawText(74, 2, `${totalCurrent}/${totalTarget} ${pct}%`);
+    d.drawHLine(0, 11, d.width);
+
+    d.drawText(8, 17, this.habits.water.name);
+    d.drawProgressBar(64, 17, 36, 7, this.habits.water.current, this.habits.water.target);
+    d.drawText(103, 17, `${this.habits.water.current}/${this.habits.water.target}`);
+
+    d.drawText(8, 32, this.habits.eyeRest.name);
+    d.drawProgressBar(64, 32, 36, 7, this.habits.eyeRest.current, this.habits.eyeRest.target);
+    d.drawText(103, 32, `${this.habits.eyeRest.current}/${this.habits.eyeRest.target}`);
+
+    d.drawText(8, 47, this.habits.posture.name);
+    d.drawProgressBar(64, 47, 36, 7, this.habits.posture.current, this.habits.posture.target);
+    d.drawText(103, 47, `${this.habits.posture.current}/${this.habits.posture.target}`);
   }
 }
 

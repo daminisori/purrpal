@@ -1,13 +1,10 @@
 /**
- * animations.h — 7 Mood States, Organic Blinking Engine & OLED Scene Coordinator
+ * animations.h — 10 Mood States, Organic Blinking & Clean OLED Scene Coordinator
  * 
- * Target: SSD1306 Framebuffer
- * 
- * Features:
- * - 7 Finite State Machine Moods: Happy, Curious, Excited, Cranky, Sleepy, Thirsty, Celebrate.
- * - Non-blocking organic eye blinking via pseudo-randomized millis() scheduling.
- * - Non-blocking mood timeouts (e.g. temporary celebration reverting to happy).
- * - Multi-view rendering: VIEW_CAT (with live task HUD) and VIEW_DASHBOARD.
+ * Target: SSD1306 Framebuffer (128x64)
+ * Structured 2-Zone Layout (Zero clutter, zero unwanted text):
+ *   - Zone 1 (y = 0..50): Spacious Animated Expressive Cat
+ *   - Zone 2 (y = 52..63): Clean Task Progress Strip (or Focus Countdown)
  */
 
 #ifndef PURRPAL_ANIMATIONS_H
@@ -23,20 +20,22 @@
 #define A0 17
 #endif
 
-// 7 Cat Mood States
+// 10 Expressive Cat Mood States
 enum CatMood {
-  MOOD_HAPPY,     // Calm & cozy loaf cat (baseline state)
-  MOOD_CURIOUS,   // Wide open round eyes & "!?" (motion detected / user arrived)
-  MOOD_EXCITED,   // Chevrons ><, wagging tail, purrs (+1 habit logged)
-  MOOD_CRANKY,    // Slanted angry brows, alert (50m active session break)
-  MOOD_SLEEPY,    // Closed horizontal slits, floating z's (10m user departure)
-  MOOD_THIRSTY,   // Droopy sad eyes, water droplet & glass (habit overdue)
-  MOOD_CELEBRATE  // Paws up in air \O/, hearts, sparkles (daily targets reached!)
+  MOOD_HAPPY,     // 0: Breathing cozy kitty with glancing shiny eyes & tail sway
+  MOOD_CURIOUS,   // 1: Wide alert eyes + bobbing !?
+  MOOD_EXCITED,   // 2: Joyful chevrons ><, wagging tail, bouncing paws
+  MOOD_CRANKY,    // 3: Slanted angry brows, tapping paw, throbbing anger mark
+  MOOD_SLEEPY,    // 4: Cozy nap loaf, nose bubble, staggered z Z Z
+  MOOD_THIRSTY,   // 5: Droopy eyes + dripping water cup
+  MOOD_CELEBRATE, // 6: Jumping cat \O/, confetti sparkles
+  MOOD_LOVE,      // 7: Heart eyes, blush, purr shake, floating hearts
+  MOOD_WINK,      // 8: Playful wink + rising +1
+  MOOD_STUDY      // 9: Round focus glasses + desk book
 };
 
 #define MOOD_SLEEPING MOOD_SLEEPY
 
-// 2 Primary View Modes
 enum DisplayView {
   VIEW_CAT,
   VIEW_DASHBOARD
@@ -48,13 +47,12 @@ static CatMood currentMood = MOOD_HAPPY;
 static DisplayView currentView = VIEW_CAT;
 static bool isBlinking = false;
 static unsigned long blinkTimer = 0;
-static unsigned long nextBlinkInterval = 2500;
+static unsigned long nextBlinkInterval = 2400;
 static unsigned long moodTimer = 0;
 static bool isTemporaryMood = false;
 static uint32_t animTick = 0;
 #endif
 
-// Function Prototypes
 void setMood(CatMood newMood, bool temporary = false, unsigned long durationMs = 3000);
 void toggleDisplayView();
 void setDisplayView(DisplayView view);
@@ -71,35 +69,29 @@ inline void setMood(CatMood newMood, bool temporary, unsigned long durationMs) {
 
 inline void toggleDisplayView() {
   currentView = (currentView == VIEW_CAT) ? VIEW_DASHBOARD : VIEW_CAT;
-  Serial.print(F("[VIEW] Display switched to: "));
-  Serial.println(currentView == VIEW_CAT ? F("CAT VIEW") : F("DASHBOARD VIEW"));
 }
 
 inline void setDisplayView(DisplayView view) {
   currentView = view;
 }
 
-/**
- * Non-blocking animation and organic eye-blink state machine
- */
 inline void updateAnimations(unsigned long currentMillis) {
   animTick++;
 
-  // 1. Organic Blink Machine (Blink duration 160ms, interval 2.2s - 4.7s)
+  // Organic Blink Machine (160ms closed, 2.0s - 4.5s interval)
   if (!isBlinking && (currentMillis - blinkTimer >= nextBlinkInterval)) {
     isBlinking = true;
     blinkTimer = currentMillis;
   } else if (isBlinking && (currentMillis - blinkTimer >= 160)) {
     isBlinking = false;
     blinkTimer = currentMillis;
-    // Organic jitter using ESP8266 ADC noise
-    nextBlinkInterval = 2200 + (analogRead(A0) % 2500);
+    nextBlinkInterval = 2000 + (analogRead(A0) % 2500);
   }
 
-  // 2. Revert temporary mood states back to Happy baseline
+  // Revert temporary mood states back to baseline (Study if timer running, else Happy)
   if (isTemporaryMood && (currentMillis >= moodTimer)) {
     isTemporaryMood = false;
-    currentMood = MOOD_HAPPY;
+    currentMood = isFocusRunning() ? MOOD_STUDY : MOOD_HAPPY;
   }
 }
 
@@ -108,83 +100,37 @@ inline void renderCurrentScene() {
 
   clearDisplayBuffer();
 
-  // Route 1: Dashboard View
+  // Route 1: Clean Habits Dashboard View
   if (currentView == VIEW_DASHBOARD) {
     renderHabitsDashboard();
     flushDisplay();
     return;
   }
 
-  // Route 2: Cat View with Selected Task HUD
-  drawIconPaw(4, 2);
-  bool pirLive = (digitalRead(PIN_PIR_OUT) == HIGH) || (digitalRead(14) == HIGH);
-  drawHeader("PURRPAL", pirLive ? "PIR!" : (isBlinking ? "BLINK" : "ACTIVE"));
-  drawIconPaw(116, 2);
-
-  switch (currentMood) {
-    case MOOD_HAPPY:
-      drawLoafCat(32, 36, true, isBlinking);
-      drawIconSparkle(16, 18);
-      drawIconHeart(86, 20);
-      drawIconSparkle(76, 28);
-      break;
-
-    case MOOD_CURIOUS:
-      drawUprightCat(48, 28, "curious", isBlinking);
-      drawIconSparkle(18, 18);
-      display.setCursor(86, 18); display.print(F("!?"));
-      break;
-
-    case MOOD_EXCITED: {
-      int16_t tail = (animTick % 4 < 2) ? 2 : -2;
-      drawUprightCat(48, 26, "excited", isBlinking, tail);
-      display.drawFastHLine(58, 14, 3, SSD1306_WHITE);
-      display.drawPixel(53, 16, SSD1306_WHITE);
-      display.drawPixel(65, 16, SSD1306_WHITE);
-      drawIconSparkle(18, 22);
-      drawIconSparkle(92, 22);
-      break;
-    }
-
-    case MOOD_CRANKY:
-      drawUprightCat(48, 28, "cranky", isBlinking);
-      // Anime anger vein mark 💢
-      display.drawFastHLine(88, 18, 7, SSD1306_WHITE);
-      display.drawFastHLine(88, 21, 7, SSD1306_WHITE);
-      display.drawFastVLine(90, 16, 7, SSD1306_WHITE);
-      display.drawFastVLine(93, 16, 7, SSD1306_WHITE);
-      break;
-
-    case MOOD_SLEEPY: {
-      drawLoafCat(32, 36, false, isBlinking);
-      drawIconSparkle(16, 18);
-      int16_t zRising = (animTick % 8);
-      display.setCursor(74, 30 - zRising); display.print(F("z"));
-      display.setCursor(84, 23 - zRising); display.print(F("Z"));
-      break;
-    }
-
-    case MOOD_THIRSTY:
-      drawUprightCat(42, 28, "thirsty", isBlinking);
-      drawIconDrop(88, 16);
-      display.drawRect(86, 34, 10, 13, SSD1306_WHITE);
-      display.drawFastHLine(88, 41, 6, SSD1306_WHITE);
-      display.drawFastHLine(88, 42, 6, SSD1306_WHITE);
-      break;
-
-    case MOOD_CELEBRATE: {
-      int16_t bounce = (animTick % 6 < 3) ? 1 : 0;
-      drawCelebratingCat(48, 28, isBlinking, bounce);
-      drawIconHeart(92, 16);
-      drawIconSparkle(18, 20);
-      break;
-    }
+  // Route 2: Clean Expressive Cat Stage (y = 0..50, zero unwanted top text!)
+  CatMood effectiveMood = currentMood;
+  if (!isTemporaryMood && isFocusRunning() && currentMood == MOOD_HAPPY) {
+    effectiveMood = MOOD_STUDY;
   }
 
-  // Bottom Interactive Task HUD: Displays Focus Timer (if active) or Selected Task & Progress
+  switch (effectiveMood) {
+    case MOOD_HAPPY:     drawExpressiveCat("happy", isBlinking, animTick); break;
+    case MOOD_CURIOUS:   drawExpressiveCat("curious", isBlinking, animTick); break;
+    case MOOD_EXCITED:   drawExpressiveCat("excited", isBlinking, animTick); break;
+    case MOOD_CRANKY:    drawExpressiveCat("cranky", isBlinking, animTick); break;
+    case MOOD_SLEEPY:    drawExpressiveCat("sleepy", isBlinking, animTick); break;
+    case MOOD_THIRSTY:   drawExpressiveCat("thirsty", isBlinking, animTick); break;
+    case MOOD_CELEBRATE: drawExpressiveCat("celebrate", isBlinking, animTick); break;
+    case MOOD_LOVE:      drawExpressiveCat("love", isBlinking, animTick); break;
+    case MOOD_WINK:      drawExpressiveCat("wink", isBlinking, animTick); break;
+    case MOOD_STUDY:     drawExpressiveCat("study", isBlinking, animTick); break;
+  }
+
+  // Zone 2 (y = 52..63): Clean Task Progress Strip (zero mood/PIR clutter)
   display.drawFastHLine(0, 52, SCREEN_WIDTH, SSD1306_WHITE);
   display.setTextSize(1);
   display.setCursor(2, 55);
+
   if (isFocusRunning()) {
     unsigned long rem = getFocusRemainingSec();
     unsigned long mins = rem / 60;
@@ -195,25 +141,19 @@ inline void renderCurrentScene() {
     display.print(F(":"));
     if (secs < 10) display.print(F("0"));
     display.print(secs);
+
+    int elapsed = (focusTotalSec > rem) ? (int)(focusTotalSec - rem) : 0;
+    drawProgressBar(74, 55, 52, 7, elapsed, (int)(focusTotalSec > 0 ? focusTotalSec : 1));
   } else {
     display.print(F("> "));
     display.print(getSelectedTaskName());
-    display.print(F(": "));
+
+    drawProgressBar(70, 55, 32, 7, getSelectedTaskCurrent(), getSelectedTaskTarget());
+
+    display.setCursor(105, 55);
     display.print(getSelectedTaskCurrent());
     display.print(F("/"));
     display.print(getSelectedTaskTarget());
-  }
-
-  // Right-aligned status indicator
-  display.setCursor(104, 55);
-  switch (currentMood) {
-    case MOOD_HAPPY:     display.print(F("COZY")); break;
-    case MOOD_CURIOUS:   display.print(F("WAKE")); break;
-    case MOOD_EXCITED:   display.print(F("GOOD")); break;
-    case MOOD_CRANKY:    display.print(F("REST")); break;
-    case MOOD_SLEEPY:    display.print(F("ZZZZ")); break;
-    case MOOD_THIRSTY:   display.print(F("DRNK")); break;
-    case MOOD_CELEBRATE: display.print(F("GOAL")); break;
   }
 
   flushDisplay();

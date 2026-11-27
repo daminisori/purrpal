@@ -1,9 +1,9 @@
 /**
  * PurrPal Simulator — catExpressions.js
  * 
- * Procedural 8-Bit Monochrome Pixel-Art Cat Graphics & Blinking Animation Engine.
- * 7 Defined States: Happy, Curious, Excited, Cranky, Sleepy, Thirsty, Celebrate.
- * All graphics are drawn strictly using 128x64 framebuffer primitives (no external images).
+ * Structured 128x64 Expressive Pixel-Art Cat Engine (Matching Physical OLED Firmware).
+ * 10 Expressions: Happy, Curious, Excited, Love, Wink, Study, Cranky, Sleepy, Thirsty, Celebrate.
+ * Zero top-bar / unwanted text clutter — spacious expressive stage + clean progress strip.
  */
 
 class CatExpressions {
@@ -12,17 +12,19 @@ class CatExpressions {
     this.mood = 'happy';
     this.tick = 0;
 
-    // Blinking animation state
     this.isBlinking = false;
     this.blinkTimer = 0;
-    this.nextBlinkTime = 2500;
+    this.nextBlinkTime = 2400;
     this.autoBlink = true;
   }
 
   setMood(newMood) {
-    const validMoods = ['happy', 'curious', 'excited', 'cranky', 'sleepy', 'thirsty', 'celebrate'];
-    if (validMoods.includes(newMood.toLowerCase())) {
-      this.mood = newMood.toLowerCase();
+    const validMoods = [
+      'happy', 'curious', 'excited', 'cranky', 'sleepy',
+      'thirsty', 'celebrate', 'love', 'wink', 'study'
+    ];
+    if (validMoods.includes(String(newMood).toLowerCase())) {
+      this.mood = String(newMood).toLowerCase();
     }
   }
 
@@ -34,7 +36,6 @@ class CatExpressions {
   update(deltaMs = 16) {
     this.tick++;
 
-    // Automatic organic blink timer (blinks every 2.5 - 4.5 seconds for ~180ms)
     if (this.autoBlink) {
       this.blinkTimer += deltaMs;
       if (!this.isBlinking && this.blinkTimer > this.nextBlinkTime) {
@@ -43,368 +44,376 @@ class CatExpressions {
       } else if (this.isBlinking && this.blinkTimer > 180) {
         this.isBlinking = false;
         this.blinkTimer = 0;
-        this.nextBlinkTime = 2200 + Math.random() * 2500;
+        this.nextBlinkTime = 2000 + Math.random() * 2500;
       }
     }
   }
 
-  // =========================================================================
-  // SPRITE BUILDERS (Reusable procedural pixel-art components)
-  // =========================================================================
-
-  /**
-   * 1. Curled Loaf Cat (Used for Happy & Sleepy)
-   * Base width: ~62px, height: ~28px
-   */
-  drawLoaf(baseX, baseY, eyesType = 'curved', breathing = true) {
+  drawMiniHeart(x, y) {
     const d = this.d;
-    const yBreath = breathing ? Math.round(Math.sin(this.tick * 0.08) * 1) : 0;
-    const y = baseY + yBreath;
-
-    // Left Pointed Ear
-    d.setPixel(baseX + 11, y - 8);
-    d.drawHLine(baseX + 10, y - 7, 3);
-    d.drawHLine(baseX + 9, y - 6, 5);
-    d.drawHLine(baseX + 8, y - 5, 7);
-
-    // Right Pointed Ear
-    d.setPixel(baseX + 27, y - 8);
-    d.drawHLine(baseX + 26, y - 7, 3);
-    d.drawHLine(baseX + 25, y - 6, 5);
-    d.drawHLine(baseX + 24, y - 5, 7);
-
-    // Head Crown & Perimeter
-    d.drawHLine(baseX + 14, y - 4, 11);
-    d.drawHLine(baseX + 6, y - 4, 3);
-    d.drawHLine(baseX + 30, y - 4, 3);
-    d.drawVLine(baseX + 5, y - 3, 11);
-    d.drawVLine(baseX + 33, y - 3, 11);
-
-    // Eyes Handling (with Blink override)
-    if (this.isBlinking) {
-      // Closed flat blink lines --
-      d.drawHLine(baseX + 9, y + 1, 5);
-      d.drawHLine(baseX + 25, y + 1, 5);
-    } else if (eyesType === 'curved') {
-      // Happy smiling curved arches ^^
-      d.drawHLine(baseX + 10, y, 4);
-      d.setPixel(baseX + 9, y + 1);
-      d.setPixel(baseX + 14, y + 1);
-
-      d.drawHLine(baseX + 25, y, 4);
-      d.setPixel(baseX + 24, y + 1);
-      d.setPixel(baseX + 29, y + 1);
-    } else if (eyesType === 'flat') {
-      // Sleepy resting flat lines
-      d.drawHLine(baseX + 9, y + 1, 6);
-      d.drawHLine(baseX + 24, y + 1, 6);
-    }
-
-    // Nose & Whiskers
-    d.setPixel(baseX + 19, y + 2);
-    d.setPixel(baseX + 18, y + 4);
-    d.setPixel(baseX + 20, y + 4);
-
-    // Left Whiskers
-    d.drawHLine(baseX, y + 2, 4);
-    d.drawHLine(baseX + 1, y + 5, 3);
-
-    // Right Whiskers
-    d.drawHLine(baseX + 34, y + 2, 4);
-    d.drawHLine(baseX + 34, y + 5, 3);
-
-    // Curled Loaf Body & Paws
-    d.drawHLine(baseX + 8, y + 8, 22);
-    d.drawHLine(baseX + 30, y + 4, 25);
-    d.drawVLine(baseX + 55, y + 4, 5);
-    d.drawHLine(baseX + 12, y + 9, 44);
-
-    // Paws tucked under
-    d.drawHLine(baseX + 14, y + 6, 4);
-    d.drawHLine(baseX + 21, y + 6, 4);
-
-    // Resting Tail
-    d.drawHLine(baseX + 53, y + 7, 7);
-    d.drawVLine(baseX + 60, y + 5, 3);
+    d.drawHLine(x + 1, y, 2);
+    d.drawHLine(x + 4, y, 2);
+    d.drawHLine(x, y + 1, 7);
+    d.drawHLine(x, y + 2, 7);
+    d.drawHLine(x + 1, y + 3, 5);
+    d.drawHLine(x + 2, y + 4, 3);
+    d.setPixel(x + 3, y + 5);
   }
 
-  /**
-   * 2. Upright Sitting Cat (Used for Curious, Excited, Cranky, Thirsty)
-   * Base width: ~36px, height: ~36px
-   */
-  drawUpright(x, y, expr = 'curious') {
+  drawMiniSparkle(x, y, big = true) {
     const d = this.d;
-
-    // Pointed Triangular Ears
-    d.setPixel(x + 5, y - 10);
-    d.drawHLine(x + 4, y - 9, 3);
-    d.drawHLine(x + 3, y - 8, 5);
-    d.drawHLine(x + 2, y - 7, 7);
-    d.drawHLine(x + 1, y - 6, 9);
-
-    d.setPixel(x + 23, y - 10);
-    d.drawHLine(x + 22, y - 9, 3);
-    d.drawHLine(x + 21, y - 8, 5);
-    d.drawHLine(x + 20, y - 7, 7);
-    d.drawHLine(x + 19, y - 6, 9);
-
-    // Head Outline
-    d.drawHLine(x + 9, y - 6, 11);
-    d.drawVLine(x, y - 5, 12);
-    d.drawVLine(x + 28, y - 5, 12);
-    d.drawHLine(x + 5, y + 7, 19); // Chin
-
-    // Whiskers
-    d.drawHLine(x - 4, y + 1, 4);
-    d.drawHLine(x - 3, y + 4, 3);
-    d.drawHLine(x + 29, y + 1, 4);
-    d.drawHLine(x + 29, y + 4, 3);
-
-    // Nose
-    d.setPixel(x + 14, y + 1);
-
-    // Body & Front Paws
-    d.drawVLine(x + 4, y + 8, 12);
-    d.drawVLine(x + 24, y + 8, 12);
-    d.drawHLine(x + 4, y + 20, 21); // Base seat line
-
-    // Front Paws
-    d.drawVLine(x + 11, y + 11, 9);
-    d.drawVLine(x + 17, y + 11, 9);
-    d.drawHLine(x + 9, y + 19, 4);
-    d.drawHLine(x + 16, y + 19, 4);
-
-    // Tail on Right
-    if (expr === 'excited') {
-      const tailSwing = Math.round(Math.sin(this.tick * 0.22) * 2);
-      d.drawVLine(x + 26 + tailSwing, y + 9, 9);
-      d.drawHLine(x + 26 + tailSwing, y + 8, 4);
+    if (big) {
+      d.drawVLine(x, y - 2, 5);
+      d.drawHLine(x - 2, y, 5);
     } else {
-      d.drawHLine(x + 25, y + 18, 5);
-      d.drawVLine(x + 30, y + 12, 7);
-    }
-
-    // Expressions & Facial Features
-    if (expr === 'curious') {
-      if (this.isBlinking) {
-        d.drawHLine(x + 5, y - 1, 6);
-        d.drawHLine(x + 18, y - 1, 6);
-      } else {
-        // Wide alert round eyes
-        d.drawRect(x + 5, y - 3, 6, 6, false);
-        d.setPixel(x + 7, y - 2); // Highlight
-        d.setPixel(x + 8, y - 1);
-        d.setPixel(x + 8, y);
-
-        d.drawRect(x + 18, y - 3, 6, 6, false);
-        d.setPixel(x + 20, y - 2); // Highlight
-        d.setPixel(x + 21, y - 1);
-        d.setPixel(x + 21, y);
-      }
-      // Small open mouth
-      d.setPixel(x + 13, y + 3);
-      d.setPixel(x + 15, y + 3);
-    } else if (expr === 'excited') {
-      if (this.isBlinking) {
-        d.drawHLine(x + 6, y - 1, 5);
-        d.drawHLine(x + 18, y - 1, 5);
-      } else {
-        // Joyful chevrons > <
-        d.setPixel(x + 6, y - 3);
-        d.setPixel(x + 7, y - 2);
-        d.setPixel(x + 8, y - 1);
-        d.setPixel(x + 7, y);
-        d.setPixel(x + 6, y + 1);
-
-        d.setPixel(x + 22, y - 3);
-        d.setPixel(x + 21, y - 2);
-        d.setPixel(x + 20, y - 1);
-        d.setPixel(x + 21, y);
-        d.setPixel(x + 22, y + 1);
-      }
-      // Cheerful open smile
-      d.drawHLine(x + 12, y + 3, 5);
-      d.drawHLine(x + 13, y + 4, 3);
-    } else if (expr === 'cranky') {
-      if (this.isBlinking) {
-        d.drawHLine(x + 6, y, 6);
-        d.drawHLine(x + 17, y, 6);
-      } else {
-        // Angry slanted brows \ /
-        d.setPixel(x + 6, y - 3);
-        d.setPixel(x + 7, y - 2);
-        d.drawHLine(x + 8, y - 1, 3);
-        d.drawHLine(x + 7, y, 4);
-
-        d.setPixel(x + 22, y - 3);
-        d.setPixel(x + 21, y - 2);
-        d.drawHLine(x + 18, y - 1, 3);
-        d.drawHLine(x + 18, y, 4);
-      }
-      // Stern flat frown
-      d.drawHLine(x + 12, y + 4, 5);
-    } else if (expr === 'thirsty') {
-      if (this.isBlinking) {
-        d.drawHLine(x + 6, y, 5);
-        d.drawHLine(x + 18, y, 5);
-      } else {
-        // Droopy weary eyes
-        d.drawHLine(x + 6, y - 2, 5);
-        d.drawHLine(x + 5, y - 1, 3);
-        d.setPixel(x + 9, y);
-
-        d.drawHLine(x + 18, y - 2, 5);
-        d.drawHLine(x + 21, y - 1, 3);
-        d.setPixel(x + 19, y);
-      }
-      // Small wavy frown
-      d.setPixel(x + 13, y + 4);
-      d.setPixel(x + 14, y + 3);
-      d.setPixel(x + 15, y + 4);
+      d.setPixel(x, y - 1);
+      d.setPixel(x, y + 1);
+      d.setPixel(x - 1, y);
+      d.setPixel(x + 1, y);
     }
   }
 
-  /**
-   * 3. Standing Celebrating Cat (Raised Paws \O/)
-   */
-  drawCelebrate(x, y) {
+  drawAnimatedTail(baseX, baseY, speedDiv = 4) {
     const d = this.d;
-    const bounce = Math.round(Math.sin(this.tick * 0.16) * 1.5);
-    const curY = y + bounce;
-
-    // Ears
-    d.setPixel(x + 5, curY - 10);
-    d.drawHLine(x + 4, curY - 9, 3);
-    d.drawHLine(x + 3, curY - 8, 5);
-    d.drawHLine(x + 2, curY - 7, 7);
-
-    d.setPixel(x + 23, curY - 10);
-    d.drawHLine(x + 22, curY - 9, 3);
-    d.drawHLine(x + 21, curY - 8, 5);
-    d.drawHLine(x + 20, curY - 7, 7);
-
-    // Crown & Outline
-    d.drawHLine(x + 9, curY - 6, 11);
-    d.drawVLine(x, curY - 5, 11);
-    d.drawVLine(x + 28, curY - 5, 11);
-    d.drawHLine(x + 4, curY + 6, 21);
-
-    // Cheerful squinting eyes ^^
-    if (this.isBlinking) {
-      d.drawHLine(x + 6, curY - 1, 5);
-      d.drawHLine(x + 18, curY - 1, 5);
-    } else {
-      d.drawHLine(x + 6, curY - 2, 4);
-      d.setPixel(x + 5, curY - 1);
-      d.setPixel(x + 10, curY - 1);
-
-      d.drawHLine(x + 19, curY - 2, 4);
-      d.setPixel(x + 18, curY - 1);
-      d.setPixel(x + 23, curY - 1);
-    }
-
-    // Open mouth :D
-    d.setPixel(x + 14, curY + 1);
-    d.drawHLine(x + 12, curY + 3, 5);
-    d.drawHLine(x + 13, curY + 4, 3);
-
-    // Body
-    d.drawVLine(x + 6, curY + 7, 14);
-    d.drawVLine(x + 22, curY + 7, 14);
-    d.drawHLine(x + 6, curY + 21, 17); // feet
-
-    // Raised Paws In Air \ O /
-    d.drawHLine(x - 5, curY - 2, 4);
-    d.drawVLine(x - 2, curY - 2, 9);
-    d.drawHLine(x - 6, curY - 3, 4);
-
-    d.drawHLine(x + 29, curY - 2, 4);
-    d.drawVLine(x + 30, curY - 2, 9);
-    d.drawHLine(x + 30, curY - 3, 4);
+    const phase = Math.floor(this.tick / speedDiv) % 4;
+    const sway = phase === 0 ? -2 : (phase === 2 ? 2 : 0);
+    d.drawHLine(baseX, baseY, 6);
+    d.drawHLine(baseX + 5, baseY - 1, 4);
+    d.drawVLine(baseX + 8 + Math.trunc(sway / 2), baseY - 7, 6);
+    d.drawHLine(baseX + 7 + sway, baseY - 9, 4);
+    d.setPixel(baseX + 10 + sway, baseY - 8);
   }
 
-  // =========================================================================
-  // SCENE RENDERER
-  // =========================================================================
+  drawKawaiiHead(cx, cy, earTwitch = 0, purrShiftX = 0) {
+    const d = this.d;
+    const x = cx + purrShiftX;
+    const y = cy;
+
+    const lFold = earTwitch === 1 ? 2 : 0;
+    d.drawHLine(x - 17, y - 17 + lFold, 2);
+    d.drawHLine(x - 18, y - 16 + lFold, 4);
+    d.drawHLine(x - 19, y - 15 + lFold, 6);
+    d.drawHLine(x - 19, y - 14 + Math.trunc(lFold / 2), 7);
+    d.drawHLine(x - 20, y - 13, 9);
+    d.drawHLine(x - 20, y - 12, 10);
+
+    const rFold = earTwitch === 2 ? 2 : 0;
+    d.drawHLine(x + 15, y - 17 + rFold, 2);
+    d.drawHLine(x + 14, y - 16 + rFold, 4);
+    d.drawHLine(x + 13, y - 15 + rFold, 6);
+    d.drawHLine(x + 12, y - 14 + Math.trunc(rFold / 2), 7);
+    d.drawHLine(x + 11, y - 13, 9);
+    d.drawHLine(x + 10, y - 12, 10);
+
+    d.drawHLine(x - 10, y - 11, 21);
+    d.drawVLine(x - 21, y - 11, 14);
+    d.drawVLine(x + 21, y - 11, 14);
+    d.setPixel(x - 20, y + 3);
+    d.setPixel(x + 20, y + 3);
+    d.drawHLine(x - 19, y + 4, 3);
+    d.drawHLine(x + 17, y + 4, 3);
+    d.drawHLine(x - 16, y + 5, 33);
+
+    d.drawHLine(x - 26, y - 2, 4);
+    d.drawHLine(x - 25, y + 1, 3);
+    d.drawHLine(x + 23, y - 2, 4);
+    d.drawHLine(x + 23, y + 1, 3);
+  }
+
+  drawShinyEye(ex, ey, gazeX, gazeY, wide = false) {
+    const d = this.d;
+    const sz = wide ? 9 : 8;
+    d.fillRoundRect(ex, ey, sz, sz, 2, '#FFFFFF');
+    d.drawRect(ex + 3 + gazeX, ey + 3 + gazeY, 2, 2, true, '#000000');
+    d.clearPixel(ex + 2, ey + 2);
+  }
+
+  drawCatMouth(x, y, style = 0) {
+    const d = this.d;
+    d.setPixel(x, y - 1);
+    if (style === 0) {
+      d.setPixel(x - 3, y + 1);
+      d.setPixel(x - 2, y + 2);
+      d.setPixel(x - 1, y + 2);
+      d.setPixel(x, y + 1);
+      d.setPixel(x + 1, y + 2);
+      d.setPixel(x + 2, y + 2);
+      d.setPixel(x + 3, y + 1);
+    } else if (style === 1) {
+      d.drawHLine(x - 3, y + 1, 7);
+      d.drawHLine(x - 2, y + 2, 5);
+      d.setPixel(x, y + 3);
+    } else if (style === 2) {
+      d.drawRect(x - 1, y + 1, 3, 3, false);
+    } else {
+      d.drawHLine(x - 3, y + 2, 7);
+    }
+  }
+
+  drawBodyAndPaws(cx, bodyTopY, lPawLift = 0, rPawLift = 0) {
+    const d = this.d;
+    d.drawVLine(cx - 14, bodyTopY, 49 - bodyTopY);
+    d.drawVLine(cx + 14, bodyTopY, 49 - bodyTopY);
+    d.fillRoundRect(cx - 11, 43 - lPawLift, 7, 6, 2, '#FFFFFF');
+    d.fillRoundRect(cx + 4, 43 - rPawLift, 7, 6, 2, '#FFFFFF');
+  }
 
   render() {
     const d = this.d;
     this.update();
 
-    // Top Header Banner
-    d.drawBitmap(6, 4, d.icons.paw);
-    d.drawText(20, 3, 'PURRPAL');
-    d.drawBitmap(114, 4, d.icons.paw);
-    d.drawHLine(0, 12, d.width);
+    const breathPhase = Math.floor(this.tick / 14) % 4;
+    const breathY = (breathPhase === 1 || breathPhase === 2) ? 1 : 0;
+    const earPhase = this.tick % 110;
+    const earTwitch = earPhase < 5 ? 1 : (earPhase >= 55 && earPhase < 60 ? 2 : 0);
 
-    // Render active expression
+    let gazeX = 0, gazeY = 0;
+    const gPhase = Math.floor(this.tick / 24) % 5;
+    if (gPhase === 1) gazeX = -1;
+    else if (gPhase === 3) gazeX = 1;
+    else if (gPhase === 4) gazeY = -1;
+
+    const cx = 64;
+
     switch (this.mood) {
-      case 'happy':
-        this.drawLoaf(32, 38, 'curved', true);
-        d.drawBitmap(16, 18, d.icons.sparkle);
-        d.drawBitmap(84, 22, d.icons.heart);
-        d.drawBitmap(74, 30, d.icons.sparkle);
-        d.drawText(30, 54, 'CALM & COZY');
+      case 'sleepy': {
+        const y = 34 + breathY;
+        const lx = 50;
+        d.drawHLine(lx - 13, y - 13, 4);
+        d.drawHLine(lx - 14, y - 12, 6);
+        d.drawHLine(lx + 9, y - 13, 4);
+        d.drawHLine(lx + 8, y - 12, 6);
+        d.drawHLine(lx - 8, y - 11, 17);
+        d.drawVLine(lx - 16, y - 10, 15);
+        d.drawVLine(lx + 16, y - 10, 7);
+        d.drawHLine(lx + 16, y - 3, 24);
+        d.drawVLine(lx + 40, y - 3, 8);
+        d.drawHLine(lx - 15, y + 6, 55);
+        d.drawHLine(lx + 36, y + 4, 8);
+        d.drawVLine(lx + 44, y + 1, 4);
+        d.drawHLine(lx - 11, y - 4, 6);
+        d.drawHLine(lx + 5, y - 4, 6);
+        const bRad = Math.floor(this.tick / 12) % 2 === 0 ? 2 : 3;
+        d.drawCircle(lx + 2, y - 1, bRad);
+        const z1 = Math.floor(this.tick / 3) % 10;
+        d.drawText(88, 28 - z1, 'z');
+        d.drawText(98, 21 - ((z1 + 3) % 10), 'Z');
+        d.drawText(109, 14 - ((z1 + 6) % 10), 'Z');
         break;
+      }
 
-      case 'curious':
-        this.drawUpright(48, 30, 'curious');
-        d.drawBitmap(18, 20, d.icons.sparkle);
-        d.drawText(86, 20, '!?');
-        d.drawText(46, 54, 'HMMM?');
+      case 'celebrate': {
+        const jump = Math.floor(this.tick / 4) % 2 === 0 ? -2 : 1;
+        const cy = 22 + jump;
+        this.drawKawaiiHead(cx, cy, this.tick % 6 < 3 ? 1 : 2);
+        if (this.isBlinking) {
+          d.drawHLine(cx - 13, cy - 4, 7);
+          d.drawHLine(cx + 6, cy - 4, 7);
+        } else {
+          d.drawHLine(cx - 12, cy - 6, 5);
+          d.setPixel(cx - 13, cy - 5);
+          d.setPixel(cx - 7, cy - 5);
+          d.drawHLine(cx + 7, cy - 6, 5);
+          d.setPixel(cx + 6, cy - 5);
+          d.setPixel(cx + 12, cy - 5);
+        }
+        this.drawCatMouth(cx, cy, 1);
+        d.drawVLine(cx - 13, cy + 6, 49 - (cy + 6));
+        d.drawVLine(cx + 13, cy + 6, 49 - (cy + 6));
+        const wave = Math.floor(this.tick / 3) % 2 === 0 ? 2 : -1;
+        d.fillRoundRect(cx - 24, cy + 1 - wave, 8, 5, 2, '#FFFFFF');
+        d.fillRoundRect(cx + 16, cy + 1 + wave, 8, 5, 2, '#FFFFFF');
+        const spBig = Math.floor(this.tick / 4) % 2 === 0;
+        this.drawMiniSparkle(22, 14, spBig);
+        this.drawMiniSparkle(106, 16, !spBig);
+        this.drawMiniSparkle(30, 36, !spBig);
+        this.drawMiniSparkle(98, 36, spBig);
         break;
+      }
 
-      case 'excited':
-        this.drawUpright(48, 28, 'excited');
-        // Radiating joy rays \ ! /
-        d.drawHLine(58, 14, 3);
-        d.setPixel(53, 16);
-        d.setPixel(65, 16);
-        d.drawBitmap(20, 24, d.icons.sparkle);
-        d.drawBitmap(92, 24, d.icons.sparkle);
-        d.drawText(50, 54, 'YAY!');
+      case 'love': {
+        const purrX = (this.tick % 4) < 2 ? -1 : 1;
+        const cy = 23 + breathY;
+        this.drawKawaiiHead(cx, cy, earTwitch, purrX);
+        if (this.isBlinking) {
+          d.drawHLine(cx - 13 + purrX, cy - 4, 7);
+          d.drawHLine(cx + 6 + purrX, cy - 4, 7);
+        } else {
+          this.drawMiniHeart(cx - 13 + purrX, cy - 7);
+          this.drawMiniHeart(cx + 6 + purrX, cy - 7);
+        }
+        d.setPixel(cx - 16 + purrX, cy + 1);
+        d.setPixel(cx - 14 + purrX, cy + 1);
+        d.setPixel(cx + 14 + purrX, cy + 1);
+        d.setPixel(cx + 16 + purrX, cy + 1);
+        this.drawCatMouth(cx + purrX, cy, 0);
+        this.drawBodyAndPaws(cx + purrX, cy + 6, 1, 1);
+        this.drawAnimatedTail(cx + 15 + purrX, 42, 3);
+        const hFloat = Math.floor(this.tick / 3) % 10;
+        this.drawMiniHeart(18, 22 - hFloat);
+        this.drawMiniHeart(102, 26 - ((hFloat + 5) % 10));
         break;
+      }
 
-      case 'cranky':
-        this.drawUpright(48, 30, 'cranky');
-        // Anime anger vein mark 💢
-        d.drawHLine(88, 20, 7);
-        d.drawHLine(88, 23, 7);
-        d.drawVLine(90, 18, 7);
-        d.drawVLine(93, 18, 7);
-        d.drawText(48, 54, 'HMPH!');
+      case 'wink': {
+        const cy = 23 + breathY;
+        this.drawKawaiiHead(cx, cy, 2);
+        if (this.isBlinking) {
+          d.drawHLine(cx - 13, cy - 4, 7);
+        } else {
+          this.drawShinyEye(cx - 14, cy - 8, 1, 0, false);
+        }
+        d.setPixel(cx + 6, cy - 6);
+        d.setPixel(cx + 8, cy - 5);
+        d.setPixel(cx + 10, cy - 4);
+        d.setPixel(cx + 8, cy - 3);
+        d.setPixel(cx + 6, cy - 2);
+        this.drawCatMouth(cx, cy, 0);
+        this.drawBodyAndPaws(cx, cy + 6, 2, 0);
+        this.drawAnimatedTail(cx + 15, 42, 3);
+        const pFloat = Math.floor(this.tick / 3) % 6;
+        this.drawMiniSparkle(24, 18, (this.tick % 8 < 4));
+        d.drawText(98, 16 - pFloat, '+1');
         break;
+      }
 
-      case 'sleepy':
-        this.drawLoaf(32, 38, 'flat', true);
-        d.drawBitmap(16, 20, d.icons.sparkle);
-        // Floating Zs with rising animation
-        const zRising = Math.floor((this.tick * 0.1) % 6);
-        d.drawText(74, 32 - zRising, 'z');
-        d.drawText(84, 25 - zRising, 'Z');
-        d.drawText(95, 17 - zRising, 'Z');
-        d.drawText(24, 54, 'TIME TO REST...');
+      case 'study': {
+        const cy = 22 + breathY;
+        this.drawKawaiiHead(cx, cy, earTwitch);
+        d.drawCircle(cx - 9, cy - 4, 5);
+        d.drawCircle(cx + 9, cy - 4, 5);
+        d.drawHLine(cx - 4, cy - 4, 9);
+        if (this.isBlinking) {
+          d.drawHLine(cx - 12, cy - 4, 6);
+          d.drawHLine(cx + 6, cy - 4, 6);
+        } else {
+          d.drawRect(cx - 10 + gazeX, cy - 5, 3, 3, true);
+          d.drawRect(cx + 8 + gazeX, cy - 5, 3, 3, true);
+          if (Math.floor(this.tick / 6) % 6 === 0) {
+            d.drawHLine(cx - 12, cy - 6, 2);
+            d.drawHLine(cx + 6, cy - 6, 2);
+          }
+        }
+        this.drawCatMouth(cx, cy, 0);
+        this.drawBodyAndPaws(cx, cy + 6);
+        this.drawAnimatedTail(cx + 15, 42, 6);
+        d.drawRect(14, 38, 18, 10, false);
+        d.drawVLine(23, 38, 10);
+        d.drawHLine(16, 41, 5);
+        d.drawHLine(25, 41, 5);
+        d.drawHLine(16, 44, 4);
         break;
+      }
 
-      case 'thirsty':
-        this.drawUpright(42, 30, 'thirsty');
-        d.drawBitmap(88, 18, d.icons.drop);
-        // Water Glass Icon with fill level
-        d.drawRect(86, 36, 10, 13, false);
-        d.drawHLine(88, 43, 6);
-        d.drawHLine(88, 44, 6);
-        d.drawHLine(88, 45, 6);
-        d.drawHLine(88, 46, 6);
-        d.drawText(28, 54, 'DRINK WATER!');
+      case 'curious': {
+        const cy = 22 + breathY;
+        this.drawKawaiiHead(cx, cy, 0);
+        if (this.isBlinking) {
+          d.drawHLine(cx - 14, cy - 4, 8);
+          d.drawHLine(cx + 6, cy - 4, 8);
+        } else {
+          this.drawShinyEye(cx - 14, cy - 9, gazeX, gazeY, true);
+          this.drawShinyEye(cx + 5, cy - 9, gazeX, gazeY, true);
+        }
+        this.drawCatMouth(cx, cy, 2);
+        this.drawBodyAndPaws(cx, cy + 6);
+        this.drawAnimatedTail(cx + 15, 42, 4);
+        const bob = Math.floor(this.tick / 5) % 2 === 0 ? -1 : 1;
+        d.drawText(98, 14 + bob, '!?');
+        this.drawMiniSparkle(24, 18, true);
         break;
+      }
 
-      case 'celebrate':
-        this.drawCelebrate(48, 30);
-        d.drawBitmap(92, 18, d.icons.heart);
-        d.drawBitmap(18, 22, d.icons.sparkle);
-        d.drawText(32, 54, 'YOU DID IT!');
+      case 'excited': {
+        const cy = 21 + (Math.floor(this.tick / 4) % 2);
+        this.drawKawaiiHead(cx, cy, earTwitch);
+        if (this.isBlinking) {
+          d.drawHLine(cx - 13, cy - 4, 7);
+          d.drawHLine(cx + 6, cy - 4, 7);
+        } else {
+          d.setPixel(cx - 13, cy - 6); d.setPixel(cx - 11, cy - 5); d.setPixel(cx - 9, cy - 4); d.setPixel(cx - 11, cy - 3); d.setPixel(cx - 13, cy - 2);
+          d.setPixel(cx + 13, cy - 6); d.setPixel(cx + 11, cy - 5); d.setPixel(cx + 9, cy - 4); d.setPixel(cx + 11, cy - 3); d.setPixel(cx + 13, cy - 2);
+        }
+        this.drawCatMouth(cx, cy, 1);
+        const pAlt = Math.floor(this.tick / 3) % 2 === 0 ? 2 : 0;
+        this.drawBodyAndPaws(cx, cy + 6, pAlt, 2 - pAlt);
+        this.drawAnimatedTail(cx + 15, 42, 2);
+        this.drawMiniSparkle(22, 18, (this.tick % 6 < 3));
+        this.drawMiniSparkle(104, 16, (this.tick % 6 >= 3));
         break;
+      }
+
+      case 'cranky': {
+        const cy = 23 + breathY;
+        this.drawKawaiiHead(cx, cy, 0);
+        if (this.isBlinking) {
+          d.drawHLine(cx - 13, cy - 4, 7);
+          d.drawHLine(cx + 6, cy - 4, 7);
+        } else {
+          d.drawLine(cx - 14, cy - 7, cx - 7, cy - 4);
+          d.drawRect(cx - 11, cy - 4, 4, 3, true);
+          d.drawLine(cx + 14, cy - 7, cx + 7, cy - 4);
+          d.drawRect(cx + 7, cy - 4, 4, 3, true);
+        }
+        this.drawCatMouth(cx, cy, 3);
+        const tap = Math.floor(this.tick / 3) % 2 === 0 ? 2 : 0;
+        this.drawBodyAndPaws(cx, cy + 6, 0, tap);
+        this.drawAnimatedTail(cx + 15, 42, 2);
+        const ax = 96 + (Math.floor(this.tick / 4) % 2);
+        d.drawHLine(ax, 14, 7);
+        d.drawHLine(ax, 17, 7);
+        d.drawVLine(ax + 2, 12, 7);
+        d.drawVLine(ax + 5, 12, 7);
+        break;
+      }
+
+      case 'thirsty': {
+        const cy = 23 + breathY;
+        this.drawKawaiiHead(cx - 6, cy, 1);
+        if (this.isBlinking) {
+          d.drawHLine(cx - 19, cy - 4, 7);
+          d.drawHLine(cx, cy - 4, 7);
+        } else {
+          d.drawLine(cx - 20, cy - 3, cx - 13, cy - 6);
+          d.drawRect(cx - 17, cy - 3, 3, 2, true);
+          d.drawLine(cx + 7, cy - 3, cx, cy - 6);
+          d.drawRect(cx + 2, cy - 3, 3, 2, true);
+        }
+        this.drawCatMouth(cx - 6, cy, 3);
+        this.drawBodyAndPaws(cx - 6, cy + 6);
+        const dropY = 12 + (Math.floor(this.tick / 2) % 14);
+        d.setPixel(104, dropY);
+        d.drawRect(103, dropY + 1, 3, 3, true);
+        d.drawRect(98, 30, 13, 16, false);
+        d.drawRect(100, 38, 9, 6, true);
+        break;
+      }
+
+      default: {
+        const cy = 23 + breathY;
+        this.drawKawaiiHead(cx, cy, earTwitch);
+        if (this.isBlinking) {
+          d.drawHLine(cx - 14, cy - 4, 8);
+          d.drawHLine(cx + 6, cy - 4, 8);
+        } else {
+          this.drawShinyEye(cx - 14, cy - 8, gazeX, gazeY, false);
+          this.drawShinyEye(cx + 6, cy - 8, gazeX, gazeY, false);
+        }
+        d.setPixel(cx - 16, cy + 1);
+        d.setPixel(cx + 16, cy + 1);
+        this.drawCatMouth(cx, cy, 0);
+        this.drawBodyAndPaws(cx, cy + 6);
+        this.drawAnimatedTail(cx + 15, 42, 5);
+        this.drawMiniSparkle(22, 18, (this.tick % 16 < 8));
+        break;
+      }
     }
+
+    // Clean Bottom Habit Strip (y = 52..63, zero unwanted text!)
+    d.drawHLine(0, 52, d.width);
+    d.drawText(2, 55, '> WATER');
+    d.drawProgressBar(70, 55, 32, 7, 3, 8);
+    d.drawText(105, 55, '3/8');
   }
 }
 

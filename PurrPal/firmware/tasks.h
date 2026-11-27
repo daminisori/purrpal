@@ -138,10 +138,26 @@ inline int getTotalHabitsTarget() {
 inline void renderHabitsDashboard() {
   if (!oledOnline) return;
 
-  drawHeader("HABIT DASHBOARD", oledClockLabel);
+  int totalDone = getTotalHabitsDone();
+  int totalTarget = getTotalHabitsTarget();
+  int pct = (totalDone * 100) / (totalTarget > 0 ? totalTarget : 1);
 
-  int16_t startY = 16;
-  int16_t rowHeight = 11;
+  display.setTextSize(1);
+  display.setTextColor(SSD1306_WHITE);
+  display.setCursor(4, 2);
+  display.print(F("TASKS"));
+
+  display.setCursor(74, 2);
+  display.print(totalDone);
+  display.print(F("/"));
+  display.print(totalTarget);
+  display.print(F(" "));
+  display.print(pct);
+  display.print(F("%"));
+  display.drawFastHLine(0, 11, SCREEN_WIDTH, SSD1306_WHITE);
+
+  int16_t startY = 17;
+  int16_t rowHeight = 15;
 
   for (int i = 0; i < HABIT_COUNT; i++) {
     int16_t y = startY + (i * rowHeight);
@@ -158,30 +174,13 @@ inline void renderHabitsDashboard() {
     display.setCursor(8, y);
     display.print(habitList[i].name);
 
-    drawProgressBar(64, y, 34, 7, habitList[i].current, habitList[i].target);
+    drawProgressBar(64, y, 36, 7, habitList[i].current, habitList[i].target);
 
-    display.setCursor(101, y);
+    display.setCursor(103, y);
     display.print(habitList[i].current);
     display.print(F("/"));
     display.print(habitList[i].target);
   }
-
-  display.drawFastHLine(0, 51, SCREEN_WIDTH, SSD1306_WHITE);
-  int totalDone = getTotalHabitsDone();
-  int totalTarget = getTotalHabitsTarget();
-  int pct = (totalDone * 100) / (totalTarget > 0 ? totalTarget : 1);
-
-  display.setCursor(4, 55);
-  display.print(F("DONE: "));
-  display.print(totalDone);
-  display.print(F("/"));
-  display.print(totalTarget);
-  display.print(F(" ("));
-  display.print(pct);
-  display.print(F("%)"));
-
-  display.setCursor(96, 55);
-  display.print(habitList[selectedHabitIndex].isCompleted ? F("[MAX]") : F("[ACT]"));
 }
 
 #endif // PURRPAL_TASKS_H

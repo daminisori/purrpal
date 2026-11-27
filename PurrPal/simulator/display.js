@@ -109,6 +109,53 @@ class PixelDisplay {
   }
 
   /**
+   * Draw crisp Bresenham line
+   */
+  drawLine(x0, y0, x1, y1, color = this.color) {
+    let cx0 = Math.floor(x0), cy0 = Math.floor(y0);
+    const cx1 = Math.floor(x1), cy1 = Math.floor(y1);
+    const dx = Math.abs(cx1 - cx0), sx = cx0 < cx1 ? 1 : -1;
+    const dy = -Math.abs(cy1 - cy0), sy = cy0 < cy1 ? 1 : -1;
+    let err = dx + dy;
+    while (true) {
+      this.setPixel(cx0, cy0, color);
+      if (cx0 === cx1 && cy0 === cy1) break;
+      const e2 = 2 * err;
+      if (e2 >= dy) { err += dy; cx0 += sx; }
+      if (e2 <= dx) { err += dx; cy0 += sy; }
+    }
+  }
+
+  /**
+   * Draw pixel circle outline
+   */
+  drawCircle(xm, ym, r, color = this.color) {
+    let x = -r, y = 0, err = 2 - 2 * r;
+    do {
+      this.setPixel(xm - x, ym + y, color);
+      this.setPixel(xm - y, ym - x, color);
+      this.setPixel(xm + x, ym - y, color);
+      this.setPixel(xm + y, ym + x, color);
+      const rErr = err;
+      if (rErr <= y) err += ++y * 2 + 1;
+      if (rErr > x || err > y) err += ++x * 2 + 1;
+    } while (x < 0);
+  }
+
+  /**
+   * Draw filled rounded rectangle (chamfered corners)
+   */
+  fillRoundRect(x, y, w, h, r, color = this.color) {
+    const px = Math.floor(x), py = Math.floor(y);
+    if (w < 3 || h < 3 || r < 1) {
+      this.drawRect(px, py, w, h, true, color);
+      return;
+    }
+    this.drawRect(px + 1, py, w - 2, h, true, color);
+    this.drawRect(px, py + 1, w, h - 2, true, color);
+  }
+
+  /**
    * Draw pixel-perfect habit progress bar with boundary box
    */
   drawProgressBar(x, y, w, h, current, max) {

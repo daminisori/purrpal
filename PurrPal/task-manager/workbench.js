@@ -99,23 +99,23 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    const now = new Date();
-    const hh = String(now.getHours()).padStart(2, '0');
-    const mm = String(now.getMinutes()).padStart(2, '0');
-    display.drawText(4, 3, 'HABIT DASHBOARD');
-    display.drawText(94, 3, `${hh}:${mm}`);
-    display.drawHLine(0, 12, 128);
-
     const top3 = app.tasks.slice(0, 3);
     let totalDone = 0;
     let totalTarget = 0;
+    top3.forEach((t) => {
+      totalDone += Number(t.current || 0);
+      totalTarget += Math.max(1, Number(t.target || 1));
+    });
+    const pct = totalTarget > 0 ? Math.round((totalDone / totalTarget) * 100) : 0;
+
+    display.drawText(4, 2, 'TASKS');
+    display.drawText(74, 2, `${totalDone}/${totalTarget} ${pct}%`);
+    display.drawHLine(0, 11, 128);
 
     top3.forEach((t, i) => {
-      const y = 16 + i * 11;
+      const y = 17 + i * 15;
       const cur = Number(t.current || 0);
       const tar = Math.max(1, Number(t.target || 1));
-      totalDone += cur;
-      totalTarget += tar;
 
       if (i === app.selectedIndex) {
         display.setPixel(2, y + 1);
@@ -127,14 +127,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const label = String(t.text || 'TASK').toUpperCase().slice(0, 9);
       display.drawText(8, y, label);
-      display.drawProgressBar(64, y, 34, 7, cur, tar);
-      display.drawText(101, y, `${cur}/${tar}`);
+      display.drawProgressBar(64, y, 36, 7, cur, tar);
+      display.drawText(103, y, `${cur}/${tar}`);
     });
-
-    display.drawHLine(0, 51, 128);
-    const pct = totalTarget > 0 ? Math.round((totalDone / totalTarget) * 100) : 0;
-    display.drawText(4, 55, `DONE:${totalDone}/${totalTarget}(${pct}%)`);
-    display.drawText(96, 55, '[LIVE]');
   }
 
   function animLoop() {
