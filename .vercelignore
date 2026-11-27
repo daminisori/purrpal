@@ -1,0 +1,17 @@
+/.vercel/
+/.git/
+/.env.local
+/node_modules/
+/images/
+/oled-simulator/
+/firmware/
+/documentation/
+/PurrPal/firmware/
+/*.pptx
+/*.pdf
+/*.py
+/*.png
+/*.jpg
+/*.md
+/*.js
+/*.log
