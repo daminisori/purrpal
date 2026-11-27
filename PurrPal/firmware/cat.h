@@ -368,7 +368,7 @@ inline void drawExpressiveCat(const char* expr, bool isBlinking, uint32_t tick, 
     display.drawFastVLine(icx + 14, cy + 6, 49 - (cy + 6), SSD1306_WHITE);
     display.fillRoundRect(icx - 11, 43, 7, 6, 2, SSD1306_WHITE);
     int16_t waveShift = ((tick / 4) % 2 == 0) ? -2 : 2;
-    display.drawLine(icx + 14, cy + 11, icx + 21 + waveShift, cy + 3);
+    display.drawLine(icx + 14, cy + 11, icx + 21 + waveShift, cy + 3, SSD1306_WHITE);
     display.fillRoundRect(icx + 18 + waveShift, cy - 1, 6, 6, 2, SSD1306_WHITE);
 
     display.drawRect(64, 6, 60, 26, SSD1306_WHITE);
