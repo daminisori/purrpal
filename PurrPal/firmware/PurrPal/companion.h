@@ -15,7 +15,7 @@
 #include <EEPROM.h>
 #include "tasks.h"
 
-#define EEPROM_MAGIC 0x5054
+#define EEPROM_MAGIC 0x5055
 
 struct PurrPalSaveData {
   uint16_t magic;
@@ -23,6 +23,7 @@ struct PurrPalSaveData {
   int targets[HABIT_COUNT];
   char names[HABIT_COUNT][12];
   int xp;
+  char petName[12];
   char wifiSsid[33];
   char wifiPass[65];
 };
@@ -30,6 +31,7 @@ struct PurrPalSaveData {
 #ifndef COMPANION_GLOBAL_STATE_DEFINED
 #define COMPANION_GLOBAL_STATE_DEFINED
 static int bondXP = 15;
+static char savedPetName[12] = "MOCHI";
 static char savedWifiSsid[33] = "";
 static char savedWifiPass[65] = "";
 static bool focusRunning = false;
@@ -47,10 +49,24 @@ inline void saveCompanionState() {
     strncpy(data.names[i], habitList[i].name, 11);
   }
   data.xp = bondXP;
+  strncpy(data.petName, savedPetName, 11);
   strncpy(data.wifiSsid, savedWifiSsid, 32);
   strncpy(data.wifiPass, savedWifiPass, 64);
   EEPROM.put(0, data);
   EEPROM.commit();
+}
+
+inline void setPetName(const String& rawName) {
+  String clean = rawName;
+  int paren = clean.indexOf('(');
+  if (paren > 0) clean = clean.substring(0, paren);
+  clean.trim();
+  clean.toUpperCase();
+  if (clean.length() == 0) clean = "MOCHI";
+  if (clean.length() > 8) clean = clean.substring(0, 8);
+  memset(savedPetName, 0, sizeof(savedPetName));
+  clean.toCharArray(savedPetName, 9);
+  saveCompanionState();
 }
 
 inline void saveWifiCredentials(const String& ssid, const String& pass) {
@@ -83,6 +99,10 @@ inline void initCompanionStorage() {
     }
     if (data.xp >= 0 && data.xp < 100000) {
       bondXP = data.xp;
+    }
+    data.petName[11] = '\0';
+    if (strlen(data.petName) > 0) {
+      strncpy(savedPetName, data.petName, 11);
     }
     data.wifiSsid[32] = '\0';
     data.wifiPass[64] = '\0';

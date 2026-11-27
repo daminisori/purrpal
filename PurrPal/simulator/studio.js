@@ -247,12 +247,51 @@ document.addEventListener('DOMContentLoaded', () => {
   const zoomValue = document.getElementById('zoomValue');
   const oledCanvas = document.getElementById('oledCanvas');
   const presetSelect = document.getElementById('presetSelect');
+  const petNameInput = document.getElementById('petNameInput');
   const calmSwitch = document.getElementById('calmSwitch');
   const oledFrame = document.getElementById('oledFrame');
   const benchToast = document.getElementById('benchToast');
 
+  function triggerPetIntroduction(rawName) {
+    const clean = String(rawName || '').trim();
+    if (!clean) return;
+    const app = window.simulatorApp;
+    if (app) {
+      app.setView('cat');
+      app.cat.introduceAs(clean, 4500);
+      app.updateMoodUI();
+    }
+    try { localStorage.setItem('purrpal_pet_name', clean); } catch (_) {}
+    if (benchToast) benchToast.textContent = `Hi! I'm ${clean}!`;
+    sendHardwareCommand('intro', clean);
+  }
+
+  let nameTypeTimer = null;
+  if (petNameInput) {
+    try {
+      const savedName = localStorage.getItem('purrpal_pet_name');
+      if (savedName) {
+        petNameInput.value = savedName;
+        window.simulatorApp?.cat && (window.simulatorApp.cat.petName = savedName.toUpperCase().slice(0, 9));
+      }
+    } catch (_) {}
+
+    petNameInput.addEventListener('input', () => {
+      clearTimeout(nameTypeTimer);
+      nameTypeTimer = setTimeout(() => triggerPetIntroduction(petNameInput.value), 600);
+    });
+    petNameInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        clearTimeout(nameTypeTimer);
+        triggerPetIntroduction(petNameInput.value);
+      }
+    });
+  }
+
   benchCheerBtn?.addEventListener('click', () => {
     window.simulatorApp?.setMood('celebrate');
+    if (presetSelect) presetSelect.value = 'celebrate';
     sendHardwareCommand('treat');
   });
 
@@ -270,8 +309,25 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   presetSelect?.addEventListener('change', (e) => {
-    window.simulatorApp?.setMood(e.target.value);
-    sendHardwareCommand('mood', e.target.value);
+    const mode = e.target.value;
+    window.simulatorApp?.setMood(mode);
+    if (mode === 'study') {
+      if (benchToast) benchToast.textContent = 'Switched to Study Mode!';
+      sendHardwareCommand('focus', '1500');
+    } else {
+      sendHardwareCommand('focus', '0');
+      sendHardwareCommand('mood', mode);
+    }
+  });
+
+  // Keep Desk Mode Preset dropdown synced when mood buttons are clicked
+  document.querySelectorAll('.btn-mood').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const m = btn.dataset.mood;
+      if (presetSelect && m && Array.from(presetSelect.options).some(o => o.value === m)) {
+        presetSelect.value = m;
+      }
+    });
   });
 
   calmSwitch?.addEventListener('change', (e) => {

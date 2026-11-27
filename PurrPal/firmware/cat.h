@@ -139,7 +139,7 @@ inline void drawCatBodyAndPaws(int16_t cx, int16_t bodyTopY, int16_t lPawLift = 
 /**
  * Unified Expressive Scene Renderer (y = 0..50)
  */
-inline void drawExpressiveCat(const char* expr, bool isBlinking, uint32_t tick) {
+inline void drawExpressiveCat(const char* expr, bool isBlinking, uint32_t tick, const char* petName = "MOCHI") {
   if (!oledOnline) return;
 
   // Continuous organic micro-motion derived from tick (~30 FPS)
@@ -344,6 +344,40 @@ inline void drawExpressiveCat(const char* expr, bool isBlinking, uint32_t tick) 
     display.drawFastHLine(16, 41, 5, SSD1306_WHITE);
     display.drawFastHLine(25, 41, 5, SSD1306_WHITE);
     display.drawFastHLine(16, 44, 4, SSD1306_WHITE);
+    return;
+  }
+
+  // -------------------------------------------------------------------------
+  // 5B. INTRO (Waving paw + speech bubble: "HI! I'M <NAME>!")
+  // -------------------------------------------------------------------------
+  if (strcmp(expr, "intro") == 0) {
+    int16_t icx = 34;
+    int16_t jump = ((tick / 6) % 2 == 0) ? 0 : 1;
+    int16_t cy = 23 + jump;
+    drawKawaiiHead(icx, cy, (tick % 10 < 5) ? 2 : 0);
+    if (isBlinking) {
+      display.drawFastHLine(icx - 14, cy - 4, 8, SSD1306_WHITE);
+      display.drawFastHLine(icx + 6, cy - 4, 8, SSD1306_WHITE);
+    } else {
+      drawShinyEye(icx - 14, cy - 8, 1, 0, false);
+      drawShinyEye(icx + 6, cy - 8, 1, 0, false);
+    }
+    drawCatMouth(icx, cy, 1);
+
+    display.drawFastVLine(icx - 14, cy + 6, 49 - (cy + 6), SSD1306_WHITE);
+    display.drawFastVLine(icx + 14, cy + 6, 49 - (cy + 6), SSD1306_WHITE);
+    display.fillRoundRect(icx - 11, 43, 7, 6, 2, SSD1306_WHITE);
+    int16_t waveShift = ((tick / 4) % 2 == 0) ? -2 : 2;
+    display.drawLine(icx + 14, cy + 11, icx + 21 + waveShift, cy + 3);
+    display.fillRoundRect(icx + 18 + waveShift, cy - 1, 6, 6, 2, SSD1306_WHITE);
+
+    display.drawRect(64, 6, 60, 26, SSD1306_WHITE);
+    display.drawLine(64, 22, 58, 25, SSD1306_WHITE);
+    display.drawLine(64, 26, 58, 25, SSD1306_WHITE);
+    display.setTextSize(1);
+    display.setCursor(70, 10); display.print(F("HI! I'M"));
+    display.setCursor(70, 20); display.print(petName); display.print(F("!"));
+    drawMiniSparkle(114, 40, (tick % 8 < 4));
     return;
   }
 

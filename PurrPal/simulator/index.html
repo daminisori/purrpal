@@ -361,8 +361,8 @@
               <!-- Right column: Input + Branded Select + Checkboxes + Switch + Progress -->
               <div class="comp-col">
                 <label class="field-group">
-                  <span class="field-label">Companion Name</span>
-                  <input type="text" class="studio-input" id="petNameInput" value="Mochi (PurrPal)" maxlength="24" placeholder="Enter pet name...">
+                  <span class="field-label">Companion Name (Type to Introduce!)</span>
+                  <input type="text" class="studio-input" id="petNameInput" value="Mochi" maxlength="16" placeholder="Type name &amp; press Enter...">
                 </label>
 
                 <label class="field-group" for="presetSelect">
@@ -371,10 +371,14 @@
                     <button type="button">
                       <selectedcontent></selectedcontent>
                     </button>
-                    <option value="happy" selected>Cozy Study Mode</option>
+                    <option value="happy" selected>Cozy Idle Mode</option>
+                    <option value="study">Study Mode (Glasses)</option>
+                    <option value="love">Love / Purr Mode</option>
+                    <option value="wink">Habit Wink Mode</option>
                     <option value="curious">Active Arrival (!?)</option>
                     <option value="cranky">50m Stretch Alert</option>
                     <option value="sleepy">Away Sleep (zZ)</option>
+                    <option value="celebrate">Celebrate Mode</option>
                   </select>
                 </label>
 

@@ -31,7 +31,8 @@ enum CatMood {
   MOOD_CELEBRATE, // 6: Jumping cat \O/, confetti sparkles
   MOOD_LOVE,      // 7: Heart eyes, blush, purr shake, floating hearts
   MOOD_WINK,      // 8: Playful wink + rising +1
-  MOOD_STUDY      // 9: Round focus glasses + desk book
+  MOOD_STUDY,     // 9: Round focus glasses + desk book
+  MOOD_INTRO      // 10: Waving self-introduction ("HI! I'M <NAME>!")
 };
 
 #define MOOD_SLEEPING MOOD_SLEEPY
@@ -124,6 +125,7 @@ inline void renderCurrentScene() {
     case MOOD_LOVE:      drawExpressiveCat("love", isBlinking, animTick); break;
     case MOOD_WINK:      drawExpressiveCat("wink", isBlinking, animTick); break;
     case MOOD_STUDY:     drawExpressiveCat("study", isBlinking, animTick); break;
+    case MOOD_INTRO:     drawExpressiveCat("intro", isBlinking, animTick, savedPetName); break;
   }
 
   // Zone 2 (y = 52..63): Clean Task Progress Strip (zero mood/PIR clutter)

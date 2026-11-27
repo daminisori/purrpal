@@ -103,12 +103,13 @@ if (display.width === 128 && display.height === 64) {
 const cat = new window.CatExpressions(display);
 const expressions = [
   'happy', 'curious', 'excited', 'cranky', 'sleepy',
-  'thirsty', 'celebrate', 'love', 'wink', 'study'
+  'thirsty', 'celebrate', 'love', 'wink', 'study', 'intro'
 ];
 
 expressions.forEach(expr => {
   display.clear();
-  cat.setMood(expr);
+  if (expr === 'intro') cat.introduceAs('MOCHI');
+  else cat.setMood(expr);
   cat.render();
   console.log(`[PASS] Expression "${expr}" rendered successfully.`);
 });

@@ -10,6 +10,9 @@ class CatExpressions {
   constructor(display) {
     this.d = display;
     this.mood = 'happy';
+    this.prevMood = 'happy';
+    this.petName = 'MOCHI';
+    this.introUntil = 0;
     this.tick = 0;
 
     this.isBlinking = false;
@@ -21,11 +24,30 @@ class CatExpressions {
   setMood(newMood) {
     const validMoods = [
       'happy', 'curious', 'excited', 'cranky', 'sleepy',
-      'thirsty', 'celebrate', 'love', 'wink', 'study'
+      'thirsty', 'celebrate', 'love', 'wink', 'study', 'intro'
     ];
-    if (validMoods.includes(String(newMood).toLowerCase())) {
-      this.mood = String(newMood).toLowerCase();
+    const clean = String(newMood).toLowerCase();
+    if (validMoods.includes(clean)) {
+      if (clean !== 'intro') {
+        this.prevMood = clean;
+        this.introUntil = 0;
+      }
+      this.mood = clean;
     }
+  }
+
+  introduceAs(name, durationMs = 4500) {
+    const clean = String(name || 'MOCHI')
+      .replace(/\(.*?\)/g, '')
+      .trim()
+      .toUpperCase()
+      .slice(0, 9) || 'MOCHI';
+    this.petName = clean;
+    if (this.mood !== 'intro') {
+      this.prevMood = this.mood;
+    }
+    this.mood = 'intro';
+    this.introUntil = Date.now() + durationMs;
   }
 
   triggerBlink() {
@@ -35,6 +57,11 @@ class CatExpressions {
 
   update(deltaMs = 16) {
     this.tick++;
+
+    if (this.mood === 'intro' && this.introUntil > 0 && Date.now() >= this.introUntil) {
+      this.mood = this.prevMood || 'happy';
+      this.introUntil = 0;
+    }
 
     if (this.autoBlink) {
       this.blinkTimer += deltaMs;
@@ -313,6 +340,39 @@ class CatExpressions {
         d.drawHLine(16, 41, 5);
         d.drawHLine(25, 41, 5);
         d.drawHLine(16, 44, 4);
+        break;
+      }
+
+      case 'intro': {
+        // Kitty positioned slightly left, waving paw + speech bubble introducing itself!
+        const icx = 34;
+        const jump = Math.floor(this.tick / 6) % 2 === 0 ? 0 : 1;
+        const cy = 23 + jump;
+        this.drawKawaiiHead(icx, cy, this.tick % 10 < 5 ? 2 : 0);
+        if (this.isBlinking) {
+          d.drawHLine(icx - 14, cy - 4, 8);
+          d.drawHLine(icx + 6, cy - 4, 8);
+        } else {
+          this.drawShinyEye(icx - 14, cy - 8, 1, 0, false);
+          this.drawShinyEye(icx + 6, cy - 8, 1, 0, false);
+        }
+        this.drawCatMouth(icx, cy, 1);
+
+        // Body + left resting paw + waving right greeting paw!
+        d.drawVLine(icx - 14, cy + 6, 49 - (cy + 6));
+        d.drawVLine(icx + 14, cy + 6, 49 - (cy + 6));
+        d.fillRoundRect(icx - 11, 43, 7, 6, 2, '#FFFFFF');
+        const waveShift = Math.floor(this.tick / 4) % 2 === 0 ? -2 : 2;
+        d.drawLine(icx + 14, cy + 11, icx + 21 + waveShift, cy + 3);
+        d.fillRoundRect(icx + 18 + waveShift, cy - 1, 6, 6, 2, '#FFFFFF');
+
+        // Crisp Speech Bubble on Right ("HI! I'M <NAME>")
+        d.drawRect(64, 6, 60, 26, false);
+        d.drawLine(64, 22, 58, 25);
+        d.drawLine(64, 26, 58, 25);
+        d.drawText(70, 10, "HI! I'M");
+        d.drawText(70, 20, `${this.petName}!`);
+        this.drawMiniSparkle(114, 40, (this.tick % 8 < 4));
         break;
       }
 

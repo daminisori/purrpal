@@ -285,6 +285,7 @@ inline const char* getMoodString(CatMood m) {
     case MOOD_LOVE:      return "LOVE";
     case MOOD_WINK:      return "WINK";
     case MOOD_STUDY:     return "STUDY";
+    case MOOD_INTRO:     return "INTRO";
     default:             return "HAPPY";
   }
 }
@@ -360,6 +361,10 @@ inline void applyRemoteCommand(const String& type, const String& val) {
     else if (val == "love") setMood(MOOD_LOVE, true, 4000);
     else if (val == "wink") setMood(MOOD_WINK, true, 3500);
     else if (val == "study") setMood(MOOD_STUDY, true, 4500);
+  } else if (type == "intro") {
+    setPetName(val);
+    setDisplayView(VIEW_CAT);
+    setMood(MOOD_INTRO, true, 4500);
   } else if (type == "view") {
     setDisplayView(val == "dashboard" ? VIEW_DASHBOARD : VIEW_CAT);
   } else if (type == "toggle") {
