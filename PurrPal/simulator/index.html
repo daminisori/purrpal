@@ -47,7 +47,7 @@
           <ul id="site-menu" class="site-menu" popover="auto">
             <li><a href="#hero" aria-current="page">SIMULATOR</a></li>
             <li><a href="#showcase">HARDWARE</a></li>
-            <li><a href="#design-system">SYSTEM</a></li>
+            <li><a href="#design-system">STACK</a></li>
             <li><a href="#updates">UPDATES</a></li>
             <li><a href="#components">CONTROLS</a></li>
             <li><a href="../task-manager/index.html" class="nav-pill-link">TASK APP ↗</a></li>
@@ -252,59 +252,15 @@
         </div>
       </section>
 
-      <!-- SECTION D & E: Design System + Featured Content Bento -->
-      <section class="system-bento" id="design-system" aria-label="Design System and Project Updates">
-        <!-- Left Column: Palette + Typography + Icons + Chips -->
+      <!-- SECTION D & E: Hardware Stack + Featured Updates Bento -->
+      <section class="system-bento" id="design-system" aria-label="Hardware Stack and Project Updates">
+        <!-- Left Column: Ideathon Mission + Hardware Stack -->
         <div class="system-col-left">
-          <!-- Color Palette Card -->
-          <article class="card reveal">
-            <span class="card-kicker">COLOR PALETTE</span>
-            <div class="swatch-row" role="list" aria-label="PurrPal Studio Color Swatches">
-              <div class="swatch-item" role="listitem">
-                <span class="swatch-pill" style="background:#171717"></span>
-                <small>#171717</small>
-              </div>
-              <div class="swatch-item" role="listitem">
-                <span class="swatch-pill swatch-border" style="background:#F7F5F0"></span>
-                <small>#F7F5F0</small>
-              </div>
-              <div class="swatch-item" role="listitem">
-                <span class="swatch-pill" style="background:#FFE58A"></span>
-                <small>#FFE58A</small>
-              </div>
-              <div class="swatch-item" role="listitem">
-                <span class="swatch-pill" style="background:#F5B6C5"></span>
-                <small>#F5B6C5</small>
-              </div>
-              <div class="swatch-item" role="listitem">
-                <span class="swatch-pill" style="background:#B8DFD1"></span>
-                <small>#B8DFD1</small>
-              </div>
-              <div class="swatch-item" role="listitem">
-                <span class="swatch-pill" style="background:#A9D5F5"></span>
-                <small>#A9D5F5</small>
-              </div>
-              <div class="swatch-item" role="listitem">
-                <span class="swatch-pill" style="background:#D9C8F2"></span>
-                <small>#D9C8F2</small>
-              </div>
-            </div>
-          </article>
-
-          <!-- Typography Specimen Card -->
-          <article class="card reveal">
-            <span class="card-kicker">TYPOGRAPHY</span>
-            <div class="type-specimen-top">
-              <div class="jp-glyphs" aria-hidden="true">あア永</div>
-              <dl class="type-scale">
-                <div><dt>Bold</dt><dd>32 / 44</dd></div>
-                <div><dt>Medium</dt><dd>20 / 32</dd></div>
-                <div><dt>Regular</dt><dd>16 / 28</dd></div>
-                <div><dt>Mono</dt><dd>14 / 22</dd></div>
-              </dl>
-            </div>
-            <p class="type-quote">想いを、静かなテクノロジーで。 — Calm technology for deep focus.</p>
-            <p class="type-alpha">ABCDEFGHIJKLMNOPQRSTUVWXYZ · abcdefghijklmnopqrstuvwxyz0123456789</p>
+          <article class="card card-yellow-feature reveal">
+            <span class="card-kicker">IDEATHON</span>
+            <h3>Zero-Camera<br>Privacy First.</h3>
+            <p>Air-gapped Wi-Fi SoftAP at <code>192.168.4.1</code> with 0 cloud tracking.</p>
+            <a href="../task-manager/index.html" class="circle-arrow-btn" aria-label="Open Task Manager">→</a>
           </article>
 
           <!-- Icon Set & Tech Chips -->
@@ -342,40 +298,30 @@
         </div>
 
         <!-- Right Column: Featured Updates + Interactive Components Bench -->
-        <div class="system-col-right">
-          <!-- SECTION E: Featured Content (Recruit/Mission + Updates) -->
-          <div class="editorial-pair" id="updates">
-            <article class="card card-yellow-feature reveal">
-              <span class="card-kicker">IDEATHON</span>
-              <h3>Zero-Camera<br>Privacy First.</h3>
-              <p>Air-gapped Wi-Fi SoftAP at <code>192.168.4.1</code> with 0 cloud tracking.</p>
-              <a href="../task-manager/index.html" class="circle-arrow-btn" aria-label="Open Task Manager">→</a>
-            </article>
-
-            <article class="card card-news reveal">
-              <header class="news-head">
-                <span class="card-kicker">UPDATES</span>
-                <a href="#hero" class="link-mini">Live Demo ↗</a>
-              </header>
-              <ul class="news-list">
-                <li>
-                  <time datetime="2026-11-28">2026.11.28</time>
-                  <span class="news-cat">FIRMWARE</span>
-                  <a href="#showcase">Added Pomodoro Focus Sprint, EEPROM &amp; Bond XP</a>
-                </li>
-                <li>
-                  <time datetime="2026-11-28">2026.11.28</time>
-                  <span class="news-cat">WI-FI</span>
-                  <a href="#hero">Launched Air-Gapped Captive Portal Companion</a>
-                </li>
-                <li>
-                  <time datetime="2026-11-19">2026.11.19</time>
-                  <span class="news-cat">OPTICAL</span>
-                  <a href="#showcase">Solved APDS-9960 0x9E Stepping with Auto-Gain</a>
-                </li>
-              </ul>
-            </article>
-          </div>
+        <div class="system-col-right" id="updates">
+          <article class="card card-news reveal">
+            <header class="news-head">
+              <span class="card-kicker">UPDATES</span>
+              <a href="#hero" class="link-mini">Live Demo ↗</a>
+            </header>
+            <ul class="news-list">
+              <li>
+                <time datetime="2026-11-28">2026.11.28</time>
+                <span class="news-cat">FIRMWARE</span>
+                <a href="#showcase">Added Pomodoro Focus Sprint, EEPROM &amp; Bond XP</a>
+              </li>
+              <li>
+                <time datetime="2026-11-28">2026.11.28</time>
+                <span class="news-cat">WI-FI</span>
+                <a href="#hero">Launched Air-Gapped Captive Portal Companion</a>
+              </li>
+              <li>
+                <time datetime="2026-11-19">2026.11.19</time>
+                <span class="news-cat">OPTICAL</span>
+                <a href="#showcase">Solved APDS-9960 0x9E Stepping with Auto-Gain</a>
+              </li>
+            </ul>
+          </article>
 
           <!-- SECTION F: Interactive Components Bench -->
           <article class="card card-components reveal" id="components">
