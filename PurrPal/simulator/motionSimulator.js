@@ -35,15 +35,22 @@ class MotionSimulator {
   personArrived() {
     this.isSitting = true;
     this.idleSeconds = 0;
-    if (this.cat.mood === 'sleepy') {
+    if (this.cat.studySecondsLeft > 0) {
+      this.cat.setMood('study');
+    } else if (this.cat.mood === 'sleepy') {
       this.cat.setMood('curious');
     }
+    window.simulatorApp?.updateMoodUI?.();
     this.updateUI();
   }
 
   personLeft() {
     this.isSitting = false;
     this.sittingSeconds = 0;
+    if (this.cat.studySecondsLeft > 0) {
+      this.cat.setMood('cranky');
+      window.simulatorApp?.updateMoodUI?.();
+    }
     this.updateUI();
   }
 

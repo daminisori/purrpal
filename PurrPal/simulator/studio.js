@@ -314,13 +314,87 @@ document.addEventListener('DOMContentLoaded', () => {
     if (oledCanvas) oledCanvas.style.setProperty('--oled-scale', val);
   });
 
+  const btnStartStudy = document.getElementById('btnStartStudy');
+  const btnDemoStudy = document.getElementById('btnDemoStudy');
+  const btnStopStudy = document.getElementById('btnStopStudy');
+  const studyMinInput = document.getElementById('studyMinInput');
+  const studyCountdownChip = document.getElementById('studyCountdownChip');
+  let webStudyTimer = null;
+
+  function updateStudyChip(sec) {
+    if (!studyCountdownChip) return;
+    if (sec <= 0) {
+      studyCountdownChip.textContent = 'READY';
+      return;
+    }
+    const m = String(Math.floor(sec / 60)).padStart(2, '0');
+    const s = String(sec % 60).padStart(2, '0');
+    studyCountdownChip.textContent = `${m}:${s}`;
+  }
+
+  function startStudySession(seconds) {
+    clearInterval(webStudyTimer);
+    const app = window.simulatorApp;
+    if (app) {
+      app.cat.studyTotalSeconds = seconds;
+      app.cat.studySecondsLeft = seconds;
+      app.setMood('study');
+      if (presetSelect) presetSelect.value = 'study';
+    }
+    updateStudyChip(seconds);
+    if (benchToast) benchToast.textContent = `Study Mode started (${seconds >= 60 ? Math.round(seconds / 60) + 'm' : seconds + 's'})!`;
+    sendHardwareCommand('focus', String(seconds));
+
+    webStudyTimer = setInterval(() => {
+      if (!app || app.cat.studySecondsLeft <= 0) {
+        clearInterval(webStudyTimer);
+        updateStudyChip(0);
+        return;
+      }
+      app.cat.studySecondsLeft--;
+      updateStudyChip(app.cat.studySecondsLeft);
+      if (app.cat.studySecondsLeft <= 0) {
+        clearInterval(webStudyTimer);
+        app.setMood('celebrate');
+        if (benchToast) benchToast.textContent = 'Study Sprint Complete!';
+      }
+    }, 1000);
+  }
+
+  function stopStudySession() {
+    clearInterval(webStudyTimer);
+    const app = window.simulatorApp;
+    if (app) {
+      app.cat.studySecondsLeft = 0;
+      app.cat.studyTotalSeconds = 0;
+      app.setMood('happy');
+      if (presetSelect) presetSelect.value = 'happy';
+    }
+    updateStudyChip(0);
+    if (benchToast) benchToast.textContent = 'Study Timer stopped.';
+    sendHardwareCommand('focus', '0');
+  }
+
+  btnStartStudy?.addEventListener('click', () => {
+    const mins = Math.max(1, Math.min(120, parseInt(studyMinInput?.value, 10) || 25));
+    startStudySession(mins * 60);
+  });
+  btnDemoStudy?.addEventListener('click', () => startStudySession(20));
+  btnStopStudy?.addEventListener('click', stopStudySession);
+
   presetSelect?.addEventListener('change', (e) => {
     const mode = e.target.value;
-    window.simulatorApp?.setMood(mode);
     if (mode === 'study') {
-      if (benchToast) benchToast.textContent = 'Switched to Study Mode!';
-      sendHardwareCommand('focus', '1500');
+      const mins = Math.max(1, Math.min(120, parseInt(studyMinInput?.value, 10) || 25));
+      startStudySession(mins * 60);
     } else {
+      clearInterval(webStudyTimer);
+      if (window.simulatorApp) {
+        window.simulatorApp.cat.studySecondsLeft = 0;
+        window.simulatorApp.cat.studyTotalSeconds = 0;
+        window.simulatorApp.setMood(mode);
+      }
+      updateStudyChip(0);
       sendHardwareCommand('focus', '0');
       sendHardwareCommand('mood', mode);
     }

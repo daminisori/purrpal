@@ -25,6 +25,7 @@
 
 #include <Arduino.h>
 #include "config.h"
+#include "companion.h"
 #include "animations.h"
 
 #ifndef MOTION_GLOBAL_STATE_DEFINED
@@ -80,12 +81,18 @@ inline void updateMotion(unsigned long currentMillis) {
     }
   } else {
     // Pin is LOW (No active motion right now)
-    // Check if inactivity has exceeded departure limit
-    if (userActiveAtDesk && (currentMillis - lastMotionSeenTime >= INACTIVITY_SLEEP_MS)) {
+    // During Study Mode, leaving desk triggers CRANKY after STUDY_ABANDON_MS; otherwise SLEEPY
+    unsigned long leaveLimit = isFocusRunning() ? STUDY_ABANDON_MS : INACTIVITY_SLEEP_MS;
+    if (userActiveAtDesk && (currentMillis - lastMotionSeenTime >= leaveLimit)) {
       userActiveAtDesk = false;
       sedentaryAlertGiven = false;
-      Serial.println(F("[PIR] Inactivity timeout: Companion going to sleep."));
-      setMood(MOOD_SLEEPY);
+      if (isFocusRunning()) {
+        Serial.println(F("[PIR] User left during Study Mode! Cat is CRANKY!"));
+        setMood(MOOD_CRANKY, false);
+      } else {
+        Serial.println(F("[PIR] Inactivity timeout: Companion going to sleep."));
+        setMood(MOOD_SLEEPY, false);
+      }
     }
   }
 

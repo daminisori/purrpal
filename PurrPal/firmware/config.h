@@ -60,6 +60,7 @@
 #define BUTTON_DEBOUNCE_MS    50UL                  // Debounce lockout interval
 #define BUTTON_LONG_PRESS_MS  800UL                 // Duration required for long-press toggle
 #define INACTIVITY_SLEEP_MS   (30UL * 1000UL)        // 30 seconds of no motion for demo -> Sleep mode
+#define STUDY_ABANDON_MS      (10UL * 1000UL)        // 10 seconds away during Study Mode -> Cranky!
 #define SEDENTARY_ALERT_MS    (50UL * 60UL * 1000UL) // 50 minutes of continuous activity -> Cranky break reminder
 #define HOVER_PET_THRESHOLD_MS 1200UL               // Proximity hold required to trigger pet purr
 #define SERIAL_BAUD_RATE      115200                // Debug UART baud rate

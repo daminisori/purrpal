@@ -13,6 +13,8 @@ class CatExpressions {
     this.prevMood = 'happy';
     this.petName = 'MOCHI';
     this.introUntil = 0;
+    this.studySecondsLeft = 0;
+    this.studyTotalSeconds = 0;
     this.tick = 0;
 
     this.isBlinking = false;
@@ -482,9 +484,17 @@ class CatExpressions {
 
     // Clean Bottom Habit Strip (y = 52..63, zero unwanted text!)
     d.drawHLine(0, 52, d.width);
-    d.drawText(2, 55, '> WATER');
-    d.drawProgressBar(70, 55, 32, 7, 3, 8);
-    d.drawText(105, 55, '3/8');
+    if (this.studySecondsLeft > 0) {
+      const m = String(Math.floor(this.studySecondsLeft / 60)).padStart(2, '0');
+      const s = String(this.studySecondsLeft % 60).padStart(2, '0');
+      d.drawText(2, 55, `FOCUS ${m}:${s}`);
+      const elapsed = Math.max(0, (this.studyTotalSeconds || 1) - this.studySecondsLeft);
+      d.drawProgressBar(74, 55, 52, 7, elapsed, this.studyTotalSeconds || 1);
+    } else {
+      d.drawText(2, 55, '> WATER');
+      d.drawProgressBar(70, 55, 32, 7, 3, 8);
+      d.drawText(105, 55, '3/8');
+    }
   }
 }
 

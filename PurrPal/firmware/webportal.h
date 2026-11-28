@@ -159,10 +159,15 @@ static const char PURRPAL_DASHBOARD_HTML[] PROGMEM = R"rawliteral(
   </div>
 
   <div class="card">
-    <div class="sec-title"><span>🍅 Pomodoro Sprint</span><span id="focusClock">READY</span></div>
+    <div class="sec-title"><span>🍅 Study Timer (Leaves Seat = Cranky!)</span><span id="focusClock">READY</span></div>
+    <div style="display:flex;gap:8px;margin-bottom:8px;">
+      <input class="inp" id="focusMinInp" type="number" min="1" max="120" value="25" placeholder="Min" style="width:78px;flex:0 0 78px;">
+      <button class="btn" style="flex:1;" onclick="startCustomFocus()">▶ Start Study</button>
+      <button class="btn btn-soft" onclick="sendCmd('/api/focus?s=0')">■ Stop</button>
+    </div>
     <div class="btn-grid">
-      <button class="btn" onclick="sendCmd('/api/focus?s=1500')">25m Study</button>
-      <button class="btn btn-pink" onclick="sendCmd('/api/focus?s=20')">20s Demo</button>
+      <button class="btn btn-pink" onclick="sendCmd('/api/focus?s=20')">20s Demo Study</button>
+      <button class="btn btn-soft" onclick="sendCmd('/api/mood?m=9')">👓 Study Pose</button>
     </div>
   </div>
 
@@ -202,6 +207,10 @@ static const char PURRPAL_DASHBOARD_HTML[] PROGMEM = R"rawliteral(
     function sayHello() {
       const nm = document.getElementById('petNameInp').value.trim() || 'MOCHI';
       fetch('/api/intro?name=' + encodeURIComponent(nm)).then(() => fetchState()).catch(()=>{});
+    }
+    function startCustomFocus() {
+      const mins = Math.max(1, Math.min(120, parseInt(document.getElementById('focusMinInp').value, 10) || 25));
+      sendCmd('/api/focus?s=' + (mins * 60));
     }
 
     function syncClock() {
@@ -412,10 +421,13 @@ inline void applyRemoteCommand(const String& type, const String& val) {
     long sec = val.toInt();
     if (sec > 0) {
       startFocusTimer((unsigned long)sec);
+      lastMotionSeenTime = millis();
+      userActiveAtDesk = true;
       setDisplayView(VIEW_CAT);
-      setMood(MOOD_CURIOUS, true, 2000);
+      setMood(MOOD_STUDY, false);
     } else {
       stopFocusTimer();
+      setMood(MOOD_HAPPY, false);
     }
   } else if (type == "blink") {
     isBlinking = true;

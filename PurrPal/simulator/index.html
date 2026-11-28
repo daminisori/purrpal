@@ -385,6 +385,16 @@
                   </select>
                 </label>
 
+                <div class="field-group">
+                  <span class="field-label">Study Timer (Leave Seat = Cranky!) · <strong id="studyCountdownChip">READY</strong></span>
+                  <div style="display:flex;gap:6px;align-items:center;">
+                    <input type="number" class="studio-input" id="studyMinInput" value="25" min="1" max="120" style="width:72px;flex:0 0 72px;text-align:center;" aria-label="Study minutes">
+                    <button type="button" class="btn-pill btn-view" id="btnStartStudy" style="flex:1;">▶ Study</button>
+                    <button type="button" class="btn-pill" id="btnDemoStudy">20s Demo</button>
+                    <button type="button" class="btn-pill" id="btnStopStudy">■</button>
+                  </div>
+                </div>
+
                 <div class="check-switch-row">
                   <div class="check-stack">
                     <label class="check-label">
