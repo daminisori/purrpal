@@ -34,6 +34,7 @@ static unsigned long gameSummaryUntil = 0;
 static int gameScore = 0;
 static int catPlayerX = 55;
 static unsigned long lastRemoteSteerTime = 0;
+static unsigned long gameCoverStartTime = 0;
 static unsigned long gameLastFrame = 0;
 static uint8_t catchFlashFrames = 0;
 static FallingTreat treats[TREAT_SLOTS];
@@ -53,6 +54,7 @@ inline void startCatchGame() {
   gameScore = 0;
   catPlayerX = 55;
   catchFlashFrames = 0;
+  gameCoverStartTime = 0;
   gameEndMillis = millis() + GAME_DURATION_MS;
   gameLastFrame = millis();
   for (int i = 0; i < TREAT_SLOTS; i++) {
@@ -64,6 +66,7 @@ inline void startCatchGame() {
 inline void stopCatchGame() {
   gameActive = false;
   gameShowSummary = false;
+  gameCoverStartTime = 0;
 }
 
 inline void steerGameLeft() {
@@ -80,18 +83,44 @@ inline void steerGameRight() {
 
 inline void updateGameSteerFromApds() {
   if (!gameActive || !isApdsOnline()) return;
-  if (millis() - lastRemoteSteerTime < 1200UL) return; // Don't fight button steering
 
+  unsigned long now = millis();
   uint16_t light = readClearLightInternal();
+  uint8_t prox = readProximityInternal();
   uint16_t base = getApdsBaseline();
   if (base < 10) base = 10;
 
-  // Map hand height/shadow ratio continuously to x = 8..102 when hand approaches
-  if (light < (base * 88) / 100) {
-    long num = (long)(base - light) * 96L;
+  // Hands-free Exit Gesture: hold palm directly over APDS sensor for 1.5s
+  uint16_t fullCoverLight = base / 8;
+  if (fullCoverLight < 2) fullCoverLight = 2;
+  if (prox >= 215 || light <= fullCoverLight) {
+    if (gameCoverStartTime == 0) gameCoverStartTime = now;
+    else if (now - gameCoverStartTime >= 1500UL) {
+      stopCatchGame();
+      Serial.println(F("[GAME] Exited cleanly via 1.5s hand cover gesture."));
+      return;
+    }
+  } else {
+    gameCoverStartTime = 0;
+  }
+
+  if (now - lastRemoteSteerTime < 450UL) return;
+
+  int targetX = -1;
+  // Priority 1: IR Proximity air-height tracking (20..195 -> x = 6..104)
+  if (prox >= 20) {
+    long num = (long)(prox - 20) * 98L;
+    targetX = 6 + (int)(num / 175L);
+  }
+  // Priority 2: Optical Clear-Light shadow height fallback
+  else if (light < (base * 88) / 100) {
+    long num = (long)(base - light) * 98L;
     long den = (long)((base * 75) / 100);
     if (den < 4) den = 4;
-    int targetX = 8 + (int)(num / den);
+    targetX = 6 + (int)(num / den);
+  }
+
+  if (targetX >= 0) {
     if (targetX < 6) targetX = 6;
     if (targetX > 104) targetX = 104;
     catPlayerX = (catPlayerX * 2 + targetX) / 3; // Smooth exponential glide

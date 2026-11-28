@@ -23,13 +23,16 @@
 #define GESTURE_HIGH_FIVE   3
 #define GESTURE_SLEEP       4
 #define GESTURE_WAKEUP      5
+#define GESTURE_GAME        6
 
 // APDS-9960 Hardware Registers
 #define APDS_REG_ENABLE     0x80
 #define APDS_REG_ATIME      0x81
+#define APDS_REG_PPULSE     0x8E
 #define APDS_REG_CONTROL    0x8F
 #define APDS_REG_CDATAL     0x94
 #define APDS_REG_CDATAH     0x95
+#define APDS_REG_PDATA      0x9C
 
 #ifndef GESTURES_GLOBAL_STATE_DEFINED
 #define GESTURES_GLOBAL_STATE_DEFINED
@@ -40,6 +43,7 @@ static unsigned long gestureHandEntryTime = 0;
 static unsigned long gestureHandExitTime = 0;
 static unsigned long gestureLastWaveTime = 0;
 static unsigned long lastApdsRetryTime = 0;
+static uint8_t gestureWaveStreak = 0;
 static bool gestureIsHandPresent = false;
 static bool gestureIsSleeping = false;
 static bool gesturePettingFired = false;
@@ -53,13 +57,14 @@ uint16_t getApdsLight();
 uint16_t getApdsBaseline();
 void recalibrateApds();
 uint16_t readClearLightInternal();
+uint8_t readProximityInternal();
 void writeApdsRegInternal(uint8_t reg, uint8_t val);
 
 inline void calibrateBaselineWithAutoGain() {
-  // Start at 4x gain (0x01); boost to 16x (0x02) or 64x (0x03) in dim rooms
+  // Start at 4x AGAIN + 4x PGAIN; boost AGAIN to 16x or 64x in dim rooms
   uint8_t gains[3] = { 0x01, 0x02, 0x03 };
   for (int g = 0; g < 3; g++) {
-    writeApdsRegInternal(APDS_REG_CONTROL, gains[g]);
+    writeApdsRegInternal(APDS_REG_CONTROL, (uint8_t)(0x08 | gains[g]));
     delay(40);
     long sum = 0;
     for (int i = 0; i < 6; i++) {
@@ -91,12 +96,13 @@ inline bool initGestures() {
     return false;
   }
 
-  // Optical Engine Init
+  // Optical + IR Proximity Engine Init
   writeApdsRegInternal(APDS_REG_ENABLE, 0x00);
   delay(10);
   writeApdsRegInternal(APDS_REG_ATIME, 0xF6);   // 27ms integration
-  writeApdsRegInternal(APDS_REG_CONTROL, 0x01); // Start at 4x Gain
-  writeApdsRegInternal(APDS_REG_ENABLE, 0x03);  // Power ON + ALS Enable
+  writeApdsRegInternal(APDS_REG_PPULSE, 0x87);  // 8 IR pulses, 16us for proximity air play
+  writeApdsRegInternal(APDS_REG_CONTROL, 0x09); // 4x PGAIN + 4x AGAIN
+  writeApdsRegInternal(APDS_REG_ENABLE, 0x07);  // Power ON + ALS + Proximity Enable
   delay(50);
 
   // Auto-calibrate room light baseline with automatic low-light gain boost
@@ -174,13 +180,23 @@ inline int checkGesture() {
       if (waveDuration >= 60 && waveDuration <= 600) {
         if (gestureIsSleeping) {
           gestureIsSleeping = false;
+          gestureWaveStreak = 0;
           return GESTURE_WAKEUP;
         }
-        if (now - gestureLastWaveTime <= 1200 && (now - gestureLastWaveTime >= 280)) {
+        if (gestureLastWaveTime > 0 && (now - gestureLastWaveTime) >= 240 && (now - gestureLastWaveTime) <= 1150) {
+          gestureWaveStreak++;
+        } else {
+          gestureWaveStreak = 1;
+        }
+        gestureLastWaveTime = now;
+
+        if (gestureWaveStreak >= 3) {
+          gestureWaveStreak = 0;
           gestureLastWaveTime = 0;
+          return GESTURE_GAME;
+        } else if (gestureWaveStreak == 2) {
           return GESTURE_HIGH_FIVE;
         } else {
-          gestureLastWaveTime = now;
           return GESTURE_SWIPE;
         }
       }
@@ -188,6 +204,17 @@ inline int checkGesture() {
   }
 
   return GESTURE_NONE;
+}
+
+inline uint8_t readProximityInternal() {
+  Wire.beginTransmission(APDS9960_I2C_ADDR);
+  Wire.write(APDS_REG_PDATA);
+  Wire.endTransmission();
+  Wire.requestFrom((uint8_t)APDS9960_I2C_ADDR, (uint8_t)1);
+  if (Wire.available() >= 1) {
+    return Wire.read();
+  }
+  return 0;
 }
 
 inline uint16_t readClearLightInternal() {

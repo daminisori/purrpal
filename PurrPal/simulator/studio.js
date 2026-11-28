@@ -230,24 +230,159 @@ document.addEventListener('DOMContentLoaded', () => {
       if (btn.dataset.mood) sendHardwareCommand('mood', btn.dataset.mood);
     });
   });
-  document.getElementById('btnViewCat')?.addEventListener('click', () => sendHardwareCommand('view', 'cat'));
-  document.getElementById('btnViewDashboard')?.addEventListener('click', () => sendHardwareCommand('view', 'dashboard'));
+  document.getElementById('btnViewCat')?.addEventListener('click', () => {
+    stopWebcamGesture();
+    sendHardwareCommand('view', 'cat');
+  });
+  document.getElementById('btnViewDashboard')?.addEventListener('click', () => {
+    stopWebcamGesture();
+    sendHardwareCommand('view', 'dashboard');
+  });
   document.getElementById('btnViewGame')?.addEventListener('click', () => {
     window.simulatorApp?.setView('game');
     sendHardwareCommand('game', 'start');
   });
   document.getElementById('btnTriggerBlink')?.addEventListener('click', () => sendHardwareCommand('blink'));
-  document.getElementById('btnReset')?.addEventListener('click', () => sendHardwareCommand('reset'));
+  document.getElementById('btnReset')?.addEventListener('click', () => {
+    stopWebcamGesture();
+    sendHardwareCommand('reset');
+  });
   document.getElementById('gUp')?.addEventListener('click', () => sendHardwareCommand('log'));
-  document.getElementById('gLeft')?.addEventListener('click', () => sendHardwareCommand('prevtask'));
-  document.getElementById('gRight')?.addEventListener('click', () => sendHardwareCommand('nexttask'));
+  document.getElementById('gLeft')?.addEventListener('click', () => {
+    const app = window.simulatorApp;
+    if (app?.currentView === 'game' && app.game) {
+      app.game.moveLeft();
+      sendHardwareCommand('game', 'left');
+    } else {
+      sendHardwareCommand('prevtask');
+    }
+  });
+  document.getElementById('gRight')?.addEventListener('click', () => {
+    const app = window.simulatorApp;
+    if (app?.currentView === 'game' && app.game) {
+      app.game.moveRight();
+      sendHardwareCommand('game', 'right');
+    } else {
+      sendHardwareCommand('nexttask');
+    }
+  });
   document.getElementById('gHover')?.addEventListener('click', () => sendHardwareCommand('pet'));
   document.getElementById('gDown')?.addEventListener('click', () => sendHardwareCommand('toggle'));
 
-  // Fish Break Mini-Game controls (Web + Live ESP8266 Sync)
+  // Fish Break Mini-Game — 100% Gesture Play (APDS-9960 Hardware + Webcam Hand Motion + OLED Optical Beam)
   const gameStatusBadge = document.getElementById('gameStatusBadge');
+  const gameGestureHint = document.getElementById('gameGestureHint');
+  const btnWebcamGame = document.getElementById('btnWebcamGame');
   const gameCanvasEl = document.getElementById('oledCanvas');
   const gameInstance = window.simulatorApp?.game;
+
+  let webcamStream = null;
+  let webcamRaf = null;
+  let prevLumaFrame = null;
+  let smoothedCamX = 0.5;
+
+  function stopWebcamGesture() {
+    if (webcamRaf) {
+      cancelAnimationFrame(webcamRaf);
+      webcamRaf = null;
+    }
+    if (webcamStream) {
+      webcamStream.getTracks().forEach(t => t.stop());
+      webcamStream = null;
+    }
+    prevLumaFrame = null;
+    if (btnWebcamGame) {
+      btnWebcamGame.setAttribute('aria-pressed', 'false');
+      btnWebcamGame.textContent = '📷 Hand Camera';
+    }
+    if (gameGestureHint) {
+      gameGestureHint.textContent = '🖐 APDS-9960 Gesture Play · Use Webcam Hand Mode, APDS Swipes, or OLED optical beam (No manual steer buttons)';
+    }
+  }
+
+  async function startWebcamGesture() {
+    if (!navigator.mediaDevices?.getUserMedia) {
+      if (gameGestureHint) gameGestureHint.textContent = '⚠️ Camera API unavailable — use APDS-9960 or OLED optical beam!';
+      return;
+    }
+    try {
+      webcamStream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: 'user', width: { ideal: 160 }, height: { ideal: 120 } },
+        audio: false
+      });
+      const video = document.createElement('video');
+      video.playsInline = true;
+      video.muted = true;
+      video.srcObject = webcamStream;
+      await video.play();
+
+      const W = 48, H = 36;
+      const trackCanvas = document.createElement('canvas');
+      trackCanvas.width = W;
+      trackCanvas.height = H;
+      const tctx = trackCanvas.getContext('2d', { willReadFrequently: true });
+      prevLumaFrame = null;
+
+      if (btnWebcamGame) {
+        btnWebcamGame.setAttribute('aria-pressed', 'true');
+        btnWebcamGame.textContent = '📷 Stop Camera';
+      }
+      if (gameGestureHint) {
+        gameGestureHint.textContent = '🖐 Wave / move your hand left & right in front of the webcam to steer!';
+      }
+
+      const stepCam = () => {
+        const app = window.simulatorApp;
+        if (!webcamStream || !app || app.currentView !== 'game' || !app.game) {
+          stopWebcamGesture();
+          return;
+        }
+        if (video.readyState >= 2 && tctx) {
+          tctx.drawImage(video, 0, 0, W, H);
+          const pixels = tctx.getImageData(0, 0, W, H).data;
+          const curr = new Uint8Array(W * H);
+          let weightedX = 0;
+          let weightSum = 0;
+
+          for (let y = 0; y < H; y++) {
+            for (let x = 0; x < W; x++) {
+              const i = y * W + x;
+              const p = i * 4;
+              const luma = (pixels[p] + pixels[p + 1] + pixels[p + 2]) / 3;
+              curr[i] = luma;
+              if (prevLumaFrame) {
+                const diff = Math.abs(luma - prevLumaFrame[i]);
+                if (diff > 28) {
+                  // Mirror X so moving hand left moves catcher left
+                  const mirroredX = 1 - (x / (W - 1));
+                  weightedX += mirroredX * diff;
+                  weightSum += diff;
+                }
+              }
+            }
+          }
+          prevLumaFrame = curr;
+
+          if (weightSum > 360) {
+            const rawNorm = weightedX / weightSum;
+            smoothedCamX = smoothedCamX * 0.65 + rawNorm * 0.35;
+            app.game.setPointerX(smoothedCamX);
+          }
+        }
+        webcamRaf = requestAnimationFrame(stepCam);
+      };
+      webcamRaf = requestAnimationFrame(stepCam);
+    } catch (_) {
+      stopWebcamGesture();
+      if (gameGestureHint) gameGestureHint.textContent = '⚠️ Camera blocked — use APDS-9960 sensor or sweep OLED optical beam!';
+    }
+  }
+
+  btnWebcamGame?.addEventListener('click', () => {
+    if (webcamStream) stopWebcamGesture();
+    else startWebcamGesture();
+  });
+
   if (gameInstance) {
     gameInstance.onScoreChange = (score, remSec, active) => {
       if (gameStatusBadge) {
@@ -255,36 +390,19 @@ document.addEventListener('DOMContentLoaded', () => {
           ? `🐟 FISH: ${score} · ${remSec}s`
           : `🐟 FINAL CATCH: ${score} (+${score * 2} XP)`;
       }
+      if (!active && !gameInstance.showSummary) stopWebcamGesture();
     };
   }
-  document.getElementById('btnGameLeft')?.addEventListener('click', () => {
-    window.simulatorApp?.game?.moveLeft();
-    sendHardwareCommand('game', 'left');
-  });
-  document.getElementById('btnGameRight')?.addEventListener('click', () => {
-    window.simulatorApp?.game?.moveRight();
-    sendHardwareCommand('game', 'right');
-  });
+
   document.getElementById('btnGameStop')?.addEventListener('click', () => {
+    stopWebcamGesture();
     window.simulatorApp?.setView('cat');
     sendHardwareCommand('game', 'stop');
   });
-  document.addEventListener('keydown', (e) => {
-    const app = window.simulatorApp;
-    if (!app || app.currentView !== 'game' || !app.game) return;
-    if (e.key === 'ArrowLeft') {
-      e.preventDefault();
-      app.game.moveLeft();
-      sendHardwareCommand('game', 'left');
-    } else if (e.key === 'ArrowRight') {
-      e.preventDefault();
-      app.game.moveRight();
-      sendHardwareCommand('game', 'right');
-    }
-  });
+
   function handleCanvasGamePointer(clientX) {
     const app = window.simulatorApp;
-    if (!app || app.currentView !== 'game' || !app.game || !gameCanvasEl) return;
+    if (!app || app.currentView !== 'game' || !app.game || !gameCanvasEl || webcamStream) return;
     const rect = gameCanvasEl.getBoundingClientRect();
     if (rect.width <= 0) return;
     const normX = (clientX - rect.left) / rect.width;

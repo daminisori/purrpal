@@ -159,14 +159,11 @@ static const char PURRPAL_DASHBOARD_HTML[] PROGMEM = R"rawliteral(
   </div>
 
   <div class="card">
-    <div class="sec-title"><span>🐟 Break Mini-Game (APDS Air Control)</span><span id="gameScoreChip">FISH: 0</span></div>
-    <div class="btn-grid" style="margin-bottom:8px;">
-      <button class="btn btn-yellow" onclick="sendCmd('/api/game?cmd=start')">▶ Play 20s Game</button>
-      <button class="btn btn-soft" onclick="sendCmd('/api/game?cmd=stop')">■ Exit Game</button>
-    </div>
+    <div class="sec-title"><span>🐟 Break Mini-Game (APDS Gesture Only)</span><span id="gameScoreChip">FISH: 0</span></div>
+    <p style="font-size:0.72rem;color:var(--muted);margin-bottom:8px;">Wave 3x over APDS-9960 to start · Move palm height to catch fish · Cover 1.5s to exit (Zero manual steer controls).</p>
     <div class="btn-grid">
-      <button class="btn btn-soft" onclick="sendCmd('/api/game?cmd=left')">◀ Move Left</button>
-      <button class="btn btn-soft" onclick="sendCmd('/api/game?cmd=right')">▶ Move Right</button>
+      <button class="btn btn-yellow" onclick="sendCmd('/api/game?cmd=start')">▶ Start Break</button>
+      <button class="btn btn-soft" onclick="sendCmd('/api/game?cmd=stop')">■ Exit</button>
     </div>
   </div>
 

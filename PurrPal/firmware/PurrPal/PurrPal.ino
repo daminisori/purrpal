@@ -243,6 +243,14 @@ void dispatchGestureEvent(int gesture) {
       triggerChirp();
       break;
 
+    case GESTURE_GAME:
+      // Triple Wave -> Launch Touchless "Catch the Treat" Break Mini-Game!
+      Serial.println(F("[GESTURE] TRIPLE-WAVE: Starting Catch the Treat Game!"));
+      triggerCelebrateTone();
+      startCatchGame();
+      setDisplayView(VIEW_GAME);
+      break;
+
     default:
       break;
   }

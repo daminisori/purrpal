@@ -139,16 +139,15 @@
             <button type="button" class="btn-pill btn-reset" id="btnReset">↺ Reset</button>
           </div>
 
-          <!-- Catch the Treat Game Controls (Visible in Fish Game view) -->
-          <div class="hw-bridge-strip" id="gameControlsBar" hidden aria-label="Fish Game Controls">
+          <!-- Catch the Treat Game Controls (Gesture-Only, Zero Manual Steering) -->
+          <div class="hw-bridge-strip" id="gameControlsBar" hidden aria-label="Gesture Game Status">
             <div class="hw-bridge-info">
               <span class="hw-status-badge" id="gameStatusBadge">🐟 FISH: 0 · 20s</span>
-              <small class="hw-meta">Hover cursor over OLED canvas or use ← → keys</small>
+              <small class="hw-meta" id="gameGestureHint">🖐 APDS-9960 Gesture Play · Use Webcam Hand Mode, APDS Swipes, or OLED optical beam (No manual steer buttons)</small>
             </div>
             <div class="hw-bridge-actions">
-              <button type="button" class="btn-pill" id="btnGameLeft">◀ Left</button>
-              <button type="button" class="btn-pill" id="btnGameRight">▶ Right</button>
-              <button type="button" class="btn-pill" id="btnGameStop">Exit</button>
+              <button type="button" class="btn-pill" id="btnWebcamGame" aria-pressed="false">📷 Hand Camera</button>
+              <button type="button" class="btn-pill" id="btnGameStop">■ Exit</button>
             </div>
           </div>
 
