@@ -1,0 +1,138 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R] /Count 1 >>
+endobj
+3 0 obj
+<<
+  /F1 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+  /F2 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+  /F3 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique >>
+  /F4 << /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+>>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 5 0 R /Resources << /Font 3 0 R >> >>
+endobj
+5 0 obj
+<< /Length 8378 >>
+stream
+0.06 0.11 0.24 rg 36 756 523 58 re f
+0.96 0.71 0.27 RG 2 w 36 756 m 559 756 l S
+BT /F2 17 Tf 1 1 1 rg 48 792 Td (PurrPal - 1-Page Gesture & Interaction User Manual) Tj ET
+BT /F1 8.5 Tf 0.85 0.90 0.98 rg 48 776 Td (ESP8266 NodeMCU | SSD1306 OLED \(0x3C\) | APDS-9960 Optical & IR \(0x39\) | PIR Sentinel \(D0 / GPIO 16\)) Tj ET
+BT /F2 8.5 Tf 0.96 0.71 0.27 rg 48 764 Td (Offline Portal: Wi-Fi "PurrPal-Cat" \(192.168.4.1\)   |   Live Web Studio: purrpal-studio.vercel.app) Tj ET
+0.93 0.95 0.99 rg 36 724 523 17 re f
+0.10 0.22 0.50 RG 1 w 36 724 m 36 741 l S
+BT /F2 10.5 Tf 0.08 0.16 0.38 rg 44 728.5 Td (1. APDS-9960 MID-AIR HAND GESTURES \(Hold palm 3-15 cm above sensor\)) Tj ET
+0.10 0.18 0.40 rg 36 697 523 20 re f
+BT /F2 8.5 Tf 1 1 1 rg 42 704 Td (Gesture) Tj ET
+BT /F2 8.5 Tf 1 1 1 rg 147 704 Td (Exact Hand Motion) Tj ET
+BT /F2 8.5 Tf 1 1 1 rg 312 704 Td (OLED & Companion Result) Tj ET
+0.98 0.98 1.0 rg 36 677 523 20 re f
+0.85 0.88 0.93 RG 0.5 w 36 677 523 20 re S
+BT /F2 8.2 Tf 0.08 0.16 0.38 rg 42 684 Td (1x Quick Wave) Tj ET
+BT /F1 8.2 Tf 0.18 0.20 0.25 rg 147 684 Td (1 pass over sensor \(60 - 600 ms\)) Tj ET
+BT /F1 8.2 Tf 0.18 0.20 0.25 rg 312 684 Td (Logs +1 on selected habit, +10 Bond XP & Winks \(Celebrates at 100%\)) Tj ET
+1 1 1 rg 36 657 523 20 re f
+0.85 0.88 0.93 RG 0.5 w 36 657 523 20 re S
+BT /F2 8.2 Tf 0.08 0.16 0.38 rg 42 664 Td (2x Double Wave) Tj ET
+BT /F1 8.2 Tf 0.18 0.20 0.25 rg 147 664 Td (High-Five \(2 passes, 0.25 - 1.1 s\)) Tj ET
+BT /F1 8.2 Tf 0.18 0.20 0.25 rg 312 664 Td (Flips OLED screen: Cat View <-> 3-Habit Dashboard) Tj ET
+0.98 0.98 1.0 rg 36 637 523 20 re f
+0.85 0.88 0.93 RG 0.5 w 36 637 523 20 re S
+BT /F2 8.2 Tf 0.08 0.16 0.38 rg 42 644 Td (3x Triple Wave) Tj ET
+BT /F1 8.2 Tf 0.18 0.20 0.25 rg 147 644 Td (3 quick waves in a row) Tj ET
+BT /F1 8.2 Tf 0.18 0.20 0.25 rg 312 644 Td (Launches "Catch the Treat" 20-second Break Mini-Game!) Tj ET
+1 1 1 rg 36 617 523 20 re f
+0.85 0.88 0.93 RG 0.5 w 36 617 523 20 re S
+BT /F2 8.2 Tf 0.08 0.16 0.38 rg 42 624 Td (Short Palm Hover) Tj ET
+BT /F1 8.2 Tf 0.18 0.20 0.25 rg 147 624 Td (Hold palm steady \(0.7 - 1.7 s\)) Tj ET
+BT /F1 8.2 Tf 0.18 0.20 0.25 rg 312 624 Td (Touchless Petting: Love eyes \(<3\), +5 Bond XP \(or Wakes if sleeping\)) Tj ET
+0.98 0.98 1.0 rg 36 597 523 20 re f
+0.85 0.88 0.93 RG 0.5 w 36 597 523 20 re S
+BT /F2 8.2 Tf 0.08 0.16 0.38 rg 42 604 Td (Long Palm Cover) Tj ET
+BT /F1 8.2 Tf 0.18 0.20 0.25 rg 147 604 Td (Cover sensor continuously \(> 1.8 s\)) Tj ET
+BT /F1 8.2 Tf 0.18 0.20 0.25 rg 312 604 Td (Peek-a-Boo Nap: Enters Sleepy \(zZZ\) mode until next wave/hover) Tj ET
+0.93 0.95 0.99 rg 36 569 523 17 re f
+0.10 0.22 0.50 RG 1 w 36 569 m 36 586 l S
+BT /F2 10.5 Tf 0.08 0.16 0.38 rg 44 573.5 Td (2. "CATCH THE TREAT" BREAK MINI-GAME \(100% Gesture Control - Zero Manual Buttons\)) Tj ET
+0.68 0.78 0.94 RG 0.96 0.98 1.0 rg 1 w 36 432 255 130 re B
+BT /F2 9.5 Tf 0.08 0.16 0.38 rg 46 546 Td (On Real Hardware \(APDS-9960 OLED\)) Tj ET
+BT /F2 8.1 Tf 0.18 0.20 0.25 rg 46 531 Td (1. Start: Wave 3x quickly over APDS-9960.) Tj ET
+BT /F1 8.1 Tf 0.18 0.20 0.25 rg 46 518.8 Td (   OLED shows FISH:0 \(left\) & 20s timer \(right\).) Tj ET
+BT /F2 8.1 Tf 0.18 0.20 0.25 rg 46 506.59999999999997 Td (2. Steer Mid-Air: Hold open palm 2-15 cm up:) Tj ET
+BT /F1 8.1 Tf 0.18 0.20 0.25 rg 46 494.4 Td (   - Raise palm higher  -> Cat glides LEFT) Tj ET
+BT /F1 8.1 Tf 0.18 0.20 0.25 rg 46 482.2 Td (   - Lower palm closer -> Cat glides RIGHT) Tj ET
+BT /F2 8.1 Tf 0.18 0.20 0.25 rg 46 470 Td (3. Score: Fish = +1 pt | Star = +3 pts.) Tj ET
+BT /F1 8.1 Tf 0.18 0.20 0.25 rg 46 457.8 Td (   Ends with BREAK OVER & +2x Bond XP bonus!) Tj ET
+BT /F2 8.1 Tf 0.18 0.20 0.25 rg 46 445.6 Td (4. Exit Early: Cover sensor close for 1.5 s.) Tj ET
+0.92 0.72 0.30 RG 1.0 0.98 0.93 rg 1 w 304 432 255 130 re B
+BT /F2 9.5 Tf 0.08 0.16 0.38 rg 314 546 Td (On PurrPal Studio \(purrpal-studio.vercel.app\)) Tj ET
+BT /F2 8.1 Tf 0.18 0.20 0.25 rg 314 531 Td (1. Open Web Studio & click "Fish Game".) Tj ET
+BT /F2 8.1 Tf 0.18 0.20 0.25 rg 314 518.8 Td (2. Choose your hands-free gesture mode:) Tj ET
+BT /F1 8.1 Tf 0.18 0.20 0.25 rg 314 506.59999999999997 Td (   - Click "Hand Camera": Wave in front of your) Tj ET
+BT /F1 8.1 Tf 0.18 0.20 0.25 rg 314 494.4 Td (     webcam to steer cat via local motion tracking.) Tj ET
+BT /F1 8.1 Tf 0.18 0.20 0.25 rg 314 482.2 Td (   - Hover across OLED canvas: Optical air beam.) Tj ET
+BT /F1 8.1 Tf 0.18 0.20 0.25 rg 314 470 Td (   - Use APDS Gestures card \(< / > swipe rig\).) Tj ET
+BT /F2 8.1 Tf 0.18 0.20 0.25 rg 314 457.8 Td (3. Zero keyboard arrows or Left/Right buttons!) Tj ET
+BT /F1 8.1 Tf 0.18 0.20 0.25 rg 314 445.6 Td (   Syncs live to ESP8266 over USB / Wi-Fi Bridge.) Tj ET
+0.93 0.95 0.99 rg 36 404 523 17 re f
+0.10 0.22 0.50 RG 1 w 36 404 m 36 421 l S
+BT /F2 10.5 Tf 0.08 0.16 0.38 rg 44 408.5 Td (3. PIR DESK SENTINEL \(D0 / GPIO 16\) - AUTOMATIC PRESENCE & FOCUS GUARD) Tj ET
+0.10 0.18 0.40 rg 36 377 523 20 re f
+BT /F2 8.5 Tf 1 1 1 rg 42 384 Td (PIR Sensor State) Tj ET
+BT /F2 8.5 Tf 1 1 1 rg 162 384 Td (Trigger Condition) Tj ET
+BT /F2 8.5 Tf 1 1 1 rg 317 384 Td (Cat Mood & Wellness Response) Tj ET
+0.98 0.98 1.0 rg 36 357 523 20 re f
+0.85 0.88 0.93 RG 0.5 w 36 357 523 20 re S
+BT /F2 8.2 Tf 0.08 0.16 0.38 rg 42 364 Td (At Desk \(PIR HIGH\)) Tj ET
+BT /F1 8.2 Tf 0.18 0.20 0.25 rg 162 364 Td (Continuous sitting > 50 minutes) Tj ET
+BT /F1 8.2 Tf 0.18 0.20 0.25 rg 317 364 Td (Triggers Cranky \(>_<\) posture reminder to stretch & hydrate) Tj ET
+1 1 1 rg 36 337 523 20 re f
+0.85 0.88 0.93 RG 0.5 w 36 337 523 20 re S
+BT /F2 8.2 Tf 0.08 0.16 0.38 rg 42 344 Td (Left Seat \(Normal\)) Tj ET
+BT /F1 8.2 Tf 0.18 0.20 0.25 rg 162 344 Td (No desk motion for > 30 seconds) Tj ET
+BT /F1 8.2 Tf 0.18 0.20 0.25 rg 317 344 Td (Quietly enters Sleepy \(zZZ\) loaf mode; wakes on your return) Tj ET
+0.98 0.98 1.0 rg 36 317 523 20 re f
+0.85 0.88 0.93 RG 0.5 w 36 317 523 20 re S
+BT /F2 8.2 Tf 0.08 0.16 0.38 rg 42 324 Td (Left Seat \(Study Mode\)) Tj ET
+BT /F1 8.2 Tf 0.18 0.20 0.25 rg 162 324 Td (Away > 10 s during Focus Timer) Tj ET
+BT /F1 8.2 Tf 0.18 0.20 0.25 rg 317 324 Td (STUDY GUARD: Cat turns Cranky \(>_<\) until you return to seat!) Tj ET
+0.93 0.95 0.99 rg 36 289 523 17 re f
+0.10 0.22 0.50 RG 1 w 36 289 m 36 306 l S
+BT /F2 10.5 Tf 0.08 0.16 0.38 rg 44 293.5 Td (4. TACTILE BUTTON \(D7\), OFFLINE PORTAL \(192.168.4.1\) & CALIBRATION TIPS) Tj ET
+0.78 0.82 0.90 RG 0.96 0.97 0.99 rg 0.8 w 36 206 523 76 re B
+BT /F2 9.2 Tf 0.08 0.16 0.38 rg 46 267 Td (Quick Reference Controls & Lighting Setup) Tj ET
+BT /F1 8.2 Tf 0.18 0.20 0.25 rg 46 253 Td (- Short Press \(< 0.8 s\) on D7 Button: Dismiss Cranky posture alert, or cycle active habit \(WATER -> EYE REST -> POSTURE\).) Tj ET
+BT /F1 8.2 Tf 0.18 0.20 0.25 rg 46 240 Td (- Long Press \(>= 0.8 s\) on D7 Button: Flip OLED between Cat View and Habits Dashboard.) Tj ET
+BT /F1 8.2 Tf 0.18 0.20 0.25 rg 46 227 Td (- Custom Pet Name & Focus Timer: Join Wi-Fi "PurrPal-Cat" -> 192.168.4.1 -> enter name for wave intro \("HI! I'M MOCHI!"\).) Tj ET
+BT /F1 8.2 Tf 0.18 0.20 0.25 rg 46 214 Td (- Best Gesture Accuracy: Keep hand clear of APDS-9960 at power-on \(auto-gains 4x/16x/64x\); tap "Recalibrate APDS" if lights change.) Tj ET
+0.93 0.95 0.99 rg 36 180 523 17 re f
+0.10 0.22 0.50 RG 1 w 36 180 m 36 197 l S
+BT /F2 10.5 Tf 0.08 0.16 0.38 rg 44 184.5 Td (5. 11 OLED MOOD EXPRESSIONS & HARDWARE PINOUT) Tj ET
+0.55 0.78 0.68 RG 0.95 0.99 0.97 rg 0.8 w 36 110 523 63 re B
+BT /F2 9.2 Tf 0.08 0.16 0.38 rg 46 158 Td (Emotive States \(Moods 0-10\) & ESP8266 NodeMCU Wiring) Tj ET
+BT /F1 8.2 Tf 0.18 0.20 0.25 rg 46 144 Td (- Positive & Reward Moods: Happy \(default\), Curious \(glance\), Excited \(>w<\), Love \(heart eyes\), Wink \(+1\), Celebrate \(100% / game end\).) Tj ET
+BT /F1 8.2 Tf 0.18 0.20 0.25 rg 46 131 Td (- Wellness & Interactive: Self-Intro \("HI! I'M <NAME>!"\), Study \(Pomodoro glasses\), Cranky \(>_<\), Sleepy \(zZZ\), Thirsty \(water cup\).) Tj ET
+BT /F1 8.2 Tf 0.18 0.20 0.25 rg 46 118 Td (- Hardware Pin Map: D1/GPIO5 = SCL | D2/GPIO4 = SDA \(OLED 0x3C + APDS-9960 0x39\) | D0/GPIO16 = PIR | D6/GPIO12 = INT | D7/GPIO13 = Button.) Tj ET
+0.80 0.84 0.90 RG 0.5 w 36 38 m 559 38 l S
+BT /F3 8 Tf 0.40 0.42 0.48 rg 36 26 Td (PurrPal Gesture Quick-Reference Manual \(1 Page\)  |  Damini Sori - IIIT Naya Raipur  |  COMET Ideathon 1.0) Tj ET
+BT /F2 8 Tf 0.40 0.42 0.48 rg 515 26 Td (Page 1 of 1) Tj ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000396 00000 n 
+0000000518 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+8948
+%%EOF
