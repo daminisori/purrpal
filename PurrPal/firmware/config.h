@@ -33,9 +33,9 @@
 // Optical Gesture Hardware Interrupt
 #define PIN_APDS_INT          12  // NodeMCU D6 -> GPIO12 (Active-LOW interrupt from APDS-9960)
 
-// Audio Feedback (Set to false for Silent / Calm Ambient Mode)
-#define SOUND_ENABLED         false // Zero-annoyance calm technology
-#define PIN_BUZZER            16    // NodeMCU D0 -> GPIO16
+// Audio Feedback (Set to true for audible study completion & gesture feedback)
+#define SOUND_ENABLED         true  // Audible feedback enabled for study timer & habit milestones
+#define PIN_BUZZER            15    // NodeMCU D8 -> GPIO15 (active buzzer; alternate: D5/GPIO14)
 
 // Tactile Navigation & Manual Override
 #define PIN_BUTTON            13  // NodeMCU D7 -> GPIO13 (Active-LOW button to GND via INPUT_PULLUP)

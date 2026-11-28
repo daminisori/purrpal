@@ -1,37 +1,58 @@
+"""
+PurrPal — COMET Ideathon 1.0 Pitch Deck Builder
+================================================
+8-slide competition-ready pitch: startup-quality visual storytelling.
+Narrative arc: Problem → Solution → Product → Hardware → Interaction → Demo → Privacy & Ergonomics → Roadmap & Close
+
+Run:
+    python build_pptx.py
+Output:
+    PurrPal_COMET_Ideathon_Final.pptx  (primary)
+    PurrPal_COMET_Ideathon.pptx        (if not locked by PowerPoint)
+"""
+
 import os
 from pptx import Presentation
-from pptx.util import Inches, Pt
+from pptx.util import Inches, Pt, Emu
 from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_SHAPE
 from PIL import Image
 
 # =============================================================================
-# PURRPAL DESIGN SYSTEM — Refined Navy + PurrPal Pastel Highlights
+# DESIGN SYSTEM
+# Deep Navy × Amber Gold × Accent Triad — hardware startup aesthetic
 # =============================================================================
-C_BG          = RGBColor(12, 21, 46)    # #0C152E Deep Midnight Navy
-C_SURFACE     = RGBColor(21, 34, 70)    # #152246 Elevated Card Navy
-C_SURFACE_ALT = RGBColor(28, 44, 88)    # #1C2C58 Highlight Surface
-C_BORDER      = RGBColor(49, 73, 130)   # #314982 Subtle Card Border
-C_WHITE       = RGBColor(255, 255, 255)
-C_SLATE       = RGBColor(190, 202, 226) # Body secondary text
-C_MUTED       = RGBColor(138, 155, 190)
+C_BG          = RGBColor(11, 21, 51)      # #0B1533  Deep Navy — slide background
+C_SURFACE     = RGBColor(20, 32, 68)      # #142044  Card surface
+C_SURFACE_ALT = RGBColor(26, 42, 86)      # #1A2A56  Elevated card / table row alt
+C_BORDER      = RGBColor(44, 68, 128)     # #2C4480  Subtle card border
+C_WHITE       = RGBColor(245, 245, 245)   # #F5F5F5  Body text
+C_SLATE       = RGBColor(170, 180, 200)   # #AAB4C8  Secondary / caption text
+C_MUTED       = RGBColor(110, 128, 165)   # #6E80A5  Muted footer text
 
-C_AMBER       = RGBColor(246, 186, 68)  # Primary Warm Accent
-C_MINT        = RGBColor(124, 217, 186) # APDS / Healthy Mint
-C_SKY         = RGBColor(120, 194, 245) # Study / OLED Sky
-C_PINK        = RGBColor(244, 154, 178) # PIR / Cranky Coral-Pink
-C_OLED_BG     = RGBColor(7, 12, 18)     # True SSD1306 Black
-C_OLED_CYAN   = RGBColor(115, 238, 255) # Crisp SSD1306 Pixel Glow
+C_GOLD        = RGBColor(244, 185, 66)    # #F4B942  Primary accent — amber gold
+C_MINT        = RGBColor(100, 220, 180)   # #64DCB4  APDS / gesture — mint
+C_SKY         = RGBColor(100, 190, 240)   # #64BEF0  Study / OLED — sky blue
+C_CORAL       = RGBColor(240, 120, 140)   # #F0788C  PIR / alert — coral
+C_OLED_BG     = RGBColor(6, 10, 16)       # True SSD1306 black
+C_OLED_PIX    = RGBColor(100, 232, 255)   # SSD1306 pixel glow
+C_HEADER_BG   = RGBColor(14, 24, 56)      # Table header rows
 
-FONT = "Calibri"
-TOTAL_SLIDES = 10
+FONT          = "Calibri"
+TOTAL_SLIDES  = 8
+SLIDE_W       = Inches(13.333)
+SLIDE_H       = Inches(7.5)
 
 prs = Presentation()
-prs.slide_width = Inches(13.333)
-prs.slide_height = Inches(7.5)
+prs.slide_width  = SLIDE_W
+prs.slide_height = SLIDE_H
 BLANK = prs.slide_layouts[6]
 
+
+# =============================================================================
+# HELPER UTILITIES
+# =============================================================================
 
 def set_bg(slide, color=C_BG):
     fill = slide.background.fill
@@ -39,891 +60,855 @@ def set_bg(slide, color=C_BG):
     fill.fore_color.rgb = color
 
 
-def add_chrome(slide, slide_num, kicker, title_text):
-    """Consistent top bar: kicker pill, bold headline, top accent line, slide number."""
-    # Top accent hairline
-    bar = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.6), Inches(0.32), Inches(0.48), Inches(0.06))
-    bar.fill.solid()
-    bar.fill.fore_color.rgb = C_AMBER
-    bar.line.fill.background()
-
-    # Kicker
-    tk = slide.shapes.add_textbox(Inches(1.18), Inches(0.22), Inches(8.5), Inches(0.3))
-    tfk = tk.text_frame
-    tfk.margin_left = tfk.margin_top = tfk.margin_right = tfk.margin_bottom = 0
-    pk = tfk.paragraphs[0]
-    pk.text = kicker.upper()
-    pk.font.name = FONT
-    pk.font.size = Pt(11)
-    pk.font.bold = True
-    pk.font.color.rgb = C_AMBER
-
-    # Slide counter badge top-right
-    tn = slide.shapes.add_textbox(Inches(11.3), Inches(0.22), Inches(1.43), Inches(0.3))
-    tfn = tn.text_frame
-    tfn.margin_left = tfn.margin_top = tfn.margin_right = tfn.margin_bottom = 0
-    pn = tfn.paragraphs[0]
-    pn.text = f"{slide_num:02d} / {TOTAL_SLIDES:02d}"
-    pn.font.name = FONT
-    pn.font.size = Pt(12)
-    pn.font.bold = True
-    pn.font.color.rgb = C_MUTED
-    pn.alignment = PP_ALIGN.RIGHT
-
-    # Main Slide Title
-    tt = slide.shapes.add_textbox(Inches(0.6), Inches(0.52), Inches(12.13), Inches(0.65))
-    tft = tt.text_frame
-    tft.word_wrap = True
-    tft.margin_left = tft.margin_top = tft.margin_right = tft.margin_bottom = 0
-    pt = tft.paragraphs[0]
-    pt.text = title_text
-    pt.font.name = FONT
-    pt.font.size = Pt(34)
-    pt.font.bold = True
-    pt.font.color.rgb = C_WHITE
-
-    # Subtle bottom footer
-    tf_foot = slide.shapes.add_textbox(Inches(0.6), Inches(7.12), Inches(12.13), Inches(0.26))
-    ff = tf_foot.text_frame
-    ff.margin_left = ff.margin_top = ff.margin_right = ff.margin_bottom = 0
-    pf = ff.paragraphs[0]
-    pf.text = "PurrPal  |  COMET Ideathon 1.0  |  Damini Sori (IIIT Naya Raipur)"
-    pf.font.name = FONT
-    pf.font.size = Pt(10)
-    pf.font.color.rgb = C_MUTED
+def _tf_clear_margins(tf, l=0.14, t=0.14, r=0.14, b=0.08):
+    tf.margin_left   = Inches(l)
+    tf.margin_top    = Inches(t)
+    tf.margin_right  = Inches(r)
+    tf.margin_bottom = Inches(b)
 
 
-def add_rounded_card(slide, left, top, width, height, fill=C_SURFACE, border=C_BORDER, border_pt=1.0):
-    box = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(left), Inches(top), Inches(width), Inches(height))
-    box.adjustments[0] = 0.06
-    box.fill.solid()
-    box.fill.fore_color.rgb = fill
+def add_text(slide, left, top, width, height, text, size, bold=False,
+             color=C_WHITE, align=PP_ALIGN.LEFT, wrap=True, font=FONT):
+    tb = slide.shapes.add_textbox(Inches(left), Inches(top), Inches(width), Inches(height))
+    tf = tb.text_frame
+    tf.word_wrap = wrap
+    _tf_clear_margins(tf, 0, 0, 0, 0)
+    p  = tf.paragraphs[0]
+    p.text = text
+    p.font.name  = font
+    p.font.size  = Pt(size)
+    p.font.bold  = bold
+    p.font.color.rgb = color
+    p.alignment  = align
+    return tb
+
+
+def rect(slide, left, top, width, height, fill=C_SURFACE, border=C_BORDER,
+         border_pt=1.0, shape=MSO_SHAPE.RECTANGLE):
+    s = slide.shapes.add_shape(shape, Inches(left), Inches(top),
+                               Inches(width), Inches(height))
+    s.fill.solid()
+    s.fill.fore_color.rgb = fill
     if border:
-        box.line.color.rgb = border
-        box.line.width = Pt(border_pt)
+        s.line.color.rgb = border
+        s.line.width = Pt(border_pt)
     else:
-        box.line.fill.background()
-    return box
+        s.line.fill.background()
+    return s
 
 
-def add_picture_fit(slide, path, left_in, top_in, max_w_in, max_h_in, align_center=True):
-    """Places image preserving exact native aspect ratio inside max_w x max_h."""
+def rrect(slide, left, top, width, height, fill=C_SURFACE, border=C_BORDER,
+          border_pt=1.0, radius=0.05):
+    """Rounded rectangle card."""
+    s = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE,
+                               Inches(left), Inches(top),
+                               Inches(width), Inches(height))
+    s.adjustments[0] = radius
+    s.fill.solid()
+    s.fill.fore_color.rgb = fill
+    if border:
+        s.line.color.rgb = border
+        s.line.width = Pt(border_pt)
+    else:
+        s.line.fill.background()
+    return s
+
+
+def add_picture_fit(slide, path, left_in, top_in, max_w, max_h, center=True):
+    """Place image preserving native aspect ratio inside a max_w × max_h box."""
     with Image.open(path) as im:
         iw, ih = im.size
     ratio = iw / ih
-    w = max_w_in
+    w = max_w
     h = w / ratio
-    if h > max_h_in:
-        h = max_h_in
+    if h > max_h:
+        h = max_h
         w = h * ratio
-    x = left_in + ((max_w_in - w) / 2.0 if align_center else 0.0)
-    y = top_in + ((max_h_in - h) / 2.0 if align_center else 0.0)
-    return slide.shapes.add_picture(path, Inches(x), Inches(y), width=Inches(w), height=Inches(h))
-
-
-def add_oled_mockup(slide, left_in, top_in, width_in, title_top, face_lines, footer_text, accent=C_OLED_CYAN):
-    """Draws a stylized SSD1306 128x64 OLED hardware bezel with pixel art text."""
-    # PCB Blue/Dark carrier
-    pcb = add_rounded_card(slide, left_in, top_in, width_in, width_in * 0.68, fill=RGBColor(21, 52, 92), border=C_SKY, border_pt=1.2)
-    pcb.adjustments[0] = 0.08
-    # 4 header pins label
-    pins = slide.shapes.add_textbox(Inches(left_in), Inches(top_in + 0.05), Inches(width_in), Inches(0.22))
-    pf = pins.text_frame
-    pf.margin_top = pf.margin_bottom = 0
-    pp = pf.paragraphs[0]
-    pp.text = "GND    VCC    SCL    SDA"
-    pp.font.name = "Consolas"
-    pp.font.size = Pt(8)
-    pp.font.bold = True
-    pp.font.color.rgb = C_SLATE
-    pp.alignment = PP_ALIGN.CENTER
-
-    # Black OLED glass
-    glass_h = width_in * 0.50
-    glass = add_rounded_card(slide, left_in + 0.14, top_in + 0.28, width_in - 0.28, glass_h, fill=C_OLED_BG, border=RGBColor(45, 65, 95), border_pt=1)
-    glass.adjustments[0] = 0.03
-    tf = glass.text_frame
-    tf.word_wrap = True
-    tf.margin_left = tf.margin_right = Inches(0.12)
-    tf.margin_top = Inches(0.1)
-
-    p0 = tf.paragraphs[0]
-    p0.text = title_top
-    p0.font.name = "Consolas"
-    p0.font.size = Pt(9.5)
-    p0.font.bold = True
-    p0.font.color.rgb = C_SLATE
-    p0.alignment = PP_ALIGN.CENTER
-    p0.space_after = Pt(6)
-
-    for line in face_lines:
-        pl = tf.add_paragraph()
-        pl.text = line
-        pl.font.name = "Consolas"
-        pl.font.size = Pt(14)
-        pl.font.bold = True
-        pl.font.color.rgb = accent
-        pl.alignment = PP_ALIGN.CENTER
-        pl.space_after = Pt(2)
-
-    if footer_text:
-        pf2 = tf.add_paragraph()
-        pf2.text = footer_text
-        pf2.font.name = "Consolas"
-        pf2.font.size = Pt(9.5)
-        pf2.font.color.rgb = C_AMBER
-        pf2.alignment = PP_ALIGN.CENTER
+    x = left_in + ((max_w - w) / 2.0 if center else 0.0)
+    y = top_in  + ((max_h - h) / 2.0 if center else 0.0)
+    return slide.shapes.add_picture(path, Inches(x), Inches(y),
+                                    width=Inches(w), height=Inches(h))
 
 
 def add_notes(slide, text):
     slide.notes_slide.notes_text_frame.text = text
 
 
+def add_accent_bar(slide, left, top, height, color=C_GOLD, width=0.07):
+    """Thin vertical gold accent bar."""
+    r = rect(slide, left, top, width, height, fill=color, border=None)
+    return r
+
+
+def add_chrome(slide, num, kicker, title):
+    """
+    Consistent slide chrome:
+      • Thin gold top bar   • Kicker label   • Large bold title
+      • Slide counter (top-right)   • Footer
+    """
+    # Gold top hairline
+    rect(slide, 0, 0, 13.333, 0.055, fill=C_GOLD, border=None)
+
+    # Slide counter — top right
+    add_text(slide, 11.1, 0.1, 2.1, 0.32,
+             f"{num:02d} / {TOTAL_SLIDES:02d}",
+             size=11, bold=True, color=C_MUTED, align=PP_ALIGN.RIGHT)
+
+    # Kicker
+    add_text(slide, 0.6, 0.12, 9.5, 0.3,
+             kicker.upper(), size=11, bold=True, color=C_GOLD)
+
+    # Main title
+    add_text(slide, 0.6, 0.42, 12.13, 0.72,
+             title, size=32, bold=True, color=C_WHITE)
+
+    # Footer
+    add_text(slide, 0.6, 7.14, 12.13, 0.26,
+             "PurrPal  ·  COMET Ideathon 1.0  ·  Damini Sori, IIIT Naya Raipur",
+             size=10, color=C_MUTED)
+
+
+def card_with_text(slide, left, top, width, height,
+                   title, body, accent_color,
+                   title_size=16, body_size=13.5,
+                   border_pt=1.2, fill=C_SURFACE):
+    """Standard info card: accent top-border, bold title, body copy."""
+    c = rrect(slide, left, top, width, height,
+              fill=fill, border=accent_color, border_pt=border_pt, radius=0.06)
+    tf = c.text_frame
+    tf.word_wrap = True
+    _tf_clear_margins(tf, l=0.22, t=0.18, r=0.18, b=0.1)
+    p1 = tf.paragraphs[0]
+    p1.text = title
+    p1.font.name  = FONT
+    p1.font.size  = Pt(title_size)
+    p1.font.bold  = True
+    p1.font.color.rgb = accent_color
+    p1.space_after    = Pt(5)
+    p2 = tf.add_paragraph()
+    p2.text = body
+    p2.font.name  = FONT
+    p2.font.size  = Pt(body_size)
+    p2.font.color.rgb = C_WHITE
+    return c
+
+
+def oled_bezel(slide, left, top, width,
+               header, face_lines, footer="", accent=C_OLED_PIX):
+    """
+    Realistic SSD1306 OLED hardware mockup:
+      blue PCB carrier → black glass panel → pixel-art text in Consolas.
+    """
+    # PCB carrier card
+    pcb = rrect(slide, left, top, width, width * 0.70,
+                fill=RGBColor(18, 46, 82), border=C_SKY, border_pt=1.0, radius=0.08)
+
+    # Pin labels above glass
+    add_text(slide, left, top + 0.04, width, 0.22,
+             "GND    VCC    SCL    SDA",
+             size=8, bold=True, color=C_SLATE,
+             align=PP_ALIGN.CENTER, font="Consolas")
+
+    # Black OLED glass
+    glass_h = width * 0.50
+    glass   = rrect(slide, left + 0.14, top + 0.26, width - 0.28, glass_h,
+                    fill=C_OLED_BG, border=RGBColor(40, 60, 90), border_pt=1.0, radius=0.03)
+
+    tf = glass.text_frame
+    tf.word_wrap = True
+    _tf_clear_margins(tf, l=0.1, t=0.08, r=0.1, b=0.08)
+
+    p0 = tf.paragraphs[0]
+    p0.text = header
+    p0.font.name = "Consolas"
+    p0.font.size = Pt(9)
+    p0.font.bold = True
+    p0.font.color.rgb = C_SLATE
+    p0.alignment  = PP_ALIGN.CENTER
+    p0.space_after = Pt(4)
+
+    for line in face_lines:
+        pl = tf.add_paragraph()
+        pl.text = line
+        pl.font.name  = "Consolas"
+        pl.font.size  = Pt(13)
+        pl.font.bold  = True
+        pl.font.color.rgb = accent
+        pl.alignment  = PP_ALIGN.CENTER
+        pl.space_after = Pt(2)
+
+    if footer:
+        pf = tf.add_paragraph()
+        pf.text = footer
+        pf.font.name  = "Consolas"
+        pf.font.size  = Pt(8.5)
+        pf.font.color.rgb = C_GOLD
+        pf.alignment  = PP_ALIGN.CENTER
+
+
+def divider(slide, top, left=0.6, width=12.73, color=C_BORDER):
+    """Horizontal rule divider."""
+    rect(slide, left, top, width, 0.012, fill=color, border=None)
+
+
 # =============================================================================
-# SLIDE 1: HERO COVER
+# SLIDE 1 — HERO COVER
+# "Your desk companion for better habits."
 # =============================================================================
 s1 = prs.slides.add_slide(BLANK)
 set_bg(s1)
 
-hero_src = "images/02_hero.png"
-hero_ov = "images/02_hero_overlay.png"
-im_h = Image.open(hero_src).convert("RGBA").resize((1920, 1080))
-ov = Image.new("RGBA", im_h.size, (10, 18, 40, 165))
-Image.alpha_composite(im_h, ov).save(hero_ov)
-s1.shapes.add_picture(hero_ov, Inches(0), Inches(0), width=Inches(13.333), height=Inches(7.5))
+# Full-bleed tinted hero image
+_hero_path = "images/02_hero.png"
+_hero_ov   = "images/02_hero_overlay.png"
+_him = Image.open(_hero_path).convert("RGBA").resize((1920, 1080))
+_ov  = Image.new("RGBA", _him.size, (8, 15, 40, 170))
+Image.alpha_composite(_him, _ov).save(_hero_ov)
+s1.shapes.add_picture(_hero_ov, Inches(0), Inches(0),
+                       width=SLIDE_W, height=SLIDE_H)
 
-# Left vertical accent bar
-hbar = s1.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.8), Inches(1.45), Inches(0.10), Inches(3.25))
-hbar.fill.solid()
-hbar.fill.fore_color.rgb = C_AMBER
-hbar.line.fill.background()
+# Left vertical gold accent bar
+add_accent_bar(s1, left=0.72, top=1.3, height=4.0)
 
-# Hero title block
-tb1 = s1.shapes.add_textbox(Inches(1.12), Inches(1.4), Inches(11.3), Inches(3.5))
-tf1 = tb1.text_frame
-tf1.word_wrap = True
+# Competition tag
+add_text(s1, 1.0, 1.32, 11.0, 0.38,
+         "COMET IDEATHON 1.0  ·  HARDWARE IDEA TRACK",
+         size=14, bold=True, color=C_GOLD)
 
-p_tag = tf1.paragraphs[0]
-p_tag.text = "COMET IDEATHON 1.0  ·  HARDWARE IDEA TRACK"
-p_tag.font.name = FONT
-p_tag.font.size = Pt(16)
-p_tag.font.bold = True
-p_tag.font.color.rgb = C_AMBER
-p_tag.space_after = Pt(14)
+# Product name — bold hero type
+add_text(s1, 1.0, 1.72, 11.0, 1.4,
+         "PurrPal", size=66, bold=True, color=C_WHITE)
 
-p_h1 = tf1.add_paragraph()
-p_h1.text = "PurrPal: Touchless Ambient Habit Pet"
-p_h1.font.name = FONT
-p_h1.font.size = Pt(48)
-p_h1.font.bold = True
-p_h1.font.color.rgb = C_WHITE
-p_h1.space_after = Pt(14)
+# Tagline
+add_text(s1, 1.0, 3.14, 10.0, 0.52,
+         "Your desk companion for better habits.",
+         size=26, bold=True, color=C_GOLD)
 
-p_sub = tf1.add_paragraph()
-p_sub.text = "An expressive ESP8266 OLED desk cat powered by APDS-9960 air gestures,\nPIR focus accountability, an offline Wi-Fi portal, and a touchless mini-game."
-p_sub.font.name = FONT
-p_sub.font.size = Pt(20)
-p_sub.font.color.rgb = C_SLATE
-p_sub.space_after = Pt(18)
+# Sub-tagline
+add_text(s1, 1.0, 3.70, 10.5, 0.42,
+         "Touchless interaction.  Ambient accountability.  Distraction-free productivity.",
+         size=17, color=C_SLATE)
 
-p_auth = tf1.add_paragraph()
-p_auth.text = "Damini Sori  |  IIIT Naya Raipur  |  Live Studio: purrpal-studio.vercel.app"
-p_auth.font.name = FONT
-p_auth.font.size = Pt(16)
-p_auth.font.bold = True
-p_auth.font.color.rgb = C_MINT
+# Presenter credit
+add_text(s1, 1.0, 4.26, 10.0, 0.36,
+         "Damini Sori  ·  IIIT Naya Raipur",
+         size=15, bold=True, color=C_MINT)
 
-# Bottom 4 KPI Pills
+# 3 KPI pills (bottom bar)
 kpis = [
-    ("₹0 LAB BOM", "Built from institute components", C_AMBER),
-    ("11 CAT MOODS", "Self-Intro, Study & Cranky Guard", C_SKY),
-    ("100% TOUCHLESS", "APDS-9960 Wave + Air Slider", C_MINT),
-    ("20s FISH GAME", "Zero Manual Buttons Needed", C_PINK),
+    ("100% TOUCHLESS",    "APDS-9960 Air Gestures",        C_MINT),
+    ("7 EMOTIONAL STATES","Animated pixel-art OLED cat",   C_GOLD),
+    ("OFFLINE-FIRST",     "No cloud needed. Zero accounts.", C_SKY),
+    ("₹0 PERSONAL COST", "Built from lab components",      C_CORAL),
 ]
-kx = 0.8
-for k_val, k_lbl, k_col in kpis:
-    kc = add_rounded_card(s1, kx, 5.45, 2.8, 1.12, fill=RGBColor(14, 24, 52), border=k_col, border_pt=1.4)
-    ktf = kc.text_frame
+kx = 0.72
+for kv, kl, kc in kpis:
+    kcard = rrect(s1, kx, 5.52, 2.9, 1.08,
+                  fill=RGBColor(10, 18, 44), border=kc, border_pt=1.4, radius=0.07)
+    ktf = kcard.text_frame
     ktf.word_wrap = True
-    ktf.margin_left = ktf.margin_right = Inches(0.18)
-    ktf.margin_top = Inches(0.18)
+    _tf_clear_margins(ktf, l=0.18, t=0.16)
     pv = ktf.paragraphs[0]
-    pv.text = k_val
-    pv.font.name = FONT
-    pv.font.size = Pt(18)
-    pv.font.bold = True
-    pv.font.color.rgb = k_col
-    pv.space_after = Pt(4)
+    pv.text = kv
+    pv.font.name  = FONT; pv.font.size = Pt(16); pv.font.bold = True
+    pv.font.color.rgb = kc; pv.space_after = Pt(3)
     pl = ktf.add_paragraph()
-    pl.text = k_lbl
-    pl.font.name = FONT
-    pl.font.size = Pt(12.5)
-    pl.font.color.rgb = C_WHITE
-    kx += 2.98
+    pl.text = kl
+    pl.font.name = FONT; pl.font.size = Pt(12.5); pl.font.color.rgb = C_WHITE
+    kx += 3.08
 
-add_notes(
-    s1,
-    "Good morning, respected judges. Smartphone habit trackers fail because the phone itself is the biggest engine of distraction. Today I present PurrPal — a touchless, expressive ESP8266 OLED desk cat built for 0 rupees personal budget that tracks habits with mid-air waves, enforces Study Mode with PIR presence sensing, and rewards breaks with a hands-free mini-game."
-)
+add_notes(s1, (
+    "Good morning. Habit trackers live on the same smartphone that distracts us. "
+    "PurrPal is a compact physical desk companion — an expressive pixel-art cat on "
+    "a 128×64 OLED — that tracks your habits, guards your study sessions, and "
+    "responds to touchless mid-air gestures. No app. No account. No screen unlock."
+))
 
 
 # =============================================================================
-# SLIDE 2: THE PROBLEM
+# SLIDE 2 — THE PROBLEM
+# "Your productivity tool shouldn't become another distraction."
 # =============================================================================
 s2 = prs.slides.add_slide(BLANK)
 set_bg(s2)
-add_chrome(s2, 2, "01 · Problem Space", "Your phone is the distraction")
+add_chrome(s2, 2, "01 · Problem", "Your productivity tool shouldn't become another distraction.")
 
-prob_cards = [
-    ("Context-Switching Loop", "Opening a phone app to log a 5-second drink often turns into 20 minutes of social scrolling.", C_PINK),
-    ("High Friction on Desk", "Noisy popups break deep study flow, while physical buttons collect dust and require contact.", C_AMBER),
-    ("Invisible Micro-Habits", "Students forget hydration, 20-20-20 eye rests, and posture breaks without gentle ambient accountability.", C_SKY),
+# 3 problem statement cards — left column
+problems = [
+    ("Digital reminders create more screen time.",
+     "Every phone notification to log a habit or drink water risks a 20-minute scroll session. "
+     "The cure becomes the cause.",
+     C_CORAL),
+    ("Manual habit tracking is easy to abandon.",
+     "Paper journals and app checkboxes demand deliberate effort. Without gentle ambient nudges, "
+     "micro-habits vanish within days.",
+     C_GOLD),
+    ("Long study sessions encourage sedentary behaviour.",
+     "Students sit for hours without movement reminders. No passive tool silently monitors desk "
+     "presence and prompts posture breaks.",
+     C_SKY),
 ]
+py = 1.52
+for pt_title, pt_body, pt_col in problems:
+    # Accent strip
+    rect(s2, 0.60, py + 0.14, 0.07, 1.22, fill=pt_col, border=None)
+    c = rrect(s2, 0.60, py, 6.4, 1.52, fill=C_SURFACE, border=C_BORDER, radius=0.05)
+    tf = c.text_frame
+    tf.word_wrap = True
+    _tf_clear_margins(tf, l=0.28, t=0.16, r=0.18)
+    p1 = tf.paragraphs[0]
+    p1.text = pt_title
+    p1.font.name = FONT; p1.font.size = Pt(17); p1.font.bold = True
+    p1.font.color.rgb = pt_col; p1.space_after = Pt(5)
+    p2 = tf.add_paragraph()
+    p2.text = pt_body
+    p2.font.name = FONT; p2.font.size = Pt(13.5); p2.font.color.rgb = C_WHITE
+    py += 1.62
 
-py = 1.45
-for p_t, p_d, p_c in prob_cards:
-    pc = add_rounded_card(s2, 0.6, py, 6.05, 1.38, fill=C_SURFACE, border=C_BORDER)
-    accent_strip = s2.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.6), Inches(py + 0.16), Inches(0.08), Inches(1.06))
-    accent_strip.fill.solid()
-    accent_strip.fill.fore_color.rgb = p_c
-    accent_strip.line.fill.background()
-
-    ptf = pc.text_frame
-    ptf.word_wrap = True
-    ptf.margin_left = Inches(0.28)
-    ptf.margin_right = Inches(0.2)
-    ptf.margin_top = Inches(0.16)
-    p1 = ptf.paragraphs[0]
-    p1.text = p_t
-    p1.font.name = FONT
-    p1.font.size = Pt(18)
-    p1.font.bold = True
-    p1.font.color.rgb = p_c
-    p1.space_after = Pt(4)
-    p2 = ptf.add_paragraph()
-    p2.text = p_d
-    p2.font.name = FONT
-    p2.font.size = Pt(14.5)
-    p2.font.color.rgb = C_WHITE
-    py += 1.54
-
-# Bottom Insight Strip
-ins = add_rounded_card(s2, 0.6, 6.12, 6.05, 0.82, fill=C_SURFACE_ALT, border=C_AMBER, border_pt=1.3)
-itf = ins.text_frame
-itf.word_wrap = True
-itf.margin_left = Inches(0.22)
-itf.margin_top = Inches(0.14)
+# Design insight callout — bottom-left
+ins = rrect(s2, 0.60, 6.46, 6.4, 0.78,
+            fill=C_SURFACE_ALT, border=C_GOLD, border_pt=1.4, radius=0.05)
+itf = ins.text_frame; itf.word_wrap = True
+_tf_clear_margins(itf, l=0.22, t=0.14)
 pi = itf.paragraphs[0]
-pi.text = "DESIGN INSIGHT: Keep habit tracking off the phone — move feedback onto an ambient, silent physical pet."
-pi.font.name = FONT
-pi.font.size = Pt(13.5)
-pi.font.bold = True
-pi.font.color.rgb = C_AMBER
+pi.text = "INSIGHT:  Take habit accountability off the phone — deliver it through a silent ambient device."
+pi.font.name = FONT; pi.font.size = Pt(13); pi.font.bold = True
+pi.font.color.rgb = C_GOLD
 
-# Right Visual Container (aspect-ratio safe!)
-add_rounded_card(s2, 6.95, 1.45, 5.78, 5.49, fill=C_SURFACE, border=C_BORDER)
-add_picture_fit(s2, "images/01_problem.png", 7.12, 1.65, 5.44, 4.75)
-cap2 = s2.shapes.add_textbox(Inches(7.12), Inches(6.5), Inches(5.44), Inches(0.32))
-p_c2 = cap2.text_frame.paragraphs[0]
-p_c2.text = "Smartphone distraction breaks student flow  (Concept render)"
-p_c2.font.name = FONT
-p_c2.font.size = Pt(11.5)
-p_c2.font.color.rgb = C_MUTED
-p_c2.alignment = PP_ALIGN.CENTER
+# Right visual — problem photo
+rrect(s2, 7.22, 1.52, 5.52, 5.72, fill=C_SURFACE, border=C_BORDER, radius=0.05)
+add_picture_fit(s2, "images/01_problem.png", 7.38, 1.68, 5.20, 5.10)
+add_text(s2, 7.38, 6.78, 5.20, 0.28,
+         "Smartphone distraction breaks student deep-work flow  (concept render)",
+         size=11, color=C_MUTED, align=PP_ALIGN.CENTER)
 
-add_notes(
-    s2,
-    "Every time a student picks up their smartphone to check a timer or habit app, they invite distraction. Physical desk buttons are also easy to ignore. PurrPal solves this by taking habit logging, focus accountability, and break rewards completely off the smartphone."
-)
+add_notes(s2, (
+    "Three interlocking problems define the gap PurrPal fills. First: phone-based reminders "
+    "pull students back into the distraction engine. Second: tracking apps fail because they "
+    "require active engagement. Third: no passive ambient device monitors posture or sitting "
+    "time silently. All three are addressed by a small physical desk companion."
+))
 
 
 # =============================================================================
-# SLIDE 3: THE SOLUTION
+# SLIDE 3 — THE SOLUTION
+# "Meet the companion that keeps you on track."
 # =============================================================================
 s3 = prs.slides.add_slide(BLANK)
 set_bg(s3)
-add_chrome(s3, 3, "02 · Solution", "Meet PurrPal: calm ambient accountability")
+add_chrome(s3, 3, "02 · Solution", "Meet the companion that keeps you on track.")
 
-sol_items = [
-    ("Zero-Clutter Animated OLED", "128x64 display renders a clean 2-zone cat face (11 moods), custom name greeting & slim task bar.", C_SKY),
-    ("Touchless APDS-9960 Control", "Single wave logs habits (+10 XP), double wave flips views, hover pets, triple wave plays Fish Game.", C_MINT),
-    ("PIR Focus & Posture Sentinel", "Detects desk presence silently — triggers Cranky alert if you leave Study Mode or sit >50 min.", C_PINK),
-    ("Dual Offline + Cloud Ecosystem", "Self-hosted Wi-Fi 'PurrPal-Cat' (192.168.4.1) works offline; optional sync to PurrPal Studio on Vercel.", C_AMBER),
+# Left large product image — hero
+rrect(s3, 0.60, 1.52, 6.3, 5.5, fill=C_SURFACE, border=C_BORDER, radius=0.05)
+add_picture_fit(s3, "images/03_swipe.png", 0.76, 1.65, 5.98, 5.0)
+add_text(s3, 0.76, 6.70, 5.98, 0.28,
+         "Touchless mid-air gesture above desk OLED  (concept render)",
+         size=11, color=C_MUTED, align=PP_ALIGN.CENTER)
+
+# Right: 3 pillars
+pillars = [
+    ("SEE",
+     "Animated OLED expressions",
+     "An 8-bit pixel-art cat on a 128×64 OLED changes expression in real time — happy, curious, "
+     "cranky, celebrate — giving instant visual feedback without a phone.",
+     C_GOLD),
+    ("GESTURE",
+     "Touchless habit interaction",
+     "A single mid-air wave over the APDS-9960 optical sensor logs a habit and rewards +10 XP. "
+     "No button press. No screen unlock. No context-switch.",
+     C_MINT),
+    ("SENSE",
+     "Passive desk-presence detection",
+     "A PIR motion sensor detects whether you are at your desk. If you leave mid-session, PurrPal "
+     "turns cranky. When you return, it smiles again — silent accountability.",
+     C_SKY),
 ]
+py = 1.52
+for p_icon, p_head, p_body, p_col in pillars:
+    c = rrect(s3, 7.12, py, 5.62, 1.72,
+              fill=C_SURFACE, border=p_col, border_pt=1.4, radius=0.06)
+    tf = c.text_frame; tf.word_wrap = True
+    _tf_clear_margins(tf, l=0.22, t=0.16)
+    # Icon + heading on one line
+    p1 = tf.paragraphs[0]
+    p1.text = f"{p_icon}  —  {p_head}"
+    p1.font.name = FONT; p1.font.size = Pt(17); p1.font.bold = True
+    p1.font.color.rgb = p_col; p1.space_after = Pt(5)
+    p2 = tf.add_paragraph()
+    p2.text = p_body
+    p2.font.name = FONT; p2.font.size = Pt(13); p2.font.color.rgb = C_WHITE
+    py += 1.86
 
-sy = 1.42
-for s_t, s_d, s_c in sol_items:
-    sc = add_rounded_card(s3, 0.6, sy, 6.05, 1.24, fill=C_SURFACE, border=C_BORDER)
-    dot = s3.shapes.add_shape(MSO_SHAPE.OVAL, Inches(0.8), Inches(sy + 0.24), Inches(0.18), Inches(0.18))
-    dot.fill.solid()
-    dot.fill.fore_color.rgb = s_c
-    dot.line.fill.background()
+# 3-step user journey strip
+journey = rrect(s3, 7.12, 6.44, 5.62, 0.80,
+                fill=C_SURFACE_ALT, border=C_GOLD, border_pt=1.2, radius=0.05)
+jtf = journey.text_frame; jtf.word_wrap = True
+_tf_clear_margins(jtf, l=0.18, t=0.16)
+pj = jtf.paragraphs[0]
+pj.text = "Sit at desk  →  Wave to log a habit  →  Watch PurrPal respond"
+pj.font.name = FONT; pj.font.size = Pt(14); pj.font.bold = True
+pj.font.color.rgb = C_WHITE
 
-    stf = sc.text_frame
-    stf.word_wrap = True
-    stf.margin_left = Inches(0.55)
-    stf.margin_right = Inches(0.2)
-    stf.margin_top = Inches(0.14)
-    p1 = stf.paragraphs[0]
-    p1.text = s_t
-    p1.font.name = FONT
-    p1.font.size = Pt(17)
-    p1.font.bold = True
-    p1.font.color.rgb = s_c
-    p1.space_after = Pt(3)
-    p2 = stf.add_paragraph()
-    p2.text = s_d
-    p2.font.name = FONT
-    p2.font.size = Pt(13.5)
-    p2.font.color.rgb = C_WHITE
-    sy += 1.38
-
-add_rounded_card(s3, 6.95, 1.42, 5.78, 5.4, fill=C_SURFACE, border=C_BORDER)
-add_picture_fit(s3, "images/03_swipe.png", 7.12, 1.62, 5.44, 4.68)
-cap3 = s3.shapes.add_textbox(Inches(7.12), Inches(6.42), Inches(5.44), Inches(0.32))
-p_c3 = cap3.text_frame.paragraphs[0]
-p_c3.text = "Touchless hand swipe interaction above desk OLED  (Concept render)"
-p_c3.font.name = FONT
-p_c3.font.size = Pt(11.5)
-p_c3.font.color.rgb = C_MUTED
-p_c3.alignment = PP_ALIGN.CENTER
-
-add_notes(
-    s3,
-    "PurrPal sits calmly beside your laptop. Its OLED face reacts to your hydration, study focus, and presence. You never need to touch greasy buttons or unlock your phone: just wave in mid-air to check off habits, pet the cat, or launch a 20-second break game."
-)
+add_notes(s3, (
+    "PurrPal sits quietly on the desk beside your laptop. It sees you through PIR, responds to "
+    "mid-air waves through APDS-9960, and shows emotional feedback on a monochrome OLED. "
+    "Three capabilities — See, Gesture, Sense — form a closed loop of ambient accountability."
+))
 
 
 # =============================================================================
-# SLIDE 4: EXPRESSIVE OLED COMPANION (Visual 06_moods.png + 11 States)
+# SLIDE 4 — HARDWARE ARCHITECTURE
+# "Small hardware. Intelligent interaction."
 # =============================================================================
 s4 = prs.slides.add_slide(BLANK)
 set_bg(s4)
-add_chrome(s4, 4, "03 · Personality Engine", "11-state emotive finite state machine")
+add_chrome(s4, 4, "03 · Hardware", "Small hardware. Intelligent interaction.")
 
-# Top Hero Visual: 06_moods.png unstretched!
-add_rounded_card(s4, 0.6, 1.38, 12.13, 3.65, fill=RGBColor(7, 14, 22), border=C_SKY, border_pt=1.2)
-add_picture_fit(s4, "images/06_moods.png", 0.75, 1.46, 11.83, 3.48)
+# Left: Breadboard photograph
+rrect(s4, 0.60, 1.52, 7.1, 4.3, fill=C_SURFACE, border=C_BORDER, radius=0.05)
+add_picture_fit(s4, "images/esp8266_breadboard_wiring_diagram.jpg", 0.72, 1.60, 6.86, 4.0)
+add_text(s4, 0.72, 5.60, 6.86, 0.28,
+         "NodeMCU ESP-12E  ·  0.96\" OLED  ·  APDS-9960  ·  PIR HC-SR501  ·  Active Buzzer",
+         size=10.5, color=C_SLATE, align=PP_ALIGN.CENTER)
 
-# Bottom 4 State Group Cards (aligned under visual)
-mood_groups = [
-    ("Positive & Reward", "Happy · Curious · Excited · Wink\nLove (<3) · Celebrate (100%)", C_MINT),
-    ("Personal Self-Intro", "Custom name via Portal / Studio\nWaves paw: \"HI! I'M MOCHI!\"", C_AMBER),
-    ("Study & Cranky Guard", "Study Mode: Glasses + Countdown\nCranky >_< if PIR sees you leave!", C_PINK),
-    ("Ambient Wellness", "Thirsty cup nudge on backlog\nSleepy loaf zZZ after 30s idle", C_SKY),
+# Architecture type badges (left-bottom)
+hw_tags = [
+    ("I²C SHARED BUS", "0x3C OLED + 0x39 APDS on D1/D2", C_SKY),
+    ("EEPROM STORAGE",  "Habits, Bond XP & name persist offline", C_MINT),
 ]
-mx = 0.6
-for mg_t, mg_d, mg_c in mood_groups:
-    mc = add_rounded_card(s4, mx, 5.22, 2.88, 1.65, fill=C_SURFACE, border=mg_c, border_pt=1.2)
-    mtf = mc.text_frame
-    mtf.word_wrap = True
-    mtf.margin_left = mtf.margin_right = Inches(0.18)
-    mtf.margin_top = Inches(0.18)
-    p1 = mtf.paragraphs[0]
-    p1.text = mg_t
-    p1.font.name = FONT
-    p1.font.size = Pt(16)
-    p1.font.bold = True
-    p1.font.color.rgb = mg_c
-    p1.space_after = Pt(8)
-    p2 = mtf.add_paragraph()
-    p2.text = mg_d
-    p2.font.name = FONT
-    p2.font.size = Pt(13)
-    p2.font.color.rgb = C_WHITE
-    mx += 3.08
+hx = 0.60
+for ht, hd, hc in hw_tags:
+    hp = rrect(s4, hx, 6.0, 3.46, 0.80,
+               fill=C_SURFACE_ALT, border=hc, border_pt=1.0, radius=0.05)
+    htf = hp.text_frame; htf.word_wrap = True
+    _tf_clear_margins(htf, l=0.16, t=0.12)
+    ph1 = htf.paragraphs[0]
+    ph1.text = ht; ph1.font.name = FONT; ph1.font.size = Pt(12)
+    ph1.font.bold = True; ph1.font.color.rgb = hc; ph1.space_after = Pt(3)
+    ph2 = htf.add_paragraph()
+    ph2.text = hd; ph2.font.name = FONT; ph2.font.size = Pt(11.5)
+    ph2.font.color.rgb = C_WHITE
+    hx += 3.70
 
-add_notes(
-    s4,
-    "Our 11-state Finite State Machine gives PurrPal real personality on a monochrome 128x64 OLED. Moods cover everyday happiness, petting love hearts, custom-named self-introductions, Study Mode focus glasses, cranky alerts when you abandon your study chair, and cozy sleepy naps when the desk is empty."
-)
+# Right: Verified Pin Map
+rrect(s4, 7.90, 1.52, 4.84, 5.72, fill=C_SURFACE, border=C_BORDER, radius=0.05)
 
+add_text(s4, 8.10, 1.60, 4.44, 0.34,
+         "GPIO PIN MAPPING", size=12, bold=True, color=C_GOLD)
 
-# =============================================================================
-# SLIDE 5: TOUCHLESS APDS-9960 GESTURE MATRIX
-# =============================================================================
-s5 = prs.slides.add_slide(BLANK)
-set_bg(s5)
-add_chrome(s5, 5, "04 · Touchless Sensing", "Zero buttons — pure mid-air APDS-9960 control")
+pin_tbl = s4.shapes.add_table(
+    7, 3, Inches(8.10), Inches(2.00), Inches(4.44), Inches(3.10)
+).table
+pin_tbl.columns[0].width = Inches(0.76)
+pin_tbl.columns[1].width = Inches(1.28)
+pin_tbl.columns[2].width = Inches(2.40)
 
-# Left Table: All 5 Gestures cleanly formatted
-g_table_card = add_rounded_card(s5, 0.6, 1.42, 7.6, 5.38, fill=C_SURFACE, border=C_BORDER)
-tbl_shape = s5.shapes.add_table(6, 3, Inches(0.8), Inches(1.62), Inches(7.2), Inches(4.95))
-gt = tbl_shape.table
-gt.columns[0].width = Inches(1.85)
-gt.columns[1].width = Inches(1.85)
-gt.columns[2].width = Inches(3.50)
-
-g_headers = ["Gesture", "Hand Motion", "System Action"]
-g_rows = [
-    ["1x Quick Wave", "1 pass (60-600 ms)", "Logs +1 habit, +10 XP & Winks"],
-    ["2x Double Wave", "2 passes (0.25-1.1 s)", "Flips Cat View <-> Habits Dashboard"],
-    ["3x Triple Wave", "3 rapid waves", "Launches 20s 'Catch the Treat' Game"],
-    ["Short Palm Hover", "Hold ~0.7 - 1.7 s", "Touchless Pet: Love (<3) & +5 XP"],
-    ["Long Palm Cover", "Cover > 1.8 s (1.5s game)", "Peek-a-Boo Sleep / Exit Fish Game"],
-]
-
-for ci, ht in enumerate(g_headers):
-    cell = gt.cell(0, ci)
-    cell.vertical_anchor = MSO_ANCHOR.MIDDLE
-    cell.fill.solid()
-    cell.fill.fore_color.rgb = RGBColor(16, 28, 60)
-    p = cell.text_frame.paragraphs[0]
-    p.text = ht
-    p.font.name = FONT
-    p.font.size = Pt(14)
-    p.font.bold = True
-    p.font.color.rgb = C_AMBER
-
-for ri, row in enumerate(g_rows):
-    for ci, val in enumerate(row):
-        cell = gt.cell(ri + 1, ci)
-        cell.vertical_anchor = MSO_ANCHOR.MIDDLE
-        cell.fill.solid()
-        cell.fill.fore_color.rgb = C_SURFACE_ALT if ri % 2 == 0 else C_SURFACE
-        p = cell.text_frame.paragraphs[0]
-        p.text = val
-        p.font.name = FONT
-        p.font.size = Pt(13)
-        p.font.bold = (ci == 0)
-        p.font.color.rgb = C_MINT if ci == 0 else C_WHITE
-
-# Right Panel: Engineering Reliability Highlights
-eng_cards = [
-    ("Auto-Gain Calibration", "On boot, APDS-9960 cycles 4x -> 16x -> 64x ALS gain so shadow waves work in sunlit labs or dim hostels.", C_SKY),
-    ("Dual IR + Light Engine", "Combines Clear Light shadow (CDATAL) with reflected IR Proximity (PDATA) for smooth height tracking.", C_MINT),
-    ("Non-Blocking millis()", "Zero delay() loops in main executive loop(): OLED 30 FPS + Wi-Fi AP + Cloud Sync stay instant.", C_AMBER),
-]
-ey = 1.42
-for et, ed, ec in eng_cards:
-    rc = add_rounded_card(s5, 8.45, ey, 4.28, 1.68, fill=C_SURFACE, border=ec, border_pt=1.2)
-    rtf = rc.text_frame
-    rtf.word_wrap = True
-    rtf.margin_left = rtf.margin_right = Inches(0.22)
-    rtf.margin_top = Inches(0.18)
-    p1 = rtf.paragraphs[0]
-    p1.text = et
-    p1.font.name = FONT
-    p1.font.size = Pt(16)
-    p1.font.bold = True
-    p1.font.color.rgb = ec
-    p1.space_after = Pt(6)
-    p2 = rtf.add_paragraph()
-    p2.text = ed
-    p2.font.name = FONT
-    p2.font.size = Pt(13)
-    p2.font.color.rgb = C_WHITE
-    ey += 1.85
-
-add_notes(
-    s5,
-    "Our optical gesture stack uses dual ambient shadow sensing plus reflected IR proximity on the APDS-9960. Auto-gain calibration on startup adjusts from 4x to 64x so room brightness never breaks detection. Three quick waves even start a break mini-game hands-free!"
-)
-
-
-# =============================================================================
-# SLIDE 6: REAL BREADBOARD HARDWARE & PIN ARCHITECTURE
-# =============================================================================
-s6 = prs.slides.add_slide(BLANK)
-set_bg(s6)
-add_chrome(s6, 6, "05 · Hardware Architecture", "Frugal lab-built ESP8266 breadboard prototype")
-
-# Left: Stunning Breadboard Render (1376x768 16:9 exact fit!)
-add_rounded_card(s6, 0.6, 1.42, 7.35, 4.55, fill=C_SURFACE, border=C_BORDER)
-add_picture_fit(s6, "images/esp8266_breadboard_wiring_diagram.jpg", 0.72, 1.54, 7.11, 4.0)
-cap6 = s6.shapes.add_textbox(Inches(0.72), Inches(5.6), Inches(7.11), Inches(0.28))
-p_c6 = cap6.text_frame.paragraphs[0]
-p_c6.text = "NodeMCU ESP-12E · 0.96\" OLED · APDS-9960 · PIR Sensor · Pushbutton  (Silent Muted Mode)"
-p_c6.font.name = FONT
-p_c6.font.size = Pt(11)
-p_c6.font.color.rgb = C_SLATE
-p_c6.alignment = PP_ALIGN.CENTER
-
-# Bottom-left Quick Stats strip
-hw_pills = [
-    ("I2C SHARED BUS", "0x3C OLED + 0x39 APDS on D1/D2", C_SKY),
-    ("EEPROM PERSISTENCE", "Saves habits, Bond XP, name & Wi-Fi", C_MINT),
-]
-hx = 0.6
-for ht, hd, hc in hw_pills:
-    hp = add_rounded_card(s6, hx, 6.1, 3.6, 0.85, fill=C_SURFACE_ALT, border=hc, border_pt=1.0)
-    htf = hp.text_frame
-    htf.word_wrap = True
-    htf.margin_left = Inches(0.16)
-    htf.margin_top = Inches(0.1)
-    p1 = htf.paragraphs[0]
-    p1.text = ht
-    p1.font.name = FONT
-    p1.font.size = Pt(12)
-    p1.font.bold = True
-    p1.font.color.rgb = hc
-    p2 = htf.add_paragraph()
-    p2.text = hd
-    p2.font.name = FONT
-    p2.font.size = Pt(11.5)
-    p2.font.color.rgb = C_WHITE
-    hx += 3.75
-
-# Right: Verified Pin Map Table + Firmware Modules Box
-add_rounded_card(s6, 8.15, 1.42, 4.58, 5.53, fill=C_SURFACE, border=C_BORDER)
-pin_tbl = s6.shapes.add_table(7, 3, Inches(8.35), Inches(1.62), Inches(4.18), Inches(3.25)).table
-pin_tbl.columns[0].width = Inches(0.75)
-pin_tbl.columns[1].width = Inches(1.30)
-pin_tbl.columns[2].width = Inches(2.13)
-
-p_headers = ["Pin", "Signal", "Connected Module"]
+p_hdr  = ["Pin", "Signal", "Connected Module"]
 p_rows = [
-    ["D1", "GPIO 5 (SCL)", "OLED & APDS-9960"],
-    ["D2", "GPIO 4 (SDA)", "OLED & APDS-9960"],
-    ["D0", "GPIO 16", "PIR Motion Sentinel"],
-    ["D6", "GPIO 12", "APDS Gesture INT"],
-    ["D7", "GPIO 13", "Tactile Button (Pullup)"],
-    ["Wi-Fi", "AP + STA", "192.168.4.1 & Vercel"],
+    ["D1", "GPIO 5 (SCL)", "OLED (0x3C) & APDS-9960 (0x39)"],
+    ["D2", "GPIO 4 (SDA)", "OLED (0x3C) & APDS-9960 (0x39)"],
+    ["D0", "GPIO 16",      "PIR HC-SR501 — desk presence"],
+    ["D6", "GPIO 12",      "APDS-9960 Interrupt (INT)"],
+    ["D7", "GPIO 13",      "Tactile button — silent override"],
+    ["D8", "GPIO 15",      "Active buzzer — alerts & audio"],
 ]
-
-for ci, ht in enumerate(p_headers):
+for ci, h in enumerate(p_hdr):
     cell = pin_tbl.cell(0, ci)
+    cell.fill.solid(); cell.fill.fore_color.rgb = C_HEADER_BG
     cell.vertical_anchor = MSO_ANCHOR.MIDDLE
-    cell.fill.solid()
-    cell.fill.fore_color.rgb = RGBColor(16, 28, 60)
-    p = cell.text_frame.paragraphs[0]
-    p.text = ht
-    p.font.name = FONT
-    p.font.size = Pt(12)
-    p.font.bold = True
-    p.font.color.rgb = C_AMBER
+    p  = cell.text_frame.paragraphs[0]
+    p.text = h; p.font.name = FONT; p.font.size = Pt(12)
+    p.font.bold = True; p.font.color.rgb = C_GOLD
 
 for ri, row in enumerate(p_rows):
     for ci, val in enumerate(row):
         cell = pin_tbl.cell(ri + 1, ci)
-        cell.vertical_anchor = MSO_ANCHOR.MIDDLE
         cell.fill.solid()
         cell.fill.fore_color.rgb = C_SURFACE_ALT if ri % 2 == 0 else C_SURFACE
-        p = cell.text_frame.paragraphs[0]
-        p.text = val
-        p.font.name = FONT
-        p.font.size = Pt(11.5)
+        cell.vertical_anchor = MSO_ANCHOR.MIDDLE
+        p  = cell.text_frame.paragraphs[0]
+        p.text = val; p.font.name = FONT; p.font.size = Pt(11)
         p.font.bold = (ci == 0)
-        p.font.color.rgb = C_AMBER if ci == 0 else C_WHITE
+        p.font.color.rgb = C_GOLD if ci == 0 else C_WHITE
 
-mod_box = add_rounded_card(s6, 8.35, 5.05, 4.18, 1.72, fill=C_SURFACE_ALT, border=C_SKY, border_pt=1.0)
-mtf = mod_box.text_frame
-mtf.word_wrap = True
-mtf.margin_left = mtf.margin_right = Inches(0.18)
-mtf.margin_top = Inches(0.14)
-pm1 = mtf.paragraphs[0]
-pm1.text = "MODULAR C++ HEADER ARCHITECTURE"
-pm1.font.name = FONT
-pm1.font.size = Pt(12)
-pm1.font.bold = True
-pm1.font.color.rgb = C_SKY
-pm1.space_after = Pt(6)
-pm2 = mtf.add_paragraph()
-pm2.text = "PurrPal.ino coordinates 11 clean headers:\nconfig.h · display.h · cat.h · animations.h · gestures.h · motion.h · game.h · tasks.h · companion.h · webportal.h"
-pm2.font.name = FONT
-pm2.font.size = Pt(11.5)
-pm2.font.color.rgb = C_WHITE
-
-add_notes(
-    s6,
-    "Here is the verified breadboard wiring and modular firmware layout. Everything shares a compact ESP8266 NodeMCU: I2C on D1/D2 drives both the OLED and APDS-9960, D0 reads the PIR motion sensor, and D7 provides a fallback tactile button. Firmware is cleanly decoupled into 11 single-purpose headers."
+# Firmware architecture note
+fw_box = rrect(s4, 8.10, 5.26, 4.44, 1.78,
+               fill=C_SURFACE_ALT, border=C_SKY, border_pt=1.0, radius=0.05)
+fwtf = fw_box.text_frame; fwtf.word_wrap = True
+_tf_clear_margins(fwtf, l=0.18, t=0.14)
+pfw1 = fwtf.paragraphs[0]
+pfw1.text = "MODULAR FIRMWARE ARCHITECTURE"
+pfw1.font.name = FONT; pfw1.font.size = Pt(12); pfw1.font.bold = True
+pfw1.font.color.rgb = C_SKY; pfw1.space_after = Pt(5)
+pfw2 = fwtf.add_paragraph()
+pfw2.text = (
+    "11 clean C++ header modules coordinate from PurrPal.ino:\n"
+    "config · display · cat · animations · gestures · motion\n"
+    "game · tasks · companion · webportal · wifi"
 )
+pfw2.font.name = FONT; pfw2.font.size = Pt(11.5); pfw2.font.color.rgb = C_WHITE
+
+add_notes(s4, (
+    "The hardware bill of materials is entirely drawn from lab inventory — zero personal cost. "
+    "ESP8266 NodeMCU is the central controller. I²C on D1/D2 connects both the SSD1306 OLED "
+    "and APDS-9960 to a single two-wire bus. PIR on D0 handles desk presence. D6 receives the "
+    "APDS interrupt. D7 provides a physical override button. D8 drives the buzzer. Firmware "
+    "is split into 11 single-responsibility C++ header files for clean separation of concerns."
+))
 
 
 # =============================================================================
-# SLIDE 7: SIGNATURE FEATURES WITH NATIVE OLED SCREEN MOCKUPS
+# SLIDE 5 — INTERACTION & INTELLIGENCE
+# "Every gesture creates a response."
+# =============================================================================
+s5 = prs.slides.add_slide(BLANK)
+set_bg(s5)
+add_chrome(s5, 5, "04 · Interaction", "Every gesture creates a response.")
+
+# Left: Gesture table
+rrect(s5, 0.60, 1.52, 7.5, 4.72, fill=C_SURFACE, border=C_BORDER, radius=0.05)
+add_text(s5, 0.80, 1.60, 7.1, 0.34,
+         "TOUCHLESS GESTURE CONTROL — APDS-9960", size=12, bold=True, color=C_GOLD)
+
+g_tbl = s5.shapes.add_table(
+    6, 3, Inches(0.80), Inches(2.00), Inches(7.10), Inches(4.0)
+).table
+g_tbl.columns[0].width = Inches(1.90)
+g_tbl.columns[1].width = Inches(1.80)
+g_tbl.columns[2].width = Inches(3.40)
+
+g_hdr  = ["Gesture", "Hand Motion", "Result"]
+g_rows = [
+    ["Swipe UP",        "1 upward pass", "Log habit · +10 XP · cat Winks"],
+    ["Swipe RIGHT",     "1 right pass",  "Next habit in task list"],
+    ["Swipe LEFT",      "1 left pass",   "Previous habit in task list"],
+    ["Hover CLOSE",     "Hold 0.7–1.7 s","Pet / silence alert · Love ♥ · +5 XP"],
+    ["Palm COVER",      "Cover > 1.5 s", "Peek-a-Boo sleep / exit game"],
+]
+for ci, h in enumerate(g_hdr):
+    cell = g_tbl.cell(0, ci)
+    cell.fill.solid(); cell.fill.fore_color.rgb = C_HEADER_BG
+    cell.vertical_anchor = MSO_ANCHOR.MIDDLE
+    p = cell.text_frame.paragraphs[0]
+    p.text = h; p.font.name = FONT; p.font.size = Pt(13.5)
+    p.font.bold = True; p.font.color.rgb = C_GOLD
+
+for ri, row in enumerate(g_rows):
+    for ci, val in enumerate(row):
+        cell = g_tbl.cell(ri + 1, ci)
+        cell.fill.solid()
+        cell.fill.fore_color.rgb = C_SURFACE_ALT if ri % 2 == 0 else C_SURFACE
+        cell.vertical_anchor = MSO_ANCHOR.MIDDLE
+        p = cell.text_frame.paragraphs[0]
+        p.text = val; p.font.name = FONT; p.font.size = Pt(12.5)
+        p.font.bold = (ci == 0)
+        p.font.color.rgb = C_MINT if ci == 0 else C_WHITE
+
+# millis() firmware note
+fw_note = rrect(s5, 0.60, 6.38, 7.50, 0.86,
+                fill=C_SURFACE_ALT, border=C_MINT, border_pt=1.0, radius=0.05)
+fntf = fw_note.text_frame; fntf.word_wrap = True
+_tf_clear_margins(fntf, l=0.18, t=0.14)
+pfn = fntf.paragraphs[0]
+pfn.text = (
+    "NON-BLOCKING FIRMWARE:  Zero delay() calls — millis()-based cooperative scheduler keeps "
+    "OLED at ~30 FPS, gesture polling, PIR sensing, Wi-Fi AP, and buzzer all running in parallel."
+)
+pfn.font.name = FONT; pfn.font.size = Pt(12.5); pfn.font.bold = True
+pfn.font.color.rgb = C_MINT
+
+# Right: 7 emotional states shown as OLED bezels in 2-column grid
+add_text(s5, 8.26, 1.56, 4.47, 0.34,
+         "7 EMOTIONAL STATES", size=12, bold=True, color=C_GOLD)
+
+# Full moods image strip
+rrect(s5, 8.26, 1.96, 4.47, 2.60, fill=C_OLED_BG, border=C_SKY, border_pt=1.2, radius=0.04)
+add_picture_fit(s5, "images/06_moods.png", 8.30, 2.00, 4.39, 2.52)
+
+# State legend cards (2×2 grid)
+mood_legend = [
+    ("Happy · Curious · Excited",   "Positive engagement states",     C_MINT),
+    ("Cranky · Thirsty",            "Accountability alerts",           C_CORAL),
+    ("Celebrate",                   "Daily target achieved",           C_GOLD),
+    ("Sleepy",                      "Desk vacant — idle rest mode",    C_SKY),
+]
+mx_start = 8.26
+my = 4.68
+for idx, (mt, mb, mc) in enumerate(mood_legend):
+    mx = mx_start if idx % 2 == 0 else mx_start + 2.30
+    if idx % 2 == 0 and idx > 0:
+        my += 1.08
+    mc_card = rrect(s5, mx, my, 2.14, 0.98,
+                    fill=C_SURFACE, border=mc, border_pt=1.0, radius=0.05)
+    mctf = mc_card.text_frame; mctf.word_wrap = True
+    _tf_clear_margins(mctf, l=0.14, t=0.12)
+    pm1 = mctf.paragraphs[0]
+    pm1.text = mt; pm1.font.name = FONT; pm1.font.size = Pt(12.5)
+    pm1.font.bold = True; pm1.font.color.rgb = mc; pm1.space_after = Pt(3)
+    pm2 = mctf.add_paragraph()
+    pm2.text = mb; pm2.font.name = FONT; pm2.font.size = Pt(11.5)
+    pm2.font.color.rgb = C_WHITE
+
+add_notes(s5, (
+    "Four directional gestures map to core habit actions: up to log, right/left to navigate, "
+    "hover to pet. The firmware uses a 7-state finite state machine for mood management. "
+    "No delay() calls — everything runs on millis() cooperative scheduling so OLED animation, "
+    "gesture sensing, PIR, Wi-Fi, and buzzer all operate concurrently."
+))
+
+
+# =============================================================================
+# SLIDE 6 — LIVE DEMONSTRATION
+# "See PurrPal in action."
+# =============================================================================
+s6 = prs.slides.add_slide(BLANK)
+set_bg(s6)
+add_chrome(s6, 6, "05 · Demonstration", "See PurrPal in action.")
+
+# 3 demo steps — large cards
+demo_steps = [
+    ("01", "Sit at the desk.",
+     "PIR motion sensor detects your presence and transitions PurrPal from Sleepy to Curious. "
+     "The cat wakes up, looks around, and greets you with an alert animation.",
+     C_GOLD),
+    ("02", "Swipe upward to log a habit.",
+     "A single mid-air upward swipe over the APDS-9960 sensor logs the current habit, "
+     "awards +10 XP, and triggers a brief Wink expression on the OLED.",
+     C_MINT),
+    ("03", "Watch PurrPal respond.",
+     "The habit counter increments on the OLED task bar. Reach the daily target and "
+     "PurrPal celebrates with a Celebrate animation and a short buzzer tone.",
+     C_SKY),
+]
+dx = 0.60
+for ds_num, ds_title, ds_body, ds_col in demo_steps:
+    dc = rrect(s6, dx, 1.52, 3.90, 3.80,
+               fill=C_SURFACE, border=ds_col, border_pt=1.8, radius=0.07)
+    dctf = dc.text_frame; dctf.word_wrap = True
+    _tf_clear_margins(dctf, l=0.24, t=0.22, r=0.20)
+    p1 = dctf.paragraphs[0]
+    p1.text = ds_num; p1.font.name = FONT; p1.font.size = Pt(44)
+    p1.font.bold = True; p1.font.color.rgb = ds_col; p1.space_after = Pt(6)
+    p2 = dctf.add_paragraph()
+    p2.text = ds_title; p2.font.name = FONT; p2.font.size = Pt(20)
+    p2.font.bold = True; p2.font.color.rgb = C_WHITE; p2.space_after = Pt(10)
+    p3 = dctf.add_paragraph()
+    p3.text = ds_body; p3.font.name = FONT; p3.font.size = Pt(13.5)
+    p3.font.color.rgb = C_SLATE
+    if dx < 7:
+        # Arrow between steps
+        add_text(s6, dx + 3.90, 3.10, 0.32, 0.46,
+                 "→", size=28, bold=True, color=C_GOLD, align=PP_ALIGN.CENTER)
+    dx += 4.22
+
+# OLED live mockup during demo
+oled_demo = rrect(s6, 0.60, 5.52, 5.80, 1.70,
+                  fill=C_SURFACE, border=C_GOLD, border_pt=1.4, radius=0.06)
+oled_dectf = oled_demo.text_frame; oled_dectf.word_wrap = True
+_tf_clear_margins(oled_dectf, l=0.20, t=0.16)
+pod1 = oled_dectf.paragraphs[0]
+pod1.text = "WHAT JUDGES SEE ON THE OLED:"
+pod1.font.name = FONT; pod1.font.size = Pt(12); pod1.font.bold = True
+pod1.font.color.rgb = C_GOLD; pod1.space_after = Pt(5)
+pod2 = oled_dectf.add_paragraph()
+pod2.text = "Sleepy cat → PIR triggers Curious greeting → wave → Wink + counter increments → Celebrate on target"
+pod2.font.name = FONT; pod2.font.size = Pt(13.5); pod2.font.color.rgb = C_WHITE
+
+# Access channels
+access = rrect(s6, 6.62, 5.52, 6.11, 1.70,
+               fill=C_SURFACE_ALT, border=C_SKY, border_pt=1.2, radius=0.06)
+acctf = access.text_frame; acctf.word_wrap = True
+_tf_clear_margins(acctf, l=0.20, t=0.16)
+pa1 = acctf.paragraphs[0]
+pa1.text = "LIVE ACCESS:"
+pa1.font.name = FONT; pa1.font.size = Pt(12); pa1.font.bold = True
+pa1.font.color.rgb = C_SKY; pa1.space_after = Pt(6)
+pa2 = acctf.add_paragraph()
+pa2.text = "Hardware portal:  Connect to Wi-Fi \"PurrPal-Cat\"  →  192.168.4.1"
+pa2.font.name = FONT; pa2.font.size = Pt(13.5); pa2.font.color.rgb = C_WHITE
+pa2.space_after = Pt(4)
+pa3 = acctf.add_paragraph()
+pa3.text = "Web simulator:  purrpal-studio.vercel.app"
+pa3.font.name = FONT; pa3.font.size = Pt(13.5); pa3.font.bold = True
+pa3.font.color.rgb = C_MINT
+
+add_notes(s6, (
+    "Live demo flow — 90 seconds: First, place PurrPal on the desk and let judges see the OLED "
+    "wake from Sleepy to Curious as the PIR detects motion. Second, make one upward swipe and "
+    "point to the wink animation and XP counter. Third, reach the habit target and show Celebrate. "
+    "Backup: open purrpal-studio.vercel.app on any phone browser for the full simulator."
+))
+
+
+# =============================================================================
+# SLIDE 7 — ERGONOMICS, PRIVACY & IMPACT
+# "Designed around people, not notifications."
 # =============================================================================
 s7 = prs.slides.add_slide(BLANK)
 set_bg(s7)
-add_chrome(s7, 7, "06 · Smart Companion Modes", "Personalized greeting, study guard & studio sync")
+add_chrome(s7, 7, "06 · Design Principles", "Designed around people, not notifications.")
 
-cols_s7 = [
-    (
-        "0.6",
-        "Custom Name & Wave Intro",
-        C_AMBER,
-        "HI! I'M MOCHI!",
-        ["( ^ . ^ )/", ""],
-        "SAVED IN EEPROM",
-        "Set any companion name offline via 192.168.4.1 or Web Studio -> PurrPal waves & greets you on the OLED."
-    ),
-    (
-        "4.7",
-        "Study Timer + PIR Guard",
-        C_PINK,
-        "STUDY  24:35",
-        ["( > _ < ) !", "AWAY > 10s!"],
-        "FOCUS: CRANKY!",
-        "Start 25m or 20s focus sprint with glasses + progress bar. Leaving your desk (>10s) turns PurrPal Cranky!"
-    ),
-    (
-        "8.8",
-        "Offline AP + Vercel Studio",
-        C_MINT,
-        "DASHBOARD  6/18",
-        ["WATER  [###  ]", "EYE    [##   ]"],
-        "PORTAL + CLOUD",
-        "Captive portal 'PurrPal-Cat' edits OLED tasks & Bond XP offline — or mirrors live to purrpal-studio.vercel.app."
-    ),
+# Top visual (ergonomics / focus image)
+rrect(s7, 0.60, 1.52, 5.60, 3.50, fill=C_SURFACE, border=C_BORDER, radius=0.05)
+add_picture_fit(s7, "images/05_ergonomics.png", 0.72, 1.60, 5.36, 3.26)
+add_text(s7, 0.72, 5.08, 5.36, 0.28,
+         "Focused work vs prolonged sitting — silent ambient accountability  (concept render)",
+         size=11, color=C_MUTED, align=PP_ALIGN.CENTER)
+
+# 3 principle cards — right column
+principles = [
+    ("Offline-First. Zero Accounts.",
+     "All habit data, Bond XP, and the companion name are stored in EEPROM on the device itself. "
+     "Connecting to Wi-Fi \"PurrPal-Cat\" opens a local portal at 192.168.4.1 — no internet required.",
+     C_MINT),
+    ("Configurable Sitting Reminder.",
+     "PurrPal's sitting threshold is a user-adjustable design parameter (default: 50 minutes). "
+     "It is an ergonomic reminder — not a medical prescription.",
+     C_GOLD),
+    ("Personal Data Stays Local.",
+     "No cloud account, no personal data upload. The optional Vercel Studio sync is a "
+     "simulator and task editor — not a data collection service.",
+     C_SKY),
 ]
+py = 1.52
+for pri_title, pri_body, pri_col in principles:
+    c = rrect(s7, 6.42, py, 6.31, 1.70,
+              fill=C_SURFACE, border=pri_col, border_pt=1.4, radius=0.06)
+    tf = c.text_frame; tf.word_wrap = True
+    _tf_clear_margins(tf, l=0.22, t=0.18, r=0.18)
+    p1 = tf.paragraphs[0]
+    p1.text = pri_title; p1.font.name = FONT; p1.font.size = Pt(16)
+    p1.font.bold = True; p1.font.color.rgb = pri_col; p1.space_after = Pt(5)
+    p2 = tf.add_paragraph()
+    p2.text = pri_body; p2.font.name = FONT; p2.font.size = Pt(13); p2.font.color.rgb = C_WHITE
+    py += 1.84
 
-for cx_str, c_title, c_col, oled_hdr, oled_face, oled_foot, c_desc in cols_s7:
-    cx = float(cx_str)
-    add_rounded_card(s7, cx, 1.42, 3.93, 5.45, fill=C_SURFACE, border=c_col, border_pt=1.3)
+# Bottom left impact summary
+impact = rrect(s7, 0.60, 5.44, 5.60, 1.80,
+               fill=C_SURFACE_ALT, border=C_CORAL, border_pt=1.2, radius=0.05)
+imtf = impact.text_frame; imtf.word_wrap = True
+_tf_clear_margins(imtf, l=0.20, t=0.16)
+pim1 = imtf.paragraphs[0]
+pim1.text = "WHAT CHANGES FOR THE USER:"
+pim1.font.name = FONT; pim1.font.size = Pt(12.5); pim1.font.bold = True
+pim1.font.color.rgb = C_CORAL; pim1.space_after = Pt(6)
+for impact_pt in [
+    "• Habit logging happens without unlocking a phone.",
+    "• Prolonged sitting is flagged passively — no manual timer.",
+    "• A physical presence makes digital habits feel tangible.",
+]:
+    pim2 = imtf.add_paragraph()
+    pim2.text = impact_pt; pim2.font.name = FONT; pim2.font.size = Pt(13)
+    pim2.font.color.rgb = C_WHITE; pim2.space_after = Pt(3)
 
-    # Feature Header
-    htb = s7.shapes.add_textbox(Inches(cx + 0.2), Inches(1.6), Inches(3.53), Inches(0.42))
-    ph = htb.text_frame.paragraphs[0]
-    ph.text = c_title
-    ph.font.name = FONT
-    ph.font.size = Pt(18)
-    ph.font.bold = True
-    ph.font.color.rgb = c_col
-    ph.alignment = PP_ALIGN.CENTER
-
-    # Real OLED Bezel Graphic inside card!
-    add_oled_mockup(s7, cx + 0.24, 2.15, 3.45, oled_hdr, oled_face, oled_foot, accent=c_col)
-
-    # Explanation copy underneath
-    dtb = s7.shapes.add_textbox(Inches(cx + 0.22), Inches(4.78), Inches(3.49), Inches(1.9))
-    dtf = dtb.text_frame
-    dtf.word_wrap = True
-    pd = dtf.paragraphs[0]
-    pd.text = c_desc
-    pd.font.name = FONT
-    pd.font.size = Pt(14)
-    pd.font.color.rgb = C_WHITE
-    pd.alignment = PP_ALIGN.LEFT
-
-add_notes(
-    s7,
-    "Here are three user-facing features judges can test live on our OLED mockups. First, type your pet's name offline to trigger a waving introduction. Second, start Study Mode: if PIR detects you left your chair mid-session for 10 seconds, the cat frowns crankily until you return. Third, manage tasks directly from either the offline 192.168.4.1 phone portal or Vercel Web Studio."
-)
+add_notes(s7, (
+    "Three design commitments distinguish PurrPal from app-based habit tools. "
+    "Privacy: all data stays on-device in EEPROM — no account, no upload. "
+    "Ergonomics: the sitting reminder is a configurable threshold, not a medical claim. "
+    "Locality: even the portal works without internet — a true offline-first companion."
+))
 
 
 # =============================================================================
-# SLIDE 8: "CATCH THE TREAT" BREAK MINI-GAME (Visual Game OLED Mockup)
+# SLIDE 8 — FEASIBILITY, ROADMAP & CLOSING
+# "Less screen time. Better habits. A happier desk."
 # =============================================================================
 s8 = prs.slides.add_slide(BLANK)
 set_bg(s8)
-add_chrome(s8, 8, "07 · Gesture-Only Break Game", "\"Catch the Treat\" — zero manual controls")
+add_chrome(s8, 8, "07 · Roadmap & Close", "Less screen time. Better habits. A happier desk.")
 
-# Left: Large Live Game OLED Mockup Card
-add_rounded_card(s8, 0.6, 1.42, 5.85, 5.45, fill=C_SURFACE, border=C_SKY, border_pt=1.4)
-add_oled_mockup(
-    s8, 0.85, 1.65, 5.35,
-    "FISH: 8                     12s",
-    ["  ><>         +          ><>", "", "      \\( ^ . ^ )/"],
-    "20s ROUND  ->  +2x BOND XP",
-    accent=C_OLED_CYAN
-)
-
-# Legend under Game OLED
-lg = add_rounded_card(s8, 0.85, 5.48, 5.35, 1.15, fill=C_SURFACE_ALT, border=C_AMBER, border_pt=1.0)
-ltf = lg.text_frame
-ltf.word_wrap = True
-ltf.margin_left = Inches(0.2)
-ltf.margin_top = Inches(0.14)
-pl1 = ltf.paragraphs[0]
-pl1.text = "REWARD LOOP:  Pixel Fish (><>) = +1 pt   |   Star (+) = +3 pts"
-pl1.font.name = FONT
-pl1.font.size = Pt(13)
-pl1.font.bold = True
-pl1.font.color.rgb = C_AMBER
-pl1.space_after = Pt(4)
-pl2 = ltf.add_paragraph()
-pl2.text = "End of round displays BREAK OVER! + earns 2x caught Bond XP, then returns to Celebrate."
-pl2.font.name = FONT
-pl2.font.size = Pt(12.5)
-pl2.font.color.rgb = C_WHITE
-
-# Right: 3 Clean Gesture Control Paths
-game_steps = [
-    ("1. Wave 3x to Start (Hands-Free)", "Triple quick wave over APDS-9960 enters VIEW_GAME immediately — pauses habit swipes during play.", C_MINT),
-    ("2. Air Theremin Palm Steering", "Hold palm 2-15 cm above sensor: raise palm higher -> LEFT; lower palm closer -> RIGHT. Cover 1.5s to exit.", C_AMBER),
-    ("3. Browser Webcam Hand Play", "On purrpal-studio.vercel.app, enable 'Hand Camera' to wave before your webcam — zero manual steer buttons or keys!", C_PINK),
+# Left: Feasibility — why it works now
+feas = rrect(s8, 0.60, 1.52, 5.70, 4.60,
+             fill=C_SURFACE, border=C_GOLD, border_pt=1.4, radius=0.06)
+feastf = feas.text_frame; feastf.word_wrap = True
+_tf_clear_margins(feastf, l=0.22, t=0.18)
+pfe0 = feastf.paragraphs[0]
+pfe0.text = "WHY IT IS FEASIBLE TODAY"
+pfe0.font.name = FONT; pfe0.font.size = Pt(14); pfe0.font.bold = True
+pfe0.font.color.rgb = C_GOLD; pfe0.space_after = Pt(10)
+feasibility_pts = [
+    ("All components from lab inventory.",
+     "ESP8266, OLED, APDS-9960, PIR, buzzer — zero personal cost."),
+    ("Firmware fully implemented.",
+     "11-module Arduino C++ firmware flashed and tested on hardware."),
+    ("Simulator deployed live.",
+     "purrpal-studio.vercel.app — OLED sim, task manager, webcam game."),
+    ("Offline portal verified.",
+     "Connect any phone to 'PurrPal-Cat' Wi-Fi → 192.168.4.1 works without internet."),
 ]
-gy = 1.42
-for gt_title, gt_desc, gt_col in game_steps:
-    gc = add_rounded_card(s8, 6.72, gy, 6.01, 1.66, fill=C_SURFACE, border=gt_col, border_pt=1.2)
-    gtf = gc.text_frame
-    gtf.word_wrap = True
-    gtf.margin_left = gtf.margin_right = Inches(0.25)
-    gtf.margin_top = Inches(0.2)
-    p1 = gtf.paragraphs[0]
-    p1.text = gt_title
-    p1.font.name = FONT
-    p1.font.size = Pt(18)
-    p1.font.bold = True
-    p1.font.color.rgb = gt_col
-    p1.space_after = Pt(6)
-    p2 = gtf.add_paragraph()
-    p2.text = gt_desc
-    p2.font.name = FONT
-    p2.font.size = Pt(14)
-    p2.font.color.rgb = C_WHITE
-    gy += 1.89
+for ft, fb in feasibility_pts:
+    pfe1 = feastf.add_paragraph()
+    pfe1.text = f"✓  {ft}"; pfe1.font.name = FONT; pfe1.font.size = Pt(14)
+    pfe1.font.bold = True; pfe1.font.color.rgb = C_MINT; pfe1.space_after = Pt(3)
+    pfe2 = feastf.add_paragraph()
+    pfe2.text = f"    {fb}"; pfe2.font.name = FONT; pfe2.font.size = Pt(12.5)
+    pfe2.font.color.rgb = C_WHITE; pfe2.space_after = Pt(10)
 
-add_notes(
-    s8,
-    "Healthy breaks shouldn't pull you back into mobile games either! With a triple wave, PurrPal launches a 20-second Catch the Treat mini-game right on the OLED. Move your palm up and down above the APDS-9960 sensor to slide the cat smoothly left and right — no buttons, no keyboard. And on PurrPal Studio, our Webcam Hand Camera lets anyone play directly in Chrome using local motion tracking."
-)
-
-
-# =============================================================================
-# SLIDE 9: LIVE 90-SECOND IDEATHON DEMO FLOW
-# =============================================================================
-s9 = prs.slides.add_slide(BLANK)
-set_bg(s9)
-add_chrome(s9, 9, "08 · Live Prototype Walkthrough", "90-second live demo sequence for judges")
-
-demo_steps = [
-    ("STEP 01", "Self-Intro", "Enter name via 192.168.4.1\n-> OLED waves:\n\"HI! I'M MOCHI!\"", C_AMBER),
-    ("STEP 02", "PIR Study Guard", "Start 20s Study Timer.\nStep away >10s ->\nCat turns CRANKY >_<", C_PINK),
-    ("STEP 03", "Wave Habits", "Sit down -> 1x Wave logs\nWater (+10 XP).\n2x Wave -> Dashboard.", C_MINT),
-    ("STEP 04", "3x Air Game", "Wave 3x over APDS!\nSteer cat with palm\nheight (or Webcam).", C_SKY),
+# Right: 3-stage roadmap
+add_text(s8, 6.60, 1.56, 6.13, 0.36,
+         "DEVELOPMENT ROADMAP", size=12, bold=True, color=C_GOLD)
+roadmap = [
+    ("Stage 1  —  CURRENT",
+     "Functional hardware prototype",
+     "Breadboard ESP8266 build with all sensors, full firmware, offline portal, "
+     "and Vercel simulator. Demonstrated at COMET Ideathon 1.0.",
+     C_MINT, "COMPLETED"),
+    ("Stage 2  —  NEAR-TERM",
+     "Custom PCB & 3D-printed enclosure",
+     "Compact single-board PCB eliminates breadboard fragility. Cat-ear-inspired "
+     "white enclosure with integrated OLED window and sensor cutout.",
+     C_GOLD, "PROPOSED"),
+    ("Stage 3  —  FUTURE",
+     "BLE sync & expanded habit ecosystem",
+     "Multi-device BLE pairing, mobile companion app, expanded habit categories, "
+     "and community pet customisation themes.",
+     C_SKY, "ROADMAP"),
 ]
+ry = 1.98
+for rm_stage, rm_title, rm_body, rm_col, rm_badge in roadmap:
+    rc = rrect(s8, 6.60, ry, 6.13, 1.46,
+               fill=C_SURFACE, border=rm_col, border_pt=1.3, radius=0.06)
+    rctf = rc.text_frame; rctf.word_wrap = True
+    _tf_clear_margins(rctf, l=0.22, t=0.14, r=0.18)
+    pr1 = rctf.paragraphs[0]
+    pr1.text = rm_stage; pr1.font.name = FONT; pr1.font.size = Pt(11)
+    pr1.font.bold = True; pr1.font.color.rgb = rm_col; pr1.space_after = Pt(2)
+    pr2 = rctf.add_paragraph()
+    pr2.text = rm_title; pr2.font.name = FONT; pr2.font.size = Pt(15.5)
+    pr2.font.bold = True; pr2.font.color.rgb = C_WHITE; pr2.space_after = Pt(4)
+    pr3 = rctf.add_paragraph()
+    pr3.text = rm_body; pr3.font.name = FONT; pr3.font.size = Pt(12.5)
+    pr3.font.color.rgb = C_SLATE
+    ry += 1.60
 
-dx = 0.6
-for idx, (d_num, d_t, d_b, d_c) in enumerate(demo_steps):
-    dc = add_rounded_card(s9, dx, 1.5, 2.82, 3.25, fill=C_SURFACE, border=d_c, border_pt=1.5)
-    dtf = dc.text_frame
-    dtf.word_wrap = True
-    dtf.margin_left = dtf.margin_right = Inches(0.2)
-    dtf.margin_top = Inches(0.22)
-    p1 = dtf.paragraphs[0]
-    p1.text = d_num
-    p1.font.name = FONT
-    p1.font.size = Pt(13)
-    p1.font.bold = True
-    p1.font.color.rgb = d_c
-    p1.space_after = Pt(4)
-    p2 = dtf.add_paragraph()
-    p2.text = d_t
-    p2.font.name = FONT
-    p2.font.size = Pt(20)
-    p2.font.bold = True
-    p2.font.color.rgb = C_WHITE
-    p2.space_after = Pt(12)
-    p3 = dtf.add_paragraph()
-    p3.text = d_b
-    p3.font.name = FONT
-    p3.font.size = Pt(14)
-    p3.font.color.rgb = C_SLATE
+# Closing card
+close = rrect(s8, 0.60, 6.28, 12.13, 0.96,
+              fill=C_SURFACE_ALT, border=C_GOLD, border_pt=2.0, radius=0.06)
+cltf = close.text_frame; cltf.word_wrap = True
+_tf_clear_margins(cltf, l=0.30, t=0.20)
+pc1 = cltf.paragraphs[0]
+pc1.text = "Thank You  ·  Questions?       Damini Sori  ·  IIIT Naya Raipur  ·  github.com/daminisori/purrpal"
+pc1.font.name = FONT; pc1.font.size = Pt(20); pc1.font.bold = True
+pc1.font.color.rgb = C_WHITE; pc1.alignment = PP_ALIGN.CENTER
 
-    if idx < 3:
-        arr = s9.shapes.add_textbox(Inches(dx + 2.82), Inches(2.85), Inches(0.28), Inches(0.45))
-        pa = arr.text_frame.paragraphs[0]
-        pa.text = "→"
-        pa.font.name = FONT
-        pa.font.size = Pt(22)
-        pa.font.bold = True
-        pa.font.color.rgb = C_AMBER
-        pa.alignment = PP_ALIGN.CENTER
-    dx += 3.1
-
-# Bottom Live Endpoints Banner
-live_bar = add_rounded_card(s9, 0.6, 5.1, 12.13, 1.72, fill=C_SURFACE_ALT, border=C_AMBER, border_pt=1.5)
-lbtf = live_bar.text_frame
-lbtf.word_wrap = True
-lbtf.margin_left = Inches(0.35)
-lbtf.margin_top = Inches(0.25)
-plb1 = lbtf.paragraphs[0]
-plb1.text = "LIVE ACCESS CHANNELS (FLASHED HARDWARE + DEPLOYED CLOUD STUDIO)"
-plb1.font.name = FONT
-plb1.font.size = Pt(14)
-plb1.font.bold = True
-plb1.font.color.rgb = C_AMBER
-plb1.space_after = Pt(8)
-plb2 = lbtf.add_paragraph()
-plb2.text = "• Offline Hardware Portal:  Connect phone to Wi-Fi \"PurrPal-Cat\"  →  http://192.168.4.1 (Zero Internet Needed)\n• Deployed Web Studio:     https://purrpal-studio.vercel.app  (OLED Simulator + Task Manager + Webcam Hand Game + USB/Cloud Bridge)"
-plb2.font.name = FONT
-plb2.font.size = Pt(14.5)
-plb2.font.color.rgb = C_WHITE
-
-add_notes(
-    s9,
-    "During the live judge walkthrough, follow these four crisp beats: personalize Mochi's name, test Study Mode + PIR seat-leave detection, wave once and twice for habit tracking, and end on the showstopping Triple-Wave Fish Game."
-)
+add_notes(s8, (
+    "PurrPal is not a concept. It is a working prototype — firmware flashed, portal verified, "
+    "simulator deployed. The next step is a custom PCB and 3D-printed enclosure. "
+    "The long-term vision is a small connected ecosystem of physical desk companions. "
+    "Thank you — the prototype is on the desk. I welcome you to try it."
+))
 
 
 # =============================================================================
-# SLIDE 10: ERGONOMICS, PRIVACY & CLOSING
+# SAVE OUTPUT
 # =============================================================================
-s10 = prs.slides.add_slide(BLANK)
-set_bg(s10)
-add_chrome(s10, 10, "09 · Impact & Roadmap", "Ergonomic, private, and built to scale")
-
-# Top Visual Strip: 05_ergonomics.png aspect-safe
-add_rounded_card(s10, 0.6, 1.38, 12.13, 2.38, fill=C_SURFACE, border=C_BORDER)
-add_picture_fit(s10, "images/05_ergonomics.png", 0.8, 1.46, 5.2, 2.2)
-
-erg_tb = s10.shapes.add_textbox(Inches(6.25), Inches(1.52), Inches(6.25), Inches(2.12))
-etf = erg_tb.text_frame
-etf.word_wrap = True
-erg_pts = [
-    ("Wellness & Privacy by Default:", "Study Guard + 50m sitting break protect focus & posture."),
-    ("Zero-Account Local Storage:", "All habits & pet name persist locally in EEPROM + 192.168.4.1 AP."),
-    ("Future Roadmap:", "3D-printed desk enclosure, LiPo battery dock & custom compact PCB."),
-]
-for idx, (eh, eb) in enumerate(erg_pts):
-    p = etf.paragraphs[0] if idx == 0 else etf.add_paragraph()
-    r1 = p.add_run()
-    r1.text = f"• {eh} "
-    r1.font.name = FONT
-    r1.font.size = Pt(14.5)
-    r1.font.bold = True
-    r1.font.color.rgb = C_MINT
-    r2 = p.add_run()
-    r2.text = eb
-    r2.font.name = FONT
-    r2.font.size = Pt(14)
-    r2.font.color.rgb = C_WHITE
-    p.space_after = Pt(10)
-
-# Bottom Split Closing Card
-close_box = add_rounded_card(s10, 0.6, 4.02, 12.13, 2.85, fill=C_SURFACE_ALT, border=C_AMBER, border_pt=2.0)
-ctf = close_box.text_frame
-ctf.word_wrap = True
-ctf.margin_top = Inches(0.45)
-
-pc1 = ctf.paragraphs[0]
-pc1.text = "Thank you.  Questions?"
-pc1.font.name = FONT
-pc1.font.size = Pt(40)
-pc1.font.bold = True
-pc1.font.color.rgb = C_WHITE
-pc1.alignment = PP_ALIGN.CENTER
-pc1.space_after = Pt(12)
-
-pc2 = ctf.add_paragraph()
-pc2.text = "PurrPal — Frugal Embedded Habit & Focus Companion"
-pc2.font.name = FONT
-pc2.font.size = Pt(20)
-pc2.font.bold = True
-pc2.font.color.rgb = C_AMBER
-pc2.alignment = PP_ALIGN.CENTER
-pc2.space_after = Pt(14)
-
-pc3 = ctf.add_paragraph()
-pc3.text = "Damini Sori  ·  IIIT Naya Raipur  ·  github.com/daminisori/purrpal  ·  purrpal-studio.vercel.app"
-pc3.font.name = FONT
-pc3.font.size = Pt(14.5)
-pc3.font.color.rgb = C_SLATE
-pc3.alignment = PP_ALIGN.CENTER
-
-add_notes(
-    s10,
-    "In summary, PurrPal combines frugal student-accessible hardware, zero-cloud privacy, ergonomic study reminders, and joyful touchless interaction. Thank you — I welcome your questions and invite you to try the live prototype on the desk!"
-)
-
-# Save cleanly to new non-locked file AND update PurrPal_COMET_Ideathon.pptx if unlocked
-primary_out = "PurrPal_COMET_Ideathon_Final.pptx"
-prs.save(primary_out)
-print(f"Saved redesigned 10-slide deck: {primary_out} ({os.path.getsize(primary_out)} bytes)")
+primary = "PurrPal_COMET_Ideathon_Final.pptx"
+prs.save(primary)
+size = os.path.getsize(primary)
+print(f"[OK]  Saved  {primary}  ({size:,} bytes)  — 8 slides")
 
 try:
     prs.save("PurrPal_COMET_Ideathon.pptx")
-    print("Also updated unlocked PurrPal_COMET_Ideathon.pptx!")
+    print("[OK]  Also saved  PurrPal_COMET_Ideathon.pptx")
 except PermissionError:
-    print("Note: PurrPal_COMET_Ideathon.pptx is currently open in PowerPoint; open PurrPal_COMET_Ideathon_Final.pptx instead.")
+    print("[WARN] PurrPal_COMET_Ideathon.pptx is open in PowerPoint — open _Final version instead.")

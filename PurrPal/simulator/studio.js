@@ -529,7 +529,9 @@ document.addEventListener('DOMContentLoaded', () => {
       if (app.cat.studySecondsLeft <= 0) {
         clearInterval(webStudyTimer);
         app.setMood('celebrate');
-        if (benchToast) benchToast.textContent = 'Study Sprint Complete!';
+        playBuzzerSound('victory');
+        sendHardwareCommand('buzz', 'victory');
+        if (benchToast) benchToast.textContent = 'Study Sprint Complete! 🏆 Victory buzzer sounded.';
       }
     }, 1000);
   }
@@ -581,6 +583,60 @@ document.addEventListener('DOMContentLoaded', () => {
         presetSelect.value = m;
       }
     });
+  });
+
+  // Web Audio Active Buzzer Synthesizer & Hardware Triggers
+  let audioCtx = null;
+  function playBuzzerSound(type = 'chirp') {
+    try {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      const now = audioCtx.currentTime;
+
+      function tone(freq, start, duration) {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'square'; // characteristic piezo buzzer timbre
+        osc.frequency.setValueAtTime(freq, start);
+        gain.gain.setValueAtTime(0.12, start);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(start);
+        osc.stop(start + duration);
+      }
+
+      if (type === 'victory') {
+        // 3-pulse crescendo matching firmware triggerStudySessionEndTone()
+        tone(2400, now, 0.06);
+        tone(2400, now + 0.11, 0.06);
+        tone(2800, now + 0.22, 0.18);
+      } else {
+        // Quick 2400Hz buzzer chirp (25ms)
+        tone(2400, now, 0.03);
+      }
+    } catch (e) {
+      console.warn('[AUDIO] Buzzer audio error:', e);
+    }
+  }
+
+  const btnTestBuzzer = document.getElementById('btnTestBuzzer');
+  const btnVictoryChime = document.getElementById('btnVictoryChime');
+
+  btnTestBuzzer?.addEventListener('click', () => {
+    playBuzzerSound('chirp');
+    sendHardwareCommand('buzz', 'chirp');
+    if (benchToast) benchToast.textContent = '🔔 Buzzer Test: Single Chirp (Pin D8)';
+  });
+
+  btnVictoryChime?.addEventListener('click', () => {
+    playBuzzerSound('victory');
+    sendHardwareCommand('buzz', 'victory');
+    if (benchToast) benchToast.textContent = '🏆 Study Finish Chime Sounded!';
   });
 
   calmSwitch?.addEventListener('change', (e) => {

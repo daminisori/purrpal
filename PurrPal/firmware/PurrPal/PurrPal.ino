@@ -155,8 +155,9 @@ void loop() {
   // 5. ORGANIC EYE BLINKING, FOCUS TIMER & MOOD STATE MACHINES
   // ---------------------------------------------------------------------------
   if (checkFocusCompleted(currentMillis)) {
+    Serial.println(F("[COMPANION] Study Sprint Complete! Sounding buzzer victory chime."));
     setMood(MOOD_CELEBRATE, true, 5000);
-    triggerCelebrateTone();
+    triggerStudySessionEndTone();
   }
   updateAnimations(currentMillis);
 

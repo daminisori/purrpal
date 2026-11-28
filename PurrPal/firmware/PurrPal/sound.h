@@ -40,13 +40,16 @@ void triggerChirp();
 void triggerPurr();
 void triggerAlertTone();
 void triggerCelebrateTone();
+void triggerStudySessionEndTone();
 
 inline void initSound() {
 #if SOUND_ENABLED
   pinMode(PIN_BUZZER, OUTPUT);
   digitalWrite(PIN_BUZZER, LOW);
   isSoundPlaying = false;
-  Serial.println(F("[SOUND] Active buzzer initialized on GPIO16 (D0)."));
+  Serial.print(F("[SOUND] Active buzzer initialized on GPIO"));
+  Serial.print(PIN_BUZZER);
+  Serial.println(F(". Study end tone active!"));
 #else
   Serial.println(F("[SOUND] Buzzer muted (Calm Technology Mode)."));
 #endif
@@ -118,6 +121,29 @@ inline void triggerCelebrateTone() {
     digitalWrite(PIN_BUZZER, LOW);
     delay(30);
   }
+#endif
+}
+
+/**
+ * Distinctive Victory Chime when a Study/Focus Session finishes:
+ * 3-pulse crescendo (Beep -> Beep -> Long Triumph Chime)
+ */
+inline void triggerStudySessionEndTone() {
+#if SOUND_ENABLED
+  // Beep 1
+  digitalWrite(PIN_BUZZER, HIGH);
+  delay(60);
+  digitalWrite(PIN_BUZZER, LOW);
+  delay(50);
+  // Beep 2
+  digitalWrite(PIN_BUZZER, HIGH);
+  delay(60);
+  digitalWrite(PIN_BUZZER, LOW);
+  delay(50);
+  // Beep 3: Extended victory pulse
+  digitalWrite(PIN_BUZZER, HIGH);
+  delay(180);
+  digitalWrite(PIN_BUZZER, LOW);
 #endif
 }
 

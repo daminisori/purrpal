@@ -180,6 +180,15 @@ static const char PURRPAL_DASHBOARD_HTML[] PROGMEM = R"rawliteral(
     </div>
   </div>
 
+  <div class="card card-pink">
+    <div class="sec-title" style="color:var(--text)"><span>🔔 Active Buzzer Controller</span><span>D8 (GPIO15)</span></div>
+    <p style="font-size:0.72rem;color:var(--muted);margin-bottom:8px;">Test active buzzer sounds directly over Wi-Fi:</p>
+    <div class="btn-grid">
+      <button class="btn btn-yellow" onclick="sendCmd('/api/buzz?type=victory')">🏆 Study Finish Chime</button>
+      <button class="btn btn-soft" onclick="sendCmd('/api/buzz?type=chirp')">🎶 Quick Chirp</button>
+    </div>
+  </div>
+
   <div class="card">
     <div class="sec-title">🎭 10 Mood Showcase</div>
     <div class="mood-bar">
@@ -455,6 +464,12 @@ inline void applyRemoteCommand(const String& type, const String& val) {
   } else if (type == "blink") {
     isBlinking = true;
     blinkTimer = millis();
+  } else if (type == "buzz" || type == "buzzer") {
+    if (val == "chirp") {
+      triggerChirp();
+    } else {
+      triggerStudySessionEndTone();
+    }
   } else if (type == "reset") {
     resetCompanionDay();
     setDisplayView(VIEW_CAT);
@@ -627,6 +642,13 @@ inline void initWebPortal() {
   webServer.on("/api/focus", []() {
     webServer.sendHeader("Access-Control-Allow-Origin", "*");
     if (webServer.hasArg("s")) applyRemoteCommand("focus", webServer.arg("s"));
+    webServer.send(200, "text/plain", "OK");
+  });
+
+  webServer.on("/api/buzz", []() {
+    webServer.sendHeader("Access-Control-Allow-Origin", "*");
+    String bType = webServer.hasArg("type") ? webServer.arg("type") : "victory";
+    applyRemoteCommand("buzz", bType);
     webServer.send(200, "text/plain", "OK");
   });
 
