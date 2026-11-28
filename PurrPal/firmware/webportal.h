@@ -128,6 +128,14 @@ static const char PURRPAL_DASHBOARD_HTML[] PROGMEM = R"rawliteral(
   </div>
 
   <div class="card">
+    <div class="sec-title"><span>👋 Name &amp; Self-Introduce</span><span id="petNameChip">MOCHI</span></div>
+    <div style="display:flex;gap:8px;">
+      <input class="inp" id="petNameInp" maxlength="8" placeholder="Enter cat name (e.g. Mochi)">
+      <button class="btn" style="white-space:nowrap;" onclick="sayHello()">👋 Say Hi</button>
+    </div>
+  </div>
+
+  <div class="card">
     <div class="sec-title">
       <span>📋 OLED Tasks (Edit &amp; Sync Live)</span>
       <span id="progressVal">6 / 18</span>
@@ -188,8 +196,13 @@ static const char PURRPAL_DASHBOARD_HTML[] PROGMEM = R"rawliteral(
   </details>
 
   <script>
-    const faces = { HAPPY:"( ^ . ^ )", CURIOUS:"( o . o ) !?", EXCITED:"( > w < )", CRANKY:"( ` _ ´ )", SLEEPY:"( - . - ) zZ", THIRSTY:"( ; _ ; )", CELEBRATE:"\\( ^ o ^ )/", LOVE:"( ♥ ◡ ♥ )", WINK:"( ^ . < )", STUDY:"( ⊡ _ ⊡ )" };
+    const faces = { HAPPY:"( ^ . ^ )", CURIOUS:"( o . o ) !?", EXCITED:"( > w < )", CRANKY:"( ` _ ´ )", SLEEPY:"( - . - ) zZ", THIRSTY:"( ; _ ; )", CELEBRATE:"\\( ^ o ^ )/", LOVE:"( ♥ ◡ ♥ )", WINK:"( ^ . < )", STUDY:"( ⊡ _ ⊡ )", INTRO:"\\( ^ ◡ ^ )ﾉ" };
     let editingIdx = -1;
+
+    function sayHello() {
+      const nm = document.getElementById('petNameInp').value.trim() || 'MOCHI';
+      fetch('/api/intro?name=' + encodeURIComponent(nm)).then(() => fetchState()).catch(()=>{});
+    }
 
     function syncClock() {
       const now = new Date();
@@ -217,6 +230,7 @@ static const char PURRPAL_DASHBOARD_HTML[] PROGMEM = R"rawliteral(
         document.getElementById('catFace').textContent = faces[d.mood] || "( ^ . ^ )";
         document.getElementById('moodText').textContent = d.mood;
         document.getElementById('xpText').textContent = "Lv." + d.lvl + " • " + d.xp + " XP";
+        if (d.petName) document.getElementById('petNameChip').textContent = d.petName;
         document.getElementById('presenceVal').textContent = d.pir ? "MOTION!" : (d.active ? "AT DESK" : "AWAY");
         document.getElementById('progressVal').textContent = d.totalDone + " / " + d.totalTarget;
         document.getElementById('luxVal').textContent = d.apdsOk ? d.light : "OFFLINE";
@@ -306,6 +320,7 @@ inline String buildTelemetryJson() {
   json += "\"xp\":"; json += String(bondXP); json += ",";
   json += "\"lvl\":"; json += String(getBondLevel()); json += ",";
   json += "\"title\":\""; json += getBondTitle(); json += "\",";
+  json += "\"petName\":\""; json += String(savedPetName); json += "\",";
   json += "\"focusRem\":"; json += String(getFocusRemainingSec()); json += ",";
   json += "\"heap\":"; json += String(ESP.getFreeHeap()); json += ",";
   json += "\"uptime\":"; json += String(millis() / 1000UL); json += ",";
@@ -534,6 +549,13 @@ inline void initWebPortal() {
   webServer.on("/api/prev", []() {
     webServer.sendHeader("Access-Control-Allow-Origin", "*");
     applyRemoteCommand("prevtask", "");
+    webServer.send(200, "text/plain", "OK");
+  });
+
+  webServer.on("/api/intro", []() {
+    webServer.sendHeader("Access-Control-Allow-Origin", "*");
+    String nm = webServer.hasArg("name") ? webServer.arg("name") : "MOCHI";
+    applyRemoteCommand("intro", nm);
     webServer.send(200, "text/plain", "OK");
   });
 

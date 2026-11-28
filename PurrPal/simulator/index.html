@@ -361,8 +361,11 @@
               <!-- Right column: Input + Branded Select + Checkboxes + Switch + Progress -->
               <div class="comp-col">
                 <label class="field-group">
-                  <span class="field-label">Companion Name (Type to Introduce!)</span>
-                  <input type="text" class="studio-input" id="petNameInput" value="Mochi" maxlength="16" placeholder="Type name &amp; press Enter...">
+                  <span class="field-label">Companion Name (Introduce on OLED)</span>
+                  <div style="display:flex;gap:8px;align-items:center;">
+                    <input type="text" class="studio-input" id="petNameInput" value="Mochi" maxlength="16" placeholder="Type name..." style="flex:1;min-width:0;">
+                    <button type="button" class="btn-pill btn-view" id="btnSayHi" style="white-space:nowrap;">👋 Say Hi</button>
+                  </div>
                 </label>
 
                 <label class="field-group" for="presetSelect">

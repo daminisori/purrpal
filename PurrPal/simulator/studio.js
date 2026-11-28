@@ -248,6 +248,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const oledCanvas = document.getElementById('oledCanvas');
   const presetSelect = document.getElementById('presetSelect');
   const petNameInput = document.getElementById('petNameInput');
+  const btnSayHi = document.getElementById('btnSayHi');
   const calmSwitch = document.getElementById('calmSwitch');
   const oledFrame = document.getElementById('oledFrame');
   const benchToast = document.getElementById('benchToast');
@@ -288,6 +289,11 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  btnSayHi?.addEventListener('click', () => {
+    clearTimeout(nameTypeTimer);
+    triggerPetIntroduction(petNameInput?.value || 'Mochi');
+  });
 
   benchCheerBtn?.addEventListener('click', () => {
     window.simulatorApp?.setMood('celebrate');
