@@ -150,10 +150,10 @@ pdf.drawSectionHeader('1', 'APDS-9960 MID-AIR HAND GESTURES (Hold palm 3-15 cm a
 pdf.drawTable(
   ['Gesture', 'Exact Hand Motion', 'OLED & Companion Result'],
   [
-    ['1x Quick Wave', '1 pass over sensor (60 - 600 ms)', 'Logs +1 on selected habit, +10 Bond XP & Winks (Celebrates at 100%)'],
+    ['1x Quick Wave', '1 pass over sensor (60 - 600 ms)', 'Logs +1 habit, +10 Bond XP & Winks (Celebrates at 100%)'],
     ['2x Double Wave', 'High-Five (2 passes, 0.25 - 1.1 s)', 'Flips OLED screen: Cat View <-> 3-Habit Dashboard'],
     ['3x Triple Wave', '3 quick waves in a row', 'Launches "Catch the Treat" 20-second Break Mini-Game!'],
-    ['Short Palm Hover', 'Hold palm steady (0.7 - 1.7 s)', 'Touchless Petting: Love eyes (<3), +5 Bond XP (or Wakes if sleeping)'],
+    ['Short Palm Hover', 'Hold palm steady (0.7 - 1.7 s)', 'Petting: Love (<3), +5 Bond XP (or Wakes if sleeping)'],
     ['Long Palm Cover', 'Cover sensor continuously (> 1.8 s)', 'Peek-a-Boo Nap: Enters Sleepy (zZZ) mode until next wave/hover']
   ],
   [105, 165, 253],
@@ -214,9 +214,9 @@ pdf.drawSectionHeader('5', '11 OLED MOOD EXPRESSIONS & HARDWARE PINOUT');
 pdf.drawBox(
   'Emotive States (Moods 0-10) & ESP8266 NodeMCU Wiring',
   [
-    '- Positive & Reward Moods: Happy (default), Curious (glance), Excited (>w<), Love (heart eyes), Wink (+1), Celebrate (100% / game end).',
-    '- Wellness & Interactive: Self-Intro ("HI! I\'M <NAME>!"), Study (Pomodoro glasses), Cranky (>_<), Sleepy (zZZ), Thirsty (water cup).',
-    '- Hardware Pin Map: D1/GPIO5 = SCL | D2/GPIO4 = SDA (OLED 0x3C + APDS-9960 0x39) | D0/GPIO16 = PIR | D6/GPIO12 = INT | D7/GPIO13 = Button.'
+    '- Positive & Rewards: Happy (default), Curious (glance), Excited (>w<), Love (<3), Wink (+1), Celebrate (100% / game end).',
+    '- Wellness & Modes: Self-Intro ("HI! I\'M <NAME>!"), Study (glasses + timer), Cranky (>_<), Sleepy (zZZ), Thirsty.',
+    '- ESP8266 Pinout: D1 = SCL | D2 = SDA (OLED 0x3C + APDS 0x39) | D0 = PIR (GPIO 16) | D6 = APDS INT | D7 = Button.'
   ],
   '0.95 0.99 0.97',
   '0.55 0.78 0.68'
