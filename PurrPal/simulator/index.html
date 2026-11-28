@@ -133,9 +133,23 @@
             <div class="stage-btn-group">
               <button type="button" class="btn-pill btn-view active" id="btnViewCat">Cat View</button>
               <button type="button" class="btn-pill btn-view" id="btnViewDashboard">Dashboard</button>
+              <button type="button" class="btn-pill btn-view" id="btnViewGame">🐟 Fish Game</button>
               <button type="button" class="btn-pill" id="btnTriggerBlink">Blink</button>
             </div>
             <button type="button" class="btn-pill btn-reset" id="btnReset">↺ Reset</button>
+          </div>
+
+          <!-- Catch the Treat Game Controls (Visible in Fish Game view) -->
+          <div class="hw-bridge-strip" id="gameControlsBar" hidden aria-label="Fish Game Controls">
+            <div class="hw-bridge-info">
+              <span class="hw-status-badge" id="gameStatusBadge">🐟 FISH: 0 · 20s</span>
+              <small class="hw-meta">Hover cursor over OLED canvas or use ← → keys</small>
+            </div>
+            <div class="hw-bridge-actions">
+              <button type="button" class="btn-pill" id="btnGameLeft">◀ Left</button>
+              <button type="button" class="btn-pill" id="btnGameRight">▶ Right</button>
+              <button type="button" class="btn-pill" id="btnGameStop">Exit</button>
+            </div>
           </div>
 
           <!-- Live Hardware Wi-Fi & USB Bridge Strip -->
@@ -489,6 +503,7 @@
   <script src="dashboard.js"></script>
   <script src="motionSimulator.js"></script>
   <script src="gestures.js"></script>
+  <script src="game.js"></script>
   <script src="simulator.js"></script>
   <script src="studio.js"></script>
 </body>

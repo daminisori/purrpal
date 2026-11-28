@@ -15,6 +15,7 @@
 #include "cat.h"
 #include "tasks.h"
 #include "companion.h"
+#include "game.h"
 
 #ifndef A0
 #define A0 17
@@ -39,7 +40,8 @@ enum CatMood {
 
 enum DisplayView {
   VIEW_CAT,
-  VIEW_DASHBOARD
+  VIEW_DASHBOARD,
+  VIEW_GAME
 };
 
 #ifndef ANIMATIONS_GLOBAL_STATE_DEFINED
@@ -100,6 +102,17 @@ inline void renderCurrentScene() {
   if (!oledOnline) return;
 
   clearDisplayBuffer();
+
+  // Route 0: Catch the Treat Mini-Game View
+  if (currentView == VIEW_GAME) {
+    if (!renderAndStepGame(millis())) {
+      currentView = VIEW_CAT;
+      setMood(MOOD_CELEBRATE, true, 3000);
+    } else {
+      flushDisplay();
+      return;
+    }
+  }
 
   // Route 1: Clean Habits Dashboard View
   if (currentView == VIEW_DASHBOARD) {

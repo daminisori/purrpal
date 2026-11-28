@@ -61,8 +61,10 @@ const elements = {
   oledCanvas: canvas,
   btnViewCat: new MockElement('btnViewCat'),
   btnViewDashboard: new MockElement('btnViewDashboard'),
+  btnViewGame: new MockElement('btnViewGame'),
   btnReset: new MockElement('btnReset'),
   btnTriggerBlink: new MockElement('btnTriggerBlink'),
+  gameControlsBar: new MockElement('gameControlsBar'),
   currentViewBadge: new MockElement('currentViewBadge'),
   activeMoodBadge: new MockElement('activeMoodBadge'),
   pirStatus: new MockElement('pirStatus'),
@@ -87,6 +89,7 @@ eval(fs.readFileSync(path.join(__dirname, 'catExpressions.js'), 'utf8'));
 eval(fs.readFileSync(path.join(__dirname, 'dashboard.js'), 'utf8'));
 eval(fs.readFileSync(path.join(__dirname, 'motionSimulator.js'), 'utf8'));
 eval(fs.readFileSync(path.join(__dirname, 'gestures.js'), 'utf8'));
+eval(fs.readFileSync(path.join(__dirname, 'game.js'), 'utf8'));
 eval(fs.readFileSync(path.join(__dirname, 'simulator.js'), 'utf8'));
 
 console.log('--- PURRPAL OLED CAT SIMULATOR TEST SUITE ---');
@@ -158,6 +161,32 @@ if (app.currentView === 'cat' && app.cat.mood === 'happy') {
   console.log('[PASS] Reset button restored Cat View and default Happy mood.');
 } else {
   throw new Error('Reset failed to restore default state');
+}
+
+// Test 6: Catch the Treat Mini-Game bounds & lifecycle
+app.setView('game');
+if (app.currentView === 'game' && app.game && app.game.active === true) {
+  app.game.setPointerX(-0.5);
+  const minX = app.game.catPlayerX;
+  app.game.setPointerX(2.0);
+  const maxX = app.game.catPlayerX;
+  if (minX !== 6 || maxX !== 104) {
+    throw new Error(`Game X bounds failed: min=${minX}, max=${maxX}`);
+  }
+  display.clear();
+  app.game.render(Date.now());
+  app.game.render(app.game.endTime + 10); // Trigger end-of-round BREAK OVER summary
+  if (!app.game.showSummary) {
+    throw new Error('Game did not transition to summary screen at end of round');
+  }
+  app.resetAll();
+  if (app.currentView === 'cat' && app.game.active === false && app.game.showSummary === false) {
+    console.log('[PASS] FishGame ("Catch the Treat") bounds, render, summary, and reset verified.');
+  } else {
+    throw new Error('Game state did not clean up on resetAll');
+  }
+} else {
+  throw new Error('Failed to enter FishGame view');
 }
 
 console.log('--- ALL SIMULATOR TESTS PASSED WITH ZERO ERRORS! ---');

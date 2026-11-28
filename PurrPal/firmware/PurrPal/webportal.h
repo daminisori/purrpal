@@ -159,6 +159,18 @@ static const char PURRPAL_DASHBOARD_HTML[] PROGMEM = R"rawliteral(
   </div>
 
   <div class="card">
+    <div class="sec-title"><span>🐟 Break Mini-Game (APDS Air Control)</span><span id="gameScoreChip">FISH: 0</span></div>
+    <div class="btn-grid" style="margin-bottom:8px;">
+      <button class="btn btn-yellow" onclick="sendCmd('/api/game?cmd=start')">▶ Play 20s Game</button>
+      <button class="btn btn-soft" onclick="sendCmd('/api/game?cmd=stop')">■ Exit Game</button>
+    </div>
+    <div class="btn-grid">
+      <button class="btn btn-soft" onclick="sendCmd('/api/game?cmd=left')">◀ Move Left</button>
+      <button class="btn btn-soft" onclick="sendCmd('/api/game?cmd=right')">▶ Move Right</button>
+    </div>
+  </div>
+
+  <div class="card">
     <div class="sec-title"><span>🍅 Study Timer (Leaves Seat = Cranky!)</span><span id="focusClock">READY</span></div>
     <div style="display:flex;gap:8px;margin-bottom:8px;">
       <input class="inp" id="focusMinInp" type="number" min="1" max="120" value="25" placeholder="Min" style="width:78px;flex:0 0 78px;">
@@ -240,6 +252,7 @@ static const char PURRPAL_DASHBOARD_HTML[] PROGMEM = R"rawliteral(
         document.getElementById('moodText').textContent = d.mood;
         document.getElementById('xpText').textContent = "Lv." + d.lvl + " • " + d.xp + " XP";
         if (d.petName) document.getElementById('petNameChip').textContent = d.petName;
+        if (d.gameScore !== undefined) document.getElementById('gameScoreChip').textContent = "FISH: " + d.gameScore;
         document.getElementById('presenceVal').textContent = d.pir ? "MOTION!" : (d.active ? "AT DESK" : "AWAY");
         document.getElementById('progressVal').textContent = d.totalDone + " / " + d.totalTarget;
         document.getElementById('luxVal').textContent = d.apdsOk ? d.light : "OFFLINE";
@@ -316,7 +329,8 @@ inline const char* getMoodString(CatMood m) {
 inline String buildTelemetryJson() {
   String json = "{";
   json += "\"mood\":\""; json += getMoodString(currentMood); json += "\",";
-  json += "\"view\":\""; json += (currentView == VIEW_CAT ? "cat" : "dashboard"); json += "\",";
+  json += "\"view\":\""; json += (currentView == VIEW_GAME ? "game" : (currentView == VIEW_CAT ? "cat" : "dashboard")); json += "\",";
+  json += "\"gameScore\":"; json += String(gameScore); json += ",";
   json += "\"pir\":"; json += (isPirPinHigh() ? "true" : "false"); json += ",";
   json += "\"apdsOk\":"; json += (isApdsOnline() ? "true" : "false"); json += ",";
   json += "\"light\":"; json += String(getApdsLight()); json += ",";
@@ -428,6 +442,18 @@ inline void applyRemoteCommand(const String& type, const String& val) {
     } else {
       stopFocusTimer();
       setMood(MOOD_HAPPY, false);
+    }
+  } else if (type == "game") {
+    if (val == "start") {
+      startCatchGame();
+      setDisplayView(VIEW_GAME);
+    } else if (val == "left") {
+      steerGameLeft();
+    } else if (val == "right") {
+      steerGameRight();
+    } else if (val == "stop") {
+      stopCatchGame();
+      setDisplayView(VIEW_CAT);
     }
   } else if (type == "blink") {
     isBlinking = true;
@@ -592,6 +618,12 @@ inline void initWebPortal() {
   webServer.on("/api/toggle", []() {
     webServer.sendHeader("Access-Control-Allow-Origin", "*");
     toggleDisplayView();
+    webServer.send(200, "text/plain", "OK");
+  });
+
+  webServer.on("/api/game", []() {
+    webServer.sendHeader("Access-Control-Allow-Origin", "*");
+    if (webServer.hasArg("cmd")) applyRemoteCommand("game", webServer.arg("cmd"));
     webServer.send(200, "text/plain", "OK");
   });
 

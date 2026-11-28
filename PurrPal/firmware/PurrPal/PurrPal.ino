@@ -114,11 +114,15 @@ void loop() {
   updateMotion(currentMillis);
 
   // ---------------------------------------------------------------------------
-  // 3. APDS-9960 OPTICAL GESTURE & PROXIMITY DISPATCHER
+  // 3. APDS-9960 OPTICAL GESTURE & GAME THEREMIN DISPATCHER
   // ---------------------------------------------------------------------------
-  int gesture = checkGesture();
-  if (gesture != GESTURE_NONE) {
-    dispatchGestureEvent(gesture);
+  if (currentView == VIEW_GAME) {
+    updateGameSteerFromApds();
+  } else {
+    int gesture = checkGesture();
+    if (gesture != GESTURE_NONE) {
+      dispatchGestureEvent(gesture);
+    }
   }
 
   // ---------------------------------------------------------------------------

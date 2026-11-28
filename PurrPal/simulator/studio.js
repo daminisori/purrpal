@@ -85,7 +85,7 @@ document.addEventListener('DOMContentLoaded', () => {
     applyingRemoteState = true;
     try {
       if (app) {
-        if (d.view === 'dashboard' || d.view === 'cat') {
+        if (d.view === 'dashboard' || d.view === 'cat' || d.view === 'game') {
           app.setView(d.view);
         }
         if (d.mood) {
@@ -232,6 +232,10 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   document.getElementById('btnViewCat')?.addEventListener('click', () => sendHardwareCommand('view', 'cat'));
   document.getElementById('btnViewDashboard')?.addEventListener('click', () => sendHardwareCommand('view', 'dashboard'));
+  document.getElementById('btnViewGame')?.addEventListener('click', () => {
+    window.simulatorApp?.setView('game');
+    sendHardwareCommand('game', 'start');
+  });
   document.getElementById('btnTriggerBlink')?.addEventListener('click', () => sendHardwareCommand('blink'));
   document.getElementById('btnReset')?.addEventListener('click', () => sendHardwareCommand('reset'));
   document.getElementById('gUp')?.addEventListener('click', () => sendHardwareCommand('log'));
@@ -239,6 +243,57 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('gRight')?.addEventListener('click', () => sendHardwareCommand('nexttask'));
   document.getElementById('gHover')?.addEventListener('click', () => sendHardwareCommand('pet'));
   document.getElementById('gDown')?.addEventListener('click', () => sendHardwareCommand('toggle'));
+
+  // Fish Break Mini-Game controls (Web + Live ESP8266 Sync)
+  const gameStatusBadge = document.getElementById('gameStatusBadge');
+  const gameCanvasEl = document.getElementById('oledCanvas');
+  const gameInstance = window.simulatorApp?.game;
+  if (gameInstance) {
+    gameInstance.onScoreChange = (score, remSec, active) => {
+      if (gameStatusBadge) {
+        gameStatusBadge.textContent = active
+          ? `🐟 FISH: ${score} · ${remSec}s`
+          : `🐟 FINAL CATCH: ${score} (+${score * 2} XP)`;
+      }
+    };
+  }
+  document.getElementById('btnGameLeft')?.addEventListener('click', () => {
+    window.simulatorApp?.game?.moveLeft();
+    sendHardwareCommand('game', 'left');
+  });
+  document.getElementById('btnGameRight')?.addEventListener('click', () => {
+    window.simulatorApp?.game?.moveRight();
+    sendHardwareCommand('game', 'right');
+  });
+  document.getElementById('btnGameStop')?.addEventListener('click', () => {
+    window.simulatorApp?.setView('cat');
+    sendHardwareCommand('game', 'stop');
+  });
+  document.addEventListener('keydown', (e) => {
+    const app = window.simulatorApp;
+    if (!app || app.currentView !== 'game' || !app.game) return;
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      app.game.moveLeft();
+      sendHardwareCommand('game', 'left');
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      app.game.moveRight();
+      sendHardwareCommand('game', 'right');
+    }
+  });
+  function handleCanvasGamePointer(clientX) {
+    const app = window.simulatorApp;
+    if (!app || app.currentView !== 'game' || !app.game || !gameCanvasEl) return;
+    const rect = gameCanvasEl.getBoundingClientRect();
+    if (rect.width <= 0) return;
+    const normX = (clientX - rect.left) / rect.width;
+    app.game.setPointerX(normX);
+  }
+  gameCanvasEl?.addEventListener('mousemove', (e) => handleCanvasGamePointer(e.clientX));
+  gameCanvasEl?.addEventListener('touchmove', (e) => {
+    if (e.touches && e.touches[0]) handleCanvasGamePointer(e.touches[0].clientX);
+  }, { passive: true });
 
   // 4. Wire Interactive Component Bench to Live Simulator + Hardware
   const benchCheerBtn = document.getElementById('benchCheerBtn');

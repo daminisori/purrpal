@@ -14,8 +14,11 @@ class SimulatorApp {
     this.display = new window.PixelDisplay('oledCanvas');
     this.cat = new window.CatExpressions(this.display);
     this.dashboard = new window.DashboardView(this.display);
+    this.game = window.FishGame
+      ? new window.FishGame(this.display, () => this.setMood('celebrate'))
+      : null;
 
-    this.currentView = 'cat'; // 'cat' | 'dashboard'
+    this.currentView = 'cat'; // 'cat' | 'dashboard' | 'game'
 
     // Retain motion and gesture rigs
     if (window.MotionSimulator) {
@@ -32,7 +35,14 @@ class SimulatorApp {
   }
 
   setView(viewName) {
-    if (viewName === 'cat' || viewName === 'dashboard') {
+    if (viewName === 'cat' || viewName === 'dashboard' || viewName === 'game') {
+      if (viewName === 'game' && this.game) {
+        if (!this.game.active && !this.game.showSummary) {
+          this.game.start();
+        }
+      } else if (this.currentView === 'game' && this.game) {
+        this.game.stop();
+      }
       this.currentView = viewName;
       this.updateViewUI();
     }
@@ -49,6 +59,7 @@ class SimulatorApp {
     this.cat.setMood('happy');
     this.cat.isBlinking = false;
     this.dashboard.reset();
+    this.game?.stop();
     if (this.motion) {
       this.motion.isSitting = true;
       this.motion.sittingSeconds = 0;
@@ -119,12 +130,20 @@ class SimulatorApp {
   updateViewUI() {
     const btnCat = document.getElementById('btnViewCat');
     const btnDash = document.getElementById('btnViewDashboard');
+    const btnGame = document.getElementById('btnViewGame');
     const viewBadge = document.getElementById('currentViewBadge');
+    const gameBar = document.getElementById('gameControlsBar');
 
     if (btnCat) btnCat.classList.toggle('active', this.currentView === 'cat');
     if (btnDash) btnDash.classList.toggle('active', this.currentView === 'dashboard');
+    if (btnGame) btnGame.classList.toggle('active', this.currentView === 'game');
+    if (gameBar) gameBar.hidden = this.currentView !== 'game';
     if (viewBadge) {
-      viewBadge.textContent = this.currentView === 'cat' ? 'CAT VIEW' : 'DASHBOARD VIEW';
+      viewBadge.textContent = this.currentView === 'cat'
+        ? 'CAT VIEW'
+        : this.currentView === 'game'
+          ? 'FISH GAME'
+          : 'DASHBOARD VIEW';
     }
   }
 
@@ -148,6 +167,8 @@ class SimulatorApp {
         this.cat.render();
       } else if (this.currentView === 'dashboard') {
         this.dashboard.render();
+      } else if (this.currentView === 'game' && this.game) {
+        this.game.render();
       }
 
       raf(loop);
